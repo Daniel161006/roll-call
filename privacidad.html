@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aviso de privacidad</title>
+<title>Aviso de privacidad · Rolmo</title>
 <link rel="icon" href="icono.svg">
 <style>
 body{margin:0;background:#fff;color:#111827;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -15,7 +15,7 @@ a{color:#1f4fc4}
 </head>
 <body>
 <main>
-<p><a href="index.html">← Regresar</a></p>
+<p style="display:flex;justify-content:space-between;align-items:center"><a href="index.html">← Regresar</a><button class="btnIdioma" type="button" style="font:inherit;font-weight:700;padding:6px 14px;border:1px solid #d1d5db;border-radius:10px;background:#fff;cursor:pointer">EN</button></p>
 <h1>Aviso de privacidad integral</h1>
 <p class="muted">Última actualización: <span id="fecha"></span></p>
 <p class="aviso" id="pend">Este aviso está en revisión legal. Si tienes dudas sobre tus datos, escríbenos al correo de contacto.</p>
@@ -49,16 +49,44 @@ a{color:#1f4fc4}
 <h2>Cambios a este aviso</h2>
 <p>Cualquier cambio se publicará en esta página.</p>
 </main>
+<script src="i18n.js"></script>
 <script>
 {
 // ====== Completa estos datos antes de publicar ======
-const AVISO={marca:'Checador',responsable:'Daniel Rodríguez Peralta',domicilio:'Zapopan, Jalisco, México',correo:'rperalta.daniel16@gmail.com'};
-const $=id=>document.getElementById(id);
+const AVISO={marca:'Rolmo',responsable:'Daniel Rodríguez Peralta',domicilio:'Zapopan, Jalisco, México',correo:'rperalta.daniel16@gmail.com'};
+const $=id=>document.getElementById(id),T=(a,b)=>I18N.t(a,b);
 document.querySelectorAll('.marca').forEach(x=>x.textContent=AVISO.marca);
-$('resp').textContent=AVISO.responsable||'El titular del servicio';$('dom').textContent=AVISO.domicilio||'México';
-$('mail').textContent=AVISO.correo||'el correo de contacto del servicio';document.querySelectorAll('.mail2').forEach(x=>x.textContent=AVISO.correo||'el correo de contacto del servicio');
-$('fecha').textContent=new Date(document.lastModified).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+I18N.onChange(()=>{
+  $('resp').textContent=AVISO.responsable||T('El titular del servicio','The service owner');$('dom').textContent=AVISO.domicilio||T('México','Mexico');
+  const c=AVISO.correo||T('el correo de contacto del servicio','the service contact email');$('mail').textContent=c;document.querySelectorAll('.mail2').forEach(x=>x.textContent=c);
+  $('fecha').textContent=new Date(document.lastModified).toLocaleDateString(I18N.lang==='en'?'en-US':'es-MX',{day:'numeric',month:'long',year:'numeric'})});
 if(AVISO.responsable&&AVISO.correo)$('pend').style.display='none';
+I18N.start({
+'Aviso de privacidad':'Privacy notice','← Regresar':'← Back','Aviso de privacidad integral':'Full privacy notice','Última actualización:':'Last updated:',
+'Este aviso está en revisión legal. Si tienes dudas sobre tus datos, escríbenos al correo de contacto.':'This notice is under legal review. If you have questions about your data, write to the contact email.',
+'Quién es responsable de tus datos':'Who is responsible for your data',
+', con domicilio en':', located in',', presta el servicio «':', provides the «',
+'» y es responsable del tratamiento de los datos de las personas que contratan el servicio. Contacto:':'» service and is responsible for processing the data of the people who subscribe to the service. Contact:',
+'Respecto de los datos de los trabajadores de nuestros clientes, cada empresa cliente es la responsable y nosotros actuamos como encargado: solo tratamos esos datos por cuenta y según las instrucciones de la empresa.':'For the data of our clients\' workers, each client company is the data controller and we act as processor: we only handle that data on behalf of, and following the instructions of, the company.',
+'Qué datos tratamos':'What data we process','De quien contrata:':'From the subscriber:',
+'nombre del negocio, correo electrónico, número de trabajadores y la información de pago que procesa Mercado Pago (nosotros no vemos ni guardamos los datos de tu tarjeta).':'business name, email, number of workers and the payment information processed by Mercado Pago (we never see or store your card details).',
+'De los trabajadores de nuestros clientes:':'From our clients\' workers:',
+'nombre, número de empleado, puesto, horario, horas de entrada y salida, una representación numérica de los rasgos de la cara (dato biométrico, considerado dato personal sensible), opcionalmente la huella digital, fotografías de evidencia al checar y, cuando se checa desde el celular, la ubicación al momento de checar.':'name, employee number, position, schedule, clock-in and clock-out times, a numeric representation of facial features (biometric data, considered sensitive personal data), optionally the fingerprint, evidence photos when clocking in and, when clocking in from a phone, the location at that moment.',
+'Para qué los usamos':'What we use it for',
+'Únicamente para prestar el servicio de registro de asistencia: confirmar la identidad al registrar entradas y salidas, calcular horas trabajadas y generar reportes para la empresa, mantener respaldos y cobrar la suscripción. No vendemos datos ni los usamos para publicidad.':'Only to provide the attendance service: confirming identity when recording clock-ins and clock-outs, calculating hours worked and generating reports for the company, keeping backups and charging the subscription. We do not sell data or use it for advertising.',
+'Consentimiento para datos biométricos':'Consent for biometric data',
+'Antes de registrar la cara o huella de un trabajador, la empresa cliente debe obtener su consentimiento expreso y por escrito. El sistema incluye un formato de consentimiento para imprimir y firmar.':'Before registering a worker\'s face or fingerprint, the client company must obtain their express written consent. The system includes a consent form to print and sign.',
+'Con quién compartimos datos':'Who we share data with',
+'Con proveedores que nos ayudan a operar el servicio: alojamiento y base de datos en la nube, y Mercado Pago para el cobro. Ellos solo pueden usar los datos para darnos ese servicio. También los entregaríamos a una autoridad si la ley lo exige.':'With providers that help us run the service: cloud hosting and database, and Mercado Pago for billing. They may only use the data to provide that service to us. We would also hand it to an authority if the law requires it.',
+'Cuánto tiempo los guardamos':'How long we keep it',
+'Los registros de jornada se guardan el tiempo que exige la ley laboral. Las fotografías de evidencia se borran automáticamente después del plazo que elige la empresa (90 días por omisión). Los datos biométricos se eliminan cuando la empresa da de baja al trabajador o termina el servicio.':'Work-hour records are kept for as long as labor law requires. Evidence photos are deleted automatically after the period the company chooses (90 days by default). Biometric data is deleted when the company removes the worker or the service ends.',
+'Tus derechos ARCO':'Your ARCO rights (access, rectification, cancellation, opposition)',
+'Puedes pedir acceso, rectificación, cancelación u oposición al uso de tus datos, o revocar tu consentimiento, escribiendo a':'You can request access, rectification, cancellation or opposition to the use of your data, or withdraw your consent, by writing to',
+'. Si eres trabajador de una empresa cliente, puedes hacerlo con tu empresa o con nosotros y lo atenderemos junto con ella. Respondemos en un máximo de 20 días hábiles.':'. If you work for a client company, you can do this through your company or with us, and we will handle it together with them. We respond within 20 business days.',
+'Seguridad':'Security',
+'Cada empresa solo puede ver su propia información. Los registros de asistencia no se pueden borrar ni alterar sin dejar rastro, y la conexión está cifrada.':'Each company can only see its own information. Attendance records cannot be deleted or altered without leaving a trace, and the connection is encrypted.',
+'Cambios a este aviso':'Changes to this notice','Cualquier cambio se publicará en esta página.':'Any change will be published on this page.'
+});
 }
 </script>
 </body>

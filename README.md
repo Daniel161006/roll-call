@@ -1,4 +1,4 @@
-# Checador de asistencia (versión en internet)
+# Rolmo · Checador de asistencia (versión en internet)
 
 - `index.html` — página de venta con registro y prueba gratis de 14 días.
 - `app.html` — el checador (tablet o computadora en la entrada) y la administración.

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0F1419">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono.svg">
-<title>Checador de asistencia</title>
+<title>Rolmo · Checador de asistencia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -409,7 +409,7 @@ const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v
 function applyTheme(){const r=document.documentElement.style,T=THEMES[cfg.tema]||THEMES.neutro;['c1','c2','c3','c4'].forEach(k=>r.setProperty('--'+k,cfg[k]));
   r.setProperty('--camo',T.camo?'var(--camo-img)':'none');r.setProperty('--fd',T.fd);r.setProperty('--tint',T.tint);r.setProperty('--mu0',T.mu);r.setProperty('--hi',T.hi);
   r.setProperty('--on1',lum(cfg.c1)>.4?'#141414':'#ffffff');r.setProperty('--on3',lum(cfg.c3)>.4?'#141414':'#ffffff');
-  const nm=cfg.name||'Checador de asistencia';$('nameTop').textContent=nm;$('nameStart').textContent=nm;document.title='Checador · '+nm;
+  const nm=cfg.name||'Checador de asistencia';$('nameTop').textContent=nm;$('nameStart').textContent=nm;document.title='Rolmo · '+nm;
   for(const id of ['logoTop','logoStart']){const i=$(id);if(cfg.logo){i.src=cfg.logo;i.classList.remove('hide')}else i.classList.add('hide')}}
 let models=false,stream=null,busy=false,admin=false,running=false,gen=0,lastLoop=0;
 let toastT=null;
