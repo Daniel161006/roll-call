@@ -85,6 +85,11 @@ td.n{text-align:right;white-space:nowrap}
 .go button{min-width:220px;min-height:104px;padding:0 34px;border-radius:12px;border:0;background:var(--c1);color:var(--on1);font-family:var(--fd),Inter,sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;text-transform:uppercase;letter-spacing:1px;box-shadow:0 8px 24px #00000059}
 .go button small{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;opacity:.75;margin-top:-2px}
 .go button.mine{min-height:48px;min-width:0;font-size:16px;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;background:transparent;color:#fff;border:1px solid #ffffff59;box-shadow:none;padding:0 20px}
+.mh{position:relative;display:flex;gap:4px;margin-top:8px;width:min(720px,94vw);text-align:center}.mhAx{width:40px;flex:0 0 40px}.mhG{position:absolute;left:0;right:0;top:38px;pointer-events:none}.mhL{position:absolute;left:0;right:0;text-align:left;border-top:1px dashed #ffffff22;font-size:11px;opacity:.7}.mhL span{position:relative;top:-8px;background:var(--c2);padding-right:3px}
+.mhC{flex:1;min-width:0;position:relative}.mhH{font-size:13px;opacity:.8;height:38px;text-transform:capitalize;line-height:1.1}.mhH b{display:block;font-size:18px}.mhC.hoy .mhH{opacity:1;color:#fff;font-weight:700}.mhC.hoy .mhB{outline:2px solid #ffffffaa}
+.mhB{position:relative;background:#ffffff10;border-radius:6px}.mhT{position:absolute;left:6%;right:6%;background:var(--c3);color:var(--on3);border-radius:6px;font-size:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:.9}.mhT.mhCam{background:#e0b02a;color:#141414}
+.mhR{position:absolute;right:2px;width:6px;background:#fff;border-radius:3px;box-shadow:0 0 0 1px #0004}.mhDes{position:absolute;inset:40% 4px auto;font-size:12px;opacity:.6}.mhF{font-size:13px;margin-top:4px;opacity:.85}
+.mhLey{display:flex;gap:14px;justify-content:center;font-size:13px;margin-top:8px;flex-wrap:wrap}.mhLey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.mhLey i.t{background:var(--c3)}.mhLey i.t.mhCam{background:#e0b02a}.mhLey i.r{background:#fff;width:6px}
 .ok.info{background:var(--c2);color:#fff}.ok table{border-collapse:collapse;font-size:18px;margin-top:6px;min-width:min(520px,90vw)}.ok td,.ok th{padding:6px 12px;border-bottom:1px solid #ffffff26;text-align:left}.ok th{background:transparent;color:#ffffffb3;font-size:14px}
 .go button.out{background:var(--c3);color:var(--on3);border:1px solid #ffffff26}
 .go button:active{transform:scale(.98)}
@@ -566,12 +571,26 @@ async function fpLoop(id,g){
     if(!m){beep(300);setStatus('Huella no reconocida. Intenta otra vez o usa tu cara','bad');continue}
     const tp=armTipo;disarm();busy=true;step(3);setStatus(`¡Listo, ${m.e.nom.split(' ')[0]}!`,'ok');
     try{if(tp==='consulta')misHoras(m.e,snap());else await registrar(m.e,'Huella',snap(),'',null,null,tp)}finally{setTimeout(()=>{busy=false;loop(g)},2900)}return}}
-function misHoras(e,foto){const hoyD=new Date(),lun=lunes(dKey(hoyD));
-  const rs=resumen(recs.filter(r=>vivo(r)&&r.empId===e.id&&r.fecha>=lun)).filter(s=>s.fecha>=lun).sort((a,b)=>a.fecha<b.fecha?-1:1);
-  const tot=rs.reduce((s,x)=>s+x.h,0),max=jornadaDe(lun),dia=f=>{const [y,m,d]=f.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric'})};
-  const b=$('okBox');b.className='ok info';$('okImg').src=foto||'';$('okImg').style.display=foto?'':'none';$('okTxt').textContent='Mis horas de esta semana';
-  $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div><table><thead><tr><th>Día</th><th>Entrada</th><th>Salida</th><th>Horas</th></tr></thead><tbody>${rs.map(s=>`<tr><td>${esc(dia(s.fecha))}</td><td>${s.ent||'—'}</td><td>${s.sal||'—'}</td><td>${s.h.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="4">Sin registros esta semana</td></tr>'}</tbody></table><div style="margin-top:10px;font-size:20px">Total: <b>${tot.toFixed(2)} h</b> de ${max} h de jornada máxima${tot>max?` · <b>${(tot-max).toFixed(2)} h extra</b>`:''}</div><div style="margin-top:10px;font-size:14px;opacity:.7">Toca la pantalla para cerrar</div>`;
-  clearTimeout(misT);misT=setTimeout(()=>b.classList.add('hide'),12000)}
+function misHoras(e,foto){const hoy=dKey(new Date()),lun=lunes(hoy),dias=[0,1,2,3,4,5,6].map(i=>addD(lun,i));
+  const rs=resumen(recs.filter(r=>vivo(r)&&r.empId===e.id&&r.fecha>=lun)).filter(s=>s.fecha>=lun);
+  const tot=rs.reduce((s,x)=>s+x.h,0),max=jornadaDe(lun),mn=t=>{if(!t)return null;const [h,m]=String(t).slice(0,5).split(':').map(Number);return h*60+(m||0)};
+  const col=dias.map(f=>{const h=horarioDe(e,f),r=rs.find(x=>x.fecha===f);let i=mn(h.in),o=mn(h.out);if(i!=null&&o!=null&&o<=i)o=1440;
+    let ri=r?mn(r.ent):null,ro=r?mn(String(r.sal).replace(/ .*/,'')):null;if(r&&String(r.sal).includes('+1'))ro=1440;if(ri!=null&&ro==null&&f===hoy){const n=new Date();ro=n.getHours()*60+n.getMinutes()}
+    return {f,h,i,o,ri,ro,r}});
+  let lo=24*60,hi=0;col.forEach(c=>{[c.i,c.ri].forEach(v=>{if(v!=null)lo=Math.min(lo,v)});[c.o,c.ro].forEach(v=>{if(v!=null)hi=Math.max(hi,v)})});
+  if(hi<=lo){lo=7*60;hi=19*60}lo=Math.max(0,Math.floor(lo/60)*60-60);hi=Math.min(1440,Math.ceil(hi/60)*60+60);
+  const H=300,y=m=>((m-lo)/(hi-lo)*H).toFixed(1),hh=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  let marcas='';for(let m=lo;m<=hi;m+=60){if((m-lo)%120)continue;marcas+=`<div class="mhL" style="top:${y(m)}px"><span>${hh(m)}</span></div>`}
+  const cols=col.map(c=>{const d=(()=>{const [Y,M,D]=c.f.split('-').map(Number);return new Date(Y,M-1,D)})();
+    const nom=d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.',''),n=d.getDate();
+    const banda=c.h.des?`<div class="mhDes">Descanso</div>`:c.i!=null?`<div class="mhT${c.h.cam?' mhCam':''}" style="top:${y(c.i)}px;height:${(y(c.o)-y(c.i)).toFixed(1)}px"><span>${c.h.in}<br>${c.h.out}</span></div>`:'';
+    const real=c.ri!=null&&c.ro!=null?`<div class="mhR" style="top:${y(c.ri)}px;height:${Math.max(3,y(c.ro)-y(c.ri)).toFixed(1)}px"></div>`:'';
+    return `<div class="mhC${c.f===hoy?' hoy':''}"><div class="mhH">${esc(nom)}<b>${n}</b></div><div class="mhB" style="height:${H}px">${banda}${real}</div><div class="mhF">${c.r?c.r.h.toFixed(1)+' h':'—'}</div></div>`}).join('');
+  const b=$('okBox');b.className='ok info';$('okImg').src=foto||'';$('okImg').style.display=foto?'':'none';$('okTxt').textContent='Mi semana';
+  $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div><div class="mh"><div class="mhG">${marcas}</div><div class="mhAx"></div>${cols}</div>
+  <div class="mhLey"><span><i class="t"></i>Horario</span><span><i class="t mhCam"></i>Cambio de horario</span><span><i class="r"></i>Lo que trabajaste</span></div>
+  <div style="margin-top:8px;font-size:20px">Total: <b>${tot.toFixed(2)} h</b> de ${max} h${tot>max?` · <b>${(tot-max).toFixed(2)} h extra</b>`:''}</div><div style="margin-top:6px;font-size:14px;opacity:.7">Toca la pantalla para cerrar</div>`;
+  clearTimeout(misT);misT=setTimeout(()=>b.classList.add('hide'),25000)}
 let misT=null;$('okBox').onclick=()=>{$('okBox').classList.add('hide')};
 $('btnMine').onclick=()=>arm('consulta');
 $('btnIn').onclick=()=>arm('entrada');$('btnOut').onclick=()=>arm('salida');$('btnCancel').onclick=()=>disarm();
