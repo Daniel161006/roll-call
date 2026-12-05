@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1419">
+<link rel="manifest" href="manifest-campo.webmanifest">
+<link rel="icon" href="icono.svg">
+<title>Checar en campo</title>
+<style>
+:root{--c1:#2F6FED;--bg:#0F1419;--pn:#1a2028;--pl:#ffffff1a;--mu:#9aa3b2;--ok:#16a34a;--bad:#dc2626;--warn:#b45309}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:#fff;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:52px;padding:0 20px;font-weight:700}
+.hide{display:none!important}
+header{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--pl)}
+header img{height:36px;max-width:90px;object-fit:contain}
+header b{display:block;font-size:16px}header small{color:var(--mu)}
+main{max-width:520px;margin:0 auto;padding:18px}
+.muted{color:var(--mu);font-size:15px}
+</style>
+</head>
+<body>
+<header><img id="logo" class="hide" alt=""><div><b id="hEmp">Checar en campo</b><small id="hNom"></small></div></header>
+<main>
+
+<style>
+#vInicio h1{font-size:30px;margin:6px 0 4px}
+.ult{background:var(--pn);border-radius:14px;padding:12px 14px;margin:14px 0 18px}
+.big{display:block;width:100%;min-height:110px;font-size:32px;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase}
+.big small{display:block;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;opacity:.8}
+.in{background:var(--c1);color:#fff}.out{background:#3A4452;color:#fff}
+.pend{background:#b4530933;color:#fde68a;border-radius:12px;padding:10px 14px;margin-top:6px}
+</style>
+<section id="vCarga"><p class="muted" id="cargaTxt">Cargando…</p></section>
+
+<section id="vInicio" class="hide">
+  <h1 id="saludo">Hola</h1>
+  <div class="ult" id="ult">Aún no tienes registros.</div>
+  <button class="big in" id="bIn">Entrada<small>Voy llegando</small></button>
+  <button class="big out" id="bOut">Salida<small>Ya me voy</small></button>
+  <div class="pend hide" id="pend"></div>
+  <p class="muted" id="zonaTxt"></p>
+  <p class="muted" id="instalar">Tip: en el menú de Chrome toca «Agregar a la pantalla de inicio» para tenerlo como app.</p>
+</section>
+
+<style>
+.paso{display:flex;gap:10px;align-items:center;background:var(--pn);border-radius:12px;padding:10px 14px;margin-bottom:8px;color:var(--mu)}
+.paso.on{color:#fff;outline:2px solid var(--c1)}.paso.ok{color:#bbf7d0}
+.cam{position:relative;aspect-ratio:3/4;background:#000;border-radius:18px;overflow:hidden;margin:10px 0}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.cam ellipse{fill:none;stroke:var(--gc,#ffffffb0);stroke-width:4;stroke-dasharray:var(--gd,10 8)}
+.say{font-size:22px;font-weight:700;min-height:60px;padding:10px 4px}
+#vCheck[data-s=rec]{--gc:var(--c1);--gd:none}#vCheck[data-s=bad]{--gc:var(--bad)}#vCheck[data-s=ok]{--gc:var(--ok);--gd:none}
+.cancel{width:100%;background:transparent;color:#fff;border:1px solid var(--pl)}
+</style>
+<section id="vCheck" class="hide" data-s="idle">
+  <div class="paso" id="p1">1 · Tu ubicación</div>
+  <div class="paso" id="p2">2 · Tu cara (parpadea)</div>
+  <div class="paso" id="p3">3 · Enviar</div>
+  <div class="cam hide" id="camBox"><video id="v" playsinline muted autoplay></video>
+    <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="150" cy="185" rx="95" ry="125"/></svg></div>
+  <div class="say" id="say">Buscando tu ubicación…</div>
+  <button class="cancel" id="bCancel">Cancelar</button>
+</section>
+
+<style>
+.res{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;z-index:9}
+.res.ok{background:var(--ok)}.res.out{background:#3A4452}.res.late{background:var(--warn)}.res.err{background:var(--bad)}.res.wait{background:#1e3a8a}
+.res .t{font-size:40px;font-weight:800;text-transform:uppercase}.res .h{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums}
+.res button{background:#fff;color:#111;margin-top:14px;min-width:200px}
+</style>
+<div class="res hide" id="res"><div class="t" id="rT"></div><div class="h" id="rH"></div><div id="rS" style="font-size:19px;max-width:30ch"></div><button id="rOk">Listo</button></div>
+
+</main>
+<script src="lib/face-api.js"></script>
+<script>
+{
+const SB_URL='https://czldxhrtwtyoexavgdgm.supabase.co',SB_KEY='sb_publishable_sjYFPcAT1MtbJic8QUeCvA_yANMJzeI';
+const FN=SB_URL+'/functions/v1/campo',MODEL='./modelos/';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0'),hm=ts=>{const d=new Date(ts);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// El enlace trae el token; se guarda en el celular y se quita de la barra de direcciones
+const m=location.hash.match(/t=([A-Za-z0-9_-]{20,})/);
+if(m){ls.set('ck_campo_t',m[1]);history.replaceState(null,'',location.pathname)}
+const TOKEN=ls.get('ck_campo_t');
+window.addEventListener('hashchange',()=>{if(/t=/.test(location.hash))location.reload()});
+let P=ls.get('ck_campo_perfil'),models=false,stream=null,armed=null;
+
+function vista(id){['vCarga','vInicio','vCheck'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
+function resultado(cls,t,h,s,ms){const r=$('res');r.className='res '+cls;$('rT').textContent=t;$('rH').textContent=h||'';$('rS').textContent=s||'';
+  try{navigator.vibrate&&navigator.vibrate(cls==='err'?[120,80,120]:200)}catch(e){}
+  clearTimeout(resultado.t);if(ms)resultado.t=setTimeout(()=>r.classList.add('hide'),ms)}
+$('rOk').onclick=()=>$('res').classList.add('hide');
+async function api(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({token:TOKEN,...body})});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||('Error '+r.status)),{status:r.status});return j}
+
+function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar en campo';$('hNom').textContent=P.empleado.nom;
+  if(P.empresa?.logo){$('logo').src=P.empresa.logo;$('logo').classList.remove('hide')}
+  if(P.empresa?.c1)document.documentElement.style.setProperty('--c1',P.empresa.c1);
+  $('saludo').textContent='Hola, '+P.empleado.nom.split(' ')[0];
+  const u=P.ultimo;$('ult').textContent=u?`Tu último registro: ${u.tipo} a las ${hm(u.ts)} del ${new Date(u.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}`:'Aún no tienes registros.';
+  $('zonaTxt').textContent=P.modo==='zona'?`Solo puedes checar en: ${(P.zonas||[]).map(z=>z.nombre).join(', ')||'(tu encargado aún no registra lugares)'}`:'Se guardará tu ubicación al checar.';
+  const q=ls.get('ck_campo_cola')||[];$('pend').classList.toggle('hide',!q.length);$('pend').textContent=`${q.length} registro(s) guardado(s) sin internet. Se enviarán solos al tener señal.`}
+
+async function cargar(){
+  if(!TOKEN){$('cargaTxt').textContent='Este celular no tiene un enlace de acceso. Pídele a tu encargado tu enlace personal.';return}
+  try{P=await api({accion:'perfil'});ls.set('ck_campo_perfil',P)}
+  catch(e){if(e.status===401||e.status===403){ls.set('ck_campo_perfil',null);P=null;$('cargaTxt').textContent=e.message;return}
+    if(!P){$('cargaTxt').textContent='Sin internet. Conéctate una vez para preparar tu celular.';return}}
+  pintar();vista('vInicio');enviarCola()}
+
+/* --- Reconocimiento de cara (el mismo motor que la tablet) --- */
+async function prepararModelos(){if(models)return;
+  try{await faceapi.tf.setBackend('webgl');await faceapi.tf.ready()}catch(e){await faceapi.tf.setBackend('cpu');await faceapi.tf.ready()}
+  await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL);await faceapi.nets.faceLandmark68Net.loadFromUri(MODEL);await faceapi.nets.faceRecognitionNet.loadFromUri(MODEL);models=true}
+const opts=new (window.faceapi?faceapi.TinyFaceDetectorOptions:Object)({inputSize:288,scoreThreshold:.45});
+const dist=(a,b)=>{let s=0;for(let i=0;i<128;i++){const d=a[i]-b[i];s+=d*d}return Math.sqrt(s)};
+const pd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),ear=p=>(pd(p[1],p[5])+pd(p[2],p[4]))/(2*pd(p[0],p[3]));
+const PC=document.createElement('canvas'),PX=PC.getContext('2d',{willReadFrequently:true});
+function frame(v){const w=v.videoWidth,h=v.videoHeight;if(PC.width!==w){PC.width=w;PC.height=h}
+  PX.drawImage(v,0,0,w,h);const d=PX.getImageData(0,0,w,h).data;let s=0,n=0;for(let i=0;i<d.length;i+=4*97){s+=d[i]*.299+d[i+1]*.587+d[i+2]*.114;n++}
+  const g=Math.min(2.2,Math.max(.7,125/Math.max(s/n,1)));if(Math.abs(g-1)>.08){PX.filter=`brightness(${g.toFixed(2)}) contrast(1.1)`;PX.drawImage(v,0,0,w,h);PX.filter='none'}return PC}
+function snap(v){const c=document.createElement('canvas');c.width=200;c.height=266;const x=c.getContext('2d');x.translate(200,0);x.scale(-1,1);
+  const r=v.videoWidth/v.videoHeight,sw=r>200/266?v.videoHeight*200/266:v.videoWidth,sh=r>200/266?v.videoHeight:v.videoWidth*266/200;
+  x.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,200,266);return c.toDataURL('image/jpeg',.7)}
+function paso(n){['p1','p2','p3'].forEach((p,i)=>{$(p).className='paso'+(i+1<n?' ok':i+1===n?' on':'')})}
+function say(t,s){$('say').textContent=t;$('vCheck').dataset.s=s||'idle'}
+function parar(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('camBox').classList.add('hide')}
+
+function ubicacion(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('Tu celular no tiene GPS disponible.'));
+  navigator.geolocation.getCurrentPosition(p=>res(p.coords),e=>rej(new Error(e.code===1?'Permite el acceso a tu ubicación para checar (toca el candado junto a la dirección).':'No se encontró tu ubicación. Sal a un lugar abierto y activa el GPS.')),{enableHighAccuracy:true,timeout:25000,maximumAge:0})})}
+function distM(a,b,c,d){const R=6371000,r=Math.PI/180;const x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+
+async function confirmarCara(id){
+  $('camBox').classList.remove('hide');say('Abriendo cámara…');
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+  const v=$('v');v.srcObject=stream;await new Promise(r=>{if(v.readyState>=2)r();else v.onloadeddata=r});
+  if(!models){say('Preparando reconocimiento…');await prepararModelos()}
+  const D=(P.empleado.desc||[]).map(x=>Float32Array.from(x)),thr=P.thr||0.5,t0=Date.now();
+  let ok=0,best=9,h=[],closed=false,turned=false,lost=0;
+  while(armed===id){if(Date.now()-t0>40000)throw new Error('Se acabó el tiempo. Intenta de nuevo con buena luz.');
+    let det=null;try{det=await faceapi.detectSingleFace(frame(v),opts).withFaceLandmarks().withFaceDescriptor()}catch(e){}
+    if(armed!==id)return null;
+    if(!det){if(++lost>8){h=[];closed=false}say('Pon tu cara dentro del óvalo');await new Promise(r=>setTimeout(r,120));continue}
+    lost=0;const d=Math.min(...D.map(x=>dist(det.descriptor,x)));
+    if(d>=thr){ok=0;say(d<thr+0.1?'Mira de frente y quédate quieto':'No te reconozco. Quítate gorra o lentes y busca buena luz','bad');continue}
+    ok++;best=Math.min(best,d);
+    const L=det.landmarks.getLeftEye(),R=det.landmarks.getRightEye(),r=(ear(L)+ear(R))/2;h.push(r);if(h.length>25)h.shift();
+    const open=[...h].sort((a,b)=>a-b)[Math.floor(h.length*.8)];if(h.length>=4&&r<open*.78)closed=true;
+    const cx=p=>p.reduce((s,q)=>s+q.x,0)/p.length,yaw=(det.landmarks.getNose()[3].x-cx(L))/((cx(R)-cx(L))||1);if(yaw<.3||yaw>.7)turned=true;
+    if(ok>=2&&((closed&&r>open*.9)||(turned&&yaw>.4&&yaw<.6))){const foto=snap(v);parar();return{dist:best,foto}}
+    say(Date.now()-t0>8000?'Parpadea despacio, o voltea la cabeza y regresa':'Parpadea para confirmar','rec')}
+  return null}
+
+async function checar(tipo){if(!P)return;const id=Date.now();armed=id;vista('vCheck');paso(1);say('Buscando tu ubicación…');
+  try{prepararModelos().catch(()=>{});
+    const c=await ubicacion();if(armed!==id)return;
+    if(P.modo==='zona'){const Z=P.zonas||[];let near=null;for(const z of Z){const d=distM(c.latitude,c.longitude,+z.lat,+z.lng);if(!near||d<near.d)near={z,d}}
+      if(!near||near.d>(+near.z.radio||150)+Math.min(c.accuracy,100))throw new Error(near?`Estás a ${Math.round(near.d)} m de ${near.z.nombre}. Acércate para checar.`:'Tu encargado aún no registra tu lugar de trabajo.')}
+    paso(2);const cara=await confirmarCara(id);if(!cara||armed!==id)return;
+    paso(3);say('Enviando…','ok');
+    const datos={accion:'registrar',tipo,lat:c.latitude,lng:c.longitude,precision:c.accuracy,dist:cara.dist,foto:cara.foto};
+    try{const r=await api(datos);armed=null;P.ultimo={tipo,ts:new Date(r.ts).toISOString()};ls.set('ck_campo_perfil',P);
+      resultado(r.retardo?'late':tipo==='entrada'?'ok':'out',tipo==='entrada'?'Entrada registrada':'Salida registrada',hm(r.ts),(r.zona?`En ${r.zona}. `:'')+(r.retardo?'Llegaste con retardo.':'¡Gracias!'),6000)}
+    catch(e){if(e.status){throw e}
+      // Sin señal: se guarda en el celular con la hora real y se envía después
+      const q=ls.get('ck_campo_cola')||[];q.push({...datos,offline:true,ts:Date.now()});ls.set('ck_campo_cola',q);armed=null;
+      resultado('wait','Guardado sin internet',hm(Date.now()),'Tu registro se enviará solo en cuanto tengas señal. No lo vuelvas a hacer.',7000)}}
+  catch(e){parar();if(armed===id)resultado('err','No se registró','',e.message)}
+  finally{parar();if(armed===id)armed=null;pintar();vista('vInicio')}}
+$('bIn').onclick=()=>checar('entrada');$('bOut').onclick=()=>checar('salida');
+$('bCancel').onclick=()=>{armed=null;parar();vista('vInicio')};
+
+let enviando=false;
+async function enviarCola(){const q=ls.get('ck_campo_cola')||[];if(!q.length||enviando||!navigator.onLine)return;enviando=true;
+  const rest=[];for(const it of q){try{await api(it)}catch(e){if(!e.status)rest.push(it)/* sin red: reintentar; si el servidor lo rechazó, se descarta */}}
+  ls.set('ck_campo_cola',rest);enviando=false;try{P=await api({accion:'perfil'});ls.set('ck_campo_perfil',P)}catch(e){}pintar()}
+window.addEventListener('online',enviarCola);setInterval(enviarCola,60000);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+cargar();
+}
+</script>
+</body>
+</html>

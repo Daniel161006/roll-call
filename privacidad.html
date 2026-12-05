@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aviso de privacidad</title>
+<link rel="icon" href="icono.svg">
+<style>
+body{margin:0;background:#fff;color:#111827;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:32px;line-height:1.15;margin:0 0 6px}h2{font-size:20px;margin:28px 0 6px}
+.muted{color:#4b5563}.aviso{background:#fff4e0;border:1px solid #f4d39b;color:#6b4300;border-radius:12px;padding:12px 16px}
+a{color:#1f4fc4}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← Regresar</a></p>
+<h1>Aviso de privacidad integral</h1>
+<p class="muted">Última actualización: <span id="fecha"></span></p>
+<p class="aviso" id="pend">Este aviso está en revisión legal. Si tienes dudas sobre tus datos, escríbenos al correo de contacto.</p>
+
+<h2>Quién es responsable de tus datos</h2>
+<p><b id="resp"></b>, con domicilio en <span id="dom"></span>, presta el servicio «<span class="marca"></span>» y es responsable del tratamiento de los datos de las personas que contratan el servicio. Contacto: <span id="mail"></span>.</p>
+<p>Respecto de los datos de los trabajadores de nuestros clientes, cada empresa cliente es la responsable y nosotros actuamos como encargado: solo tratamos esos datos por cuenta y según las instrucciones de la empresa.</p>
+
+<h2>Qué datos tratamos</h2>
+<p><b>De quien contrata:</b> nombre del negocio, correo electrónico, número de trabajadores y la información de pago que procesa Mercado Pago (nosotros no vemos ni guardamos los datos de tu tarjeta).</p>
+<p><b>De los trabajadores de nuestros clientes:</b> nombre, número de empleado, puesto, horario, horas de entrada y salida, una representación numérica de los rasgos de la cara (dato biométrico, considerado dato personal sensible), opcionalmente la huella digital, fotografías de evidencia al checar y, cuando se checa desde el celular, la ubicación al momento de checar.</p>
+
+<h2>Para qué los usamos</h2>
+<p>Únicamente para prestar el servicio de registro de asistencia: confirmar la identidad al registrar entradas y salidas, calcular horas trabajadas y generar reportes para la empresa, mantener respaldos y cobrar la suscripción. No vendemos datos ni los usamos para publicidad.</p>
+
+<h2>Consentimiento para datos biométricos</h2>
+<p>Antes de registrar la cara o huella de un trabajador, la empresa cliente debe obtener su consentimiento expreso y por escrito. El sistema incluye un formato de consentimiento para imprimir y firmar.</p>
+
+<h2>Con quién compartimos datos</h2>
+<p>Con proveedores que nos ayudan a operar el servicio: alojamiento y base de datos en la nube, y Mercado Pago para el cobro. Ellos solo pueden usar los datos para darnos ese servicio. También los entregaríamos a una autoridad si la ley lo exige.</p>
+
+<h2>Cuánto tiempo los guardamos</h2>
+<p>Los registros de jornada se guardan el tiempo que exige la ley laboral. Las fotografías de evidencia se borran automáticamente después del plazo que elige la empresa (90 días por omisión). Los datos biométricos se eliminan cuando la empresa da de baja al trabajador o termina el servicio.</p>
+
+<h2>Tus derechos ARCO</h2>
+<p>Puedes pedir acceso, rectificación, cancelación u oposición al uso de tus datos, o revocar tu consentimiento, escribiendo a <span class="mail2"></span>. Si eres trabajador de una empresa cliente, puedes hacerlo con tu empresa o con nosotros y lo atenderemos junto con ella. Respondemos en un máximo de 20 días hábiles.</p>
+
+<h2>Seguridad</h2>
+<p>Cada empresa solo puede ver su propia información. Los registros de asistencia no se pueden borrar ni alterar sin dejar rastro, y la conexión está cifrada.</p>
+
+<h2>Cambios a este aviso</h2>
+<p>Cualquier cambio se publicará en esta página.</p>
+</main>
+<script>
+{
+// ====== Completa estos datos antes de publicar ======
+const AVISO={marca:'Checador',responsable:'Daniel Rodríguez Peralta',domicilio:'Zapopan, Jalisco, México',correo:'rperalta.daniel16@gmail.com'};
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.marca').forEach(x=>x.textContent=AVISO.marca);
+$('resp').textContent=AVISO.responsable||'El titular del servicio';$('dom').textContent=AVISO.domicilio||'México';
+$('mail').textContent=AVISO.correo||'el correo de contacto del servicio';document.querySelectorAll('.mail2').forEach(x=>x.textContent=AVISO.correo||'el correo de contacto del servicio');
+$('fecha').textContent=new Date(document.lastModified).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+if(AVISO.responsable&&AVISO.correo)$('pend').style.display='none';
+}
+</script>
+</body>
+</html>

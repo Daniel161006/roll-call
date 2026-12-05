@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F1419">
+<title>Checador de asistencia con reconocimiento facial · Cumple con el registro 2027</title>
+<meta name="description" content="Checador de asistencia con reconocimiento facial para negocios en México. Cumple con el registro electrónico de jornada 2027. Desde $99 al mes. Prueba 14 días gratis.">
+<link rel="icon" href="icono.svg">
+<style>
+/* VOICE: claro, confiable y cercano, para dueños de negocios que no son de tecnología.
+   IDEA: la pantalla del checador que verán en su entrada.
+   PICTURE: una tablet con el checador confirmando una entrada.
+   COLOUR and TYPE: azul de confianza #2F6FED sobre blanco, tinta casi negra; sistema sans grande y legible.
+   LAYOUT: héroe con mensaje y tablet, beneficios en tarjetas, calculadora de precio, pasos, preguntas, registro. */
+:root{color-scheme:light;--c1:#2F6FED;--c1d:#1f4fc4;--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--pale:#f3f6fc;--dark:#0F1419;--ok:#16a34a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--c1d)}
+.w{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer}
+.btn.pri{background:var(--c1);color:#fff}.btn.pri:hover{background:var(--c1d)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;gap:18px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;flex:1}
+.marca img{width:32px;height:32px}
+.nav a.l{color:var(--mut);text-decoration:none;font-weight:600}
+@media(max-width:720px){.nav a.l{display:none}}
+</style>
+<nav class="nav"><div class="w">
+  <a class="marca" href="#"><img src="icono.svg" alt=""><span class="nombreMarca">Checador</span></a>
+  <a class="l" href="#precio">Precio</a><a class="l" href="#preguntas">Preguntas</a>
+  <a class="btn sec" href="app.html" style="min-height:42px;padding:0 16px">Entrar</a>
+</div></nav>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--pale),#fff);padding:clamp(36px,6vw,80px) 0 clamp(30px,5vw,64px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pill{display:inline-block;background:#fff4e0;color:#8a4b00;border:1px solid #f4d39b;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.5px}
+.hero p.lead{font-size:19px;color:var(--mut);margin:16px 0 24px;max-width:36em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.fine{color:var(--mut);font-size:15px;margin-top:12px}
+.tab{background:#1f2937;border-radius:28px;padding:14px;box-shadow:0 30px 60px -20px #0f172a59,0 0 0 1px #0000000d;transform:rotate(-1.2deg)}
+.scr{background:var(--dark);border-radius:16px;overflow:hidden;color:#fff;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:12px;aspect-ratio:4/3}
+.camx{position:relative;border-radius:12px;background:radial-gradient(circle at 50% 42%,#3b4656 0 26%,#1a2129 27%);overflow:hidden}
+.camx svg{position:absolute;inset:0;width:100%;height:100%}
+.okx{position:absolute;left:8%;right:8%;bottom:8%;background:var(--ok);border-radius:10px;padding:8px 10px;font-weight:800;font-size:clamp(12px,1.5vw,16px);text-align:center}
+.side{display:flex;flex-direction:column;gap:8px}
+.clk{font-weight:800;font-size:clamp(22px,3vw,34px);color:#7ea6ff;font-variant-numeric:tabular-nums}
+.mini{background:#1a2028;border-radius:10px;padding:8px 10px;font-size:clamp(11px,1.2vw,13px);color:#cbd5e1}
+.mini b{display:block;color:#fff;font-size:clamp(16px,2vw,22px)}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}.tab{transform:none;max-width:520px}}
+</style>
+<header class="hero"><div class="w">
+  <div>
+    <span class="pill">Desde el 1 de enero de 2027 el registro de jornada es obligatorio</span>
+    <h1>El checador de asistencia fácil, confiable y barato para tu negocio</h1>
+    <p class="lead">Tus trabajadores checan con su cara en una tablet o computadora. Nadie puede checar por otro, funciona aunque se vaya el internet y te da las horas trabajadas y horas extra listas para la nómina.</p>
+    <div class="ctas"><a class="btn pri" href="#registro">Prueba 14 días gratis</a><a class="btn sec" href="#como">¿Cómo funciona?</a></div>
+    <p class="fine">Sin tarjeta para probar. Sin contratos. Cancela cuando quieras.</p>
+  </div>
+  <div class="tab" aria-hidden="true"><div class="scr">
+    <div class="camx"><svg viewBox="0 0 200 160"><ellipse cx="100" cy="72" rx="40" ry="52" fill="none" stroke="#16a34a" stroke-width="3"/><circle cx="100" cy="62" r="20" fill="#cbd5e1"/><path d="M62 132c8-24 68-24 76 0" fill="#cbd5e1"/></svg><div class="okx">Entrada · 08:57 · Ana López ✓</div></div>
+    <div class="side"><div class="clk">08:57</div><div class="mini"><b>12</b>trabajando ahora</div><div class="mini"><b>0</b>retardos hoy</div><div class="mini">Nube al día ✓</div></div>
+  </div></div>
+</div></header>
+
+<style>
+.band{padding:clamp(44px,6vw,84px) 0}
+.band h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.band .sub{color:var(--mut);max-width:44em;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.feat{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.feat .ic{width:44px;height:44px;border-radius:12px;background:var(--pale);display:grid;place-items:center;margin-bottom:12px}
+.feat h3{font-size:19px;margin-bottom:6px}.feat p{margin:0;color:var(--mut)}
+</style>
+<section class="band" id="beneficios"><div class="w">
+  <h2>Todo lo que necesitas para controlar la asistencia</h2>
+  <p class="sub">Pensado para negocios mexicanos: tiendas, restaurantes, talleres, obras, consultorios y oficinas.</p>
+  <div class="grid">
+    <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 14.5-4 16 0"/></svg></div><h3>Checan con su cara</h3><p>Reconoce a cada trabajador y le pide parpadear, así nadie puede checar por otro ni con una foto. Puedes registrarlos también con gorra, lentes o cubrebocas.</p></div>
+    <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Trabajadores en campo</h3><p>Quien trabaja fuera checa desde su celular con su cara y su ubicación. Puedes limitarlo a tus obras o sucursales.</p></div>
+    <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="2"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h3>Siempre funciona</h3><p>Si se va el internet, sigue registrando y sube todo después. Si se va la luz o se reinicia el equipo, arranca solo.</p></div>
+    <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Listo para la ley 2027</h3><p>Los registros no se pueden borrar, solo anular con motivo, y cada uno lleva un sello contra alteraciones. Calcula horas extra con el límite de cada año.</p></div>
+    <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="2"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg></div><h3>Reportes para la nómina</h3><p>Entradas, salidas, retardos, horas por semana y horas extra. Descárgalos en Excel con un clic.</p></div>
+    <div class="feat"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="2"><path d="M12 3c-3 0-5 2-5 5v3M17 11V8c0-1-.2-1.8-.6-2.5M7 14c0 4 2 7 5 7s5-3 5-7M12 9v6"/></svg></div><h3>Huella digital opcional</h3><p>Si prefieres huella, conecta un lector y actívalo. Si no, con la cara es suficiente.</p></div>
+  </div>
+</div></section>
+
+<style>
+.precio{background:var(--dark);color:#fff}
+.precio .sub{color:#cbd5e1}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.box{background:#1a2028;border-radius:18px;padding:24px}
+.box label{display:block;font-weight:700;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--c1);height:44px}
+.num{font-size:15px;color:#cbd5e1}
+.total{font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1;color:#7ea6ff;font-variant-numeric:tabular-nums}
+.vs{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff1f;color:#cbd5e1}
+.incl{list-style:none;padding:0;margin:0;display:grid;gap:8px}.incl li::before{content:"✓ ";color:#4ade80;font-weight:800}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band precio" id="precio"><div class="w">
+  <h2>Un precio justo, que crece contigo</h2>
+  <p class="sub">$99 al mes más $12 por cada trabajador. Pagas solo por los trabajadores activos.</p>
+  <div class="calc">
+    <div class="box">
+      <label for="nEmp">¿Cuántos trabajadores tienes? <span id="nTxt">10</span></label>
+      <input type="range" id="nEmp" min="1" max="150" value="10">
+      <p class="num">Tu precio al mes</p>
+      <div class="total" id="tot">$219</div>
+      <p class="num" id="det">$99 + $12 × 10 trabajadores, más IVA</p>
+      <div class="vs" id="vs"></div>
+    </div>
+    <div class="box">
+      <p style="margin-top:0;font-weight:700">Todo incluido, sin costos escondidos</p>
+      <ul class="incl">
+        <li>Equipos y sucursales ilimitados</li>
+        <li>Checada en campo desde el celular con ubicación</li>
+        <li>Reportes, horas extra y Excel</li>
+        <li>Respaldo en la nube y funcionamiento sin internet</li>
+        <li>Huella digital opcional (el lector se compra aparte)</li>
+        <li>14 días gratis, sin tarjeta</li>
+      </ul>
+      <a class="btn pri" href="#registro" style="margin-top:20px;width:100%">Empezar prueba gratis</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.pasos li{counter-increment:p;border:1px solid var(--line);border-radius:16px;padding:22px}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c1);color:#fff;font-weight:800;margin-bottom:10px}
+.pasos b{display:block;font-size:19px;margin-bottom:4px}.pasos span{color:var(--mut)}
+</style>
+<section class="band" id="como"><div class="w">
+  <h2>Empieza hoy en 3 pasos</h2>
+  <p class="sub">No necesitas saber de computación. Si te atoras, te ayudamos.</p>
+  <ol class="pasos">
+    <li><b>Crea tu cuenta</b><span>Con tu correo y el nombre de tu negocio. Tarda un minuto.</span></li>
+    <li><b>Da de alta a tu gente</b><span>Cada trabajador mira la cámara unos segundos para registrar su cara.</span></li>
+    <li><b>Pon la tablet en la entrada</b><span>Tocan Entrada o Salida, miran la cámara y listo. Tú ves todo desde Administración.</span></li>
+  </ol>
+  <p class="fine" style="margin-top:16px">Necesitas una tablet o computadora con cámara y el navegador Chrome. Sirve una tablet sencilla.</p>
+</div></section>
+
+<style>
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style-position:outside}
+.faq p{margin:8px 0 0;color:var(--mut)}
+</style>
+<section class="band" id="preguntas" style="background:var(--pale)"><div class="w faq">
+  <h2 style="margin-bottom:12px">Preguntas frecuentes</h2>
+  <details><summary>¿Es obligatorio llevar un registro electrónico de asistencia?</summary><p>Sí. Con la reforma de la jornada de 40 horas, desde el 1 de enero de 2027 las empresas deberán registrar electrónicamente la entrada y salida de sus trabajadores. La Secretaría del Trabajo aún no publica los detalles; cuando salgan, ajustamos el sistema sin costo extra.</p></details>
+  <details><summary>¿Qué pasa si se va el internet?</summary><p>El checador sigue funcionando y guarda todo en el equipo. En cuanto regresa el internet, sube los registros solo.</p></details>
+  <details><summary>¿Y si no reconoce a alguien?</summary><p>El sistema le da consejos en pantalla (quitarse la gorra, mirar de frente, buscar luz). Además puedes registrar su cara con cubrebocas, lentes o gorra, y el sistema va aprendiendo cambios como la barba. Como respaldo puedes activar la huella o registrar la checada a mano con el motivo.</p></details>
+  <details><summary>¿Necesito comprar un aparato especial?</summary><p>No. Basta una tablet o computadora con cámara. Si quieres huella digital, se usa un lector USB que compras aparte.</p></details>
+  <details><summary>¿Mis datos y los de mis trabajadores están seguros?</summary><p>Cada empresa solo ve su información. No guardamos fotos para reconocer a las personas, sino una huella numérica de la cara. El sistema incluye el formato de consentimiento que firman tus trabajadores.</p></details>
+  <details><summary>¿Cómo pago? ¿Hay contrato?</summary><p>Pagas cada mes con tarjeta de crédito o débito a través de Mercado Pago. No hay contrato forzoso: cancelas cuando quieras.</p></details>
+</div></section>
+
+<style>
+.reg .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.form{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 40px -24px #0f172a40}
+.form label{display:block;font-weight:600;margin-bottom:14px;font-size:16px}
+.form input{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 14px;border:1px solid #d1d5db;border-radius:10px;font:inherit;font-size:17px}
+.form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.form .chk input{width:22px;min-height:22px;margin:3px 0 0}
+#rMsg{min-height:24px;font-weight:600}
+@media(max-width:820px){.reg .w{grid-template-columns:1fr}}
+</style>
+<section class="band reg" id="registro"><div class="w">
+  <div>
+    <h2>Prueba 14 días gratis</h2>
+    <p class="sub">Crea tu cuenta y empieza hoy mismo. Al terminar la prueba decides si continúas; no se te cobra nada sin tu permiso.</p>
+    <p>¿Ya tienes cuenta? <a href="app.html">Entra aquí</a>.</p>
+  </div>
+  <form class="form" id="fReg" novalidate>
+    <label>Nombre de tu negocio<input id="rEmp" required maxlength="120" autocomplete="organization" placeholder="Ej. Taller Hernández"></label>
+    <label>¿Cuántos trabajadores tienes?<input id="rN" type="number" min="1" max="10000" value="10" inputmode="numeric"></label>
+    <label>Tu correo<input id="rMail" type="email" required autocomplete="email"></label>
+    <label>Crea una contraseña (mínimo 8 caracteres)<input id="rPass" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label class="chk"><input type="checkbox" id="rAcepto"> <span>Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a> y los términos del servicio.</span></label>
+    <p id="rMsg" role="status"></p>
+    <button class="btn pri" type="submit" id="rBtn" style="width:100%">Crear mi cuenta gratis</button>
+  </form>
+</div></section>
+
+<footer style="border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:15px"><div class="w" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between">
+  <span>© <span id="anio"></span> <span class="nombreMarca">Checador</span>. Hecho en México.</span>
+  <span><a href="privacidad.html">Aviso de privacidad</a> · <a href="app.html">Entrar</a><span id="waTxt"></span></span>
+</div></footer>
+<a id="waBtn" class="btn pri hide" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;background:#25D366;z-index:6;box-shadow:0 10px 24px #0004">WhatsApp</a>
+
+<script src="lib/supabase.js"></script>
+<script>
+{
+// ====== Ajustes del negocio (cámbialos aquí) ======
+const CONFIG={marca:'Checador',whatsapp:'523141640508',base:99,porEmpleado:12};
+const SB_URL='https://czldxhrtwtyoexavgdgm.supabase.co',SB_KEY='sb_publishable_sjYFPcAT1MtbJic8QUeCvA_yANMJzeI';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.nombreMarca').forEach(x=>x.textContent=CONFIG.marca);$('anio').textContent=new Date().getFullYear();
+if(CONFIG.whatsapp){const w=$('waBtn');w.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hola, quiero información del checador de asistencia');w.classList.remove('hide');w.style.display='inline-flex'}
+else $('waBtn').style.display='none';
+// Calculadora de precio (precio de referencia de otros sistemas: desde $75 por usuario al mes)
+const fmt=n=>'$'+n.toLocaleString('es-MX');
+function calc(){const n=+$('nEmp').value,t=CONFIG.base+CONFIG.porEmpleado*n;$('nTxt').textContent=n;$('tot').textContent=fmt(t);
+  $('det').textContent=`${fmt(CONFIG.base)} + ${fmt(CONFIG.porEmpleado)} × ${n} trabajador${n===1?'':'es'}, más IVA`;
+  $('vs').textContent=`Otros sistemas cobran desde $75 por trabajador: unos ${fmt(75*n)} al mes por ${n} trabajador${n===1?'':'es'}.`}
+$('nEmp').oninput=calc;calc();
+// Registro
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
+$('fReg').onsubmit=async ev=>{ev.preventDefault();const m=$('rMsg'),b=$('rBtn');m.style.color='#b91c1c';
+  const emp=$('rEmp').value.trim(),n=Math.max(1,+$('rN').value||1),mail=$('rMail').value.trim(),pw=$('rPass').value;
+  if(!emp)return m.textContent='Escribe el nombre de tu negocio.';
+  if(!/^\S+@\S+\.\S+$/.test(mail))return m.textContent='Revisa tu correo.';
+  if(pw.length<8)return m.textContent='La contraseña debe tener al menos 8 caracteres.';
+  if(!$('rAcepto').checked)return m.textContent='Para continuar acepta el aviso de privacidad.';
+  b.disabled=true;m.style.color='#4b5563';m.textContent='Creando tu cuenta…';
+  try{const app=location.href.replace(/[^/]*([?#].*)?$/,'')+'app.html';
+    const {data,error}=await sb.auth.signUp({email:mail,password:pw,options:{data:{empresa:emp,empleados:n},emailRedirectTo:app}});
+    if(error){m.style.color='#b91c1c';m.textContent=/registered|exists/i.test(error.message)?'Ese correo ya tiene cuenta. Entra desde «Entrar».':/rate|limit/i.test(error.message)?'Hay muchos registros en este momento. Intenta en unos minutos o escríbenos.':'No se pudo crear la cuenta: '+error.message;b.disabled=false;return}
+    if(data.session){m.style.color='#15803d';m.textContent='¡Listo! Abriendo tu checador…';location.href=app;return}
+    m.style.color='#15803d';m.innerHTML=`¡Cuenta creada! Te enviamos un correo a <b>${mail.replace(/[<>&"]/g,'')}</b>. Ábrelo y toca el enlace para confirmar; después <a href="app.html">entra aquí</a>.`}
+  catch(e){m.style.color='#b91c1c';m.textContent='Sin conexión. Revisa tu internet e intenta de nuevo.';b.disabled=false}};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F1419">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg">
+<title>Checador de asistencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fd:Inter;--tint:#cfd6e4;--mu0:#9aa3b2;--hi:#f3f4f6;--camo:none;--camo-img:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%233d4a2b%22/%3E%3Cpath fill=%22%23556b2f%22 d=%22M128 42C131 49 120 51 111 54C103 57 91 62 78 62C65 62 43 64 35 56C28 48 29 22 33 13C36 5 47 5 57 5C67 5 82 7 94 13C106 19 125 35 128 42ZM128 282C131 289 120 291 111 294C103 297 91 302 78 302C65 302 43 304 35 296C28 288 29 262 33 253C36 245 47 245 57 245C67 245 82 247 94 253C106 259 125 275 128 282ZM184 115C182 125 156 140 143 142C130 145 116 133 105 129C94 125 81 121 77 117C74 112 80 111 85 104C90 97 95 77 106 74C117 70 138 78 151 84C164 91 185 105 184 115ZM88 -42C88 -39 80 -35 74 -33C69 -31 61 -28 55 -28C49 -28 44 -29 40 -33C36 -37 29 -48 31 -53C32 -58 41 -66 49 -65C56 -65 69 -54 76 -50C82 -46 88 -45 88 -42ZM88 198C88 201 80 205 74 207C69 209 61 212 55 212C49 212 44 211 40 207C36 203 29 192 31 187C32 182 41 174 49 175C56 175 69 186 76 190C82 194 88 195 88 198ZM216 174C216 181 206 191 197 195C188 199 176 198 163 196C151 195 129 192 122 186C115 180 114 170 121 162C127 154 148 141 160 139C173 137 189 145 198 151C207 156 216 166 216 174ZM11 86C11 91 -6 102 -13 105C-20 108 -27 106 -33 105C-39 104 -45 104 -50 100C-55 96 -64 87 -62 83C-59 79 -40 76 -32 74C-24 72 -19 70 -12 72C-4 74 11 81 11 86ZM251 86C251 91 234 102 227 105C220 108 213 106 207 105C201 104 195 104 190 100C185 96 176 87 178 83C181 79 200 76 208 74C216 72 221 70 228 72C236 74 251 81 251 86ZM80 138C82 144 86 151 81 154C77 157 62 159 51 158C40 156 19 148 15 143C12 139 25 135 30 130C35 125 38 117 44 115C50 114 59 116 65 120C71 124 77 133 80 138ZM320 138C322 144 326 151 321 154C317 157 302 159 291 158C280 156 259 148 255 143C252 139 265 135 270 130C275 125 278 117 284 115C290 114 299 116 305 120C311 124 317 133 320 138ZM209 99C212 106 215 112 205 119C195 125 163 138 149 139C134 139 122 130 121 123C119 115 132 102 140 94C148 86 160 75 168 72C175 69 180 72 187 76C194 81 206 92 209 99ZM195 13C189 20 175 26 165 31C155 37 142 47 134 47C125 47 116 40 113 32C109 24 108 6 113 -0C119 -7 131 -5 146 -7C160 -9 191 -13 199 -10C207 -6 200 6 195 13ZM195 253C189 260 175 266 165 271C155 277 142 287 134 287C125 287 116 280 113 272C109 264 108 246 113 240C119 233 131 235 146 233C160 231 191 227 199 230C207 234 200 246 195 253ZM59 21C59 30 60 42 53 46C46 49 28 45 18 42C8 38 -2 30 -9 25C-17 19 -31 15 -28 8C-26 1 -8 -13 5 -15C19 -17 46 -11 55 -5C64 1 60 13 59 21ZM59 261C59 270 60 282 53 286C46 289 28 285 18 282C8 278 -2 270 -9 265C-17 259 -31 255 -28 248C-26 241 -8 227 5 225C19 223 46 229 55 235C64 241 60 253 59 261ZM299 21C299 30 300 42 293 46C286 49 268 45 258 42C248 38 238 30 231 25C223 19 209 15 212 8C214 1 232 -13 245 -15C259 -17 286 -11 295 -5C304 1 300 13 299 21ZM299 261C299 270 300 282 293 286C286 289 268 285 258 282C248 278 238 270 231 265C223 259 209 255 212 248C214 241 232 227 245 225C259 223 286 229 295 235C304 241 300 253 299 261Z%22/%3E%3Cpath fill=%22%232b3420%22 d=%22M48 123C48 127 42 127 37 130C32 133 26 143 18 143C11 144 1 137 -5 132C-12 126 -22 117 -19 111C-16 105 3 96 13 96C22 95 32 103 38 108C43 112 48 119 48 123ZM288 123C288 127 282 127 277 130C272 133 266 143 258 143C251 144 241 137 235 132C228 126 218 117 221 111C224 105 243 96 253 96C262 95 272 103 278 108C283 112 288 119 288 123ZM89 108C89 116 97 125 90 130C82 135 56 140 43 139C29 137 14 126 9 120C3 114 4 108 10 102C17 97 32 88 46 85C59 82 83 81 90 85C98 89 89 101 89 108ZM329 108C329 116 337 125 330 130C322 135 296 140 283 139C269 137 254 126 249 120C243 114 244 108 250 102C257 97 272 88 286 85C299 82 323 81 330 85C338 89 329 101 329 108ZM57 -61C57 -56 39 -40 29 -35C19 -29 6 -26 -2 -28C-10 -29 -15 -39 -18 -44C-22 -49 -29 -56 -25 -61C-21 -65 -3 -71 7 -71C16 -72 22 -67 30 -65C38 -63 57 -66 57 -61ZM57 179C57 184 39 200 29 205C19 211 6 214 -2 212C-10 211 -15 201 -18 196C-22 191 -29 184 -25 179C-21 175 -3 169 7 169C16 168 22 173 30 175C38 177 57 174 57 179ZM297 -61C297 -56 279 -40 269 -35C259 -29 246 -26 238 -28C230 -29 225 -39 222 -44C218 -49 211 -56 215 -61C219 -65 237 -71 247 -71C256 -72 262 -67 270 -65C278 -63 297 -66 297 -61ZM297 179C297 184 279 200 269 205C259 211 246 214 238 212C230 211 225 201 222 196C218 191 211 184 215 179C219 175 237 169 247 169C256 168 262 173 270 175C278 177 297 174 297 179ZM-17 -54C-19 -50 -33 -47 -42 -43C-50 -39 -56 -32 -66 -32C-77 -31 -100 -36 -106 -40C-111 -45 -109 -55 -102 -61C-94 -66 -74 -71 -61 -73C-49 -75 -36 -75 -29 -72C-21 -69 -15 -59 -17 -54ZM-17 186C-19 190 -33 193 -42 197C-50 201 -56 208 -66 208C-77 209 -100 204 -106 200C-111 195 -109 185 -102 179C-94 174 -74 169 -61 167C-49 165 -36 165 -29 168C-21 171 -15 181 -17 186ZM223 -54C221 -50 207 -47 198 -43C190 -39 184 -32 174 -32C163 -31 140 -36 134 -40C129 -45 131 -55 138 -61C146 -66 166 -71 179 -73C191 -75 204 -75 211 -72C219 -69 225 -59 223 -54ZM223 186C221 190 207 193 198 197C190 201 184 208 174 208C163 209 140 204 134 200C129 195 131 185 138 179C146 174 166 169 179 167C191 165 204 165 211 168C219 171 225 181 223 186ZM124 42C123 47 106 52 98 55C90 57 86 59 76 58C67 58 47 55 43 51C38 46 45 36 50 30C56 23 68 12 78 11C87 10 99 19 106 24C114 29 126 36 124 42ZM124 282C123 287 106 292 98 295C90 297 86 299 76 298C67 298 47 295 43 291C38 286 45 276 50 270C56 263 68 252 78 251C87 250 99 259 106 264C114 269 126 276 124 282ZM136 53C138 59 137 68 129 71C121 73 96 70 89 68C81 66 86 62 84 57C82 52 76 43 78 39C81 34 93 31 99 31C105 31 110 34 116 37C122 41 134 48 136 53ZM136 293C138 299 137 308 129 311C121 313 96 310 89 308C81 306 86 302 84 297C82 292 76 283 78 279C81 274 93 271 99 271C105 271 110 274 116 277C122 281 134 288 136 293ZM-7 -40C-7 -35 -25 -30 -32 -26C-39 -22 -44 -14 -50 -16C-57 -18 -67 -32 -70 -39C-72 -45 -68 -50 -65 -52C-63 -55 -61 -54 -55 -55C-50 -56 -39 -61 -31 -58C-23 -56 -7 -46 -7 -40ZM-7 200C-7 205 -25 210 -32 214C-39 218 -44 226 -50 224C-57 222 -67 208 -70 201C-72 195 -68 190 -65 188C-63 185 -61 186 -55 185C-50 184 -39 179 -31 182C-23 184 -7 194 -7 200ZM233 -40C233 -35 215 -30 208 -26C201 -22 196 -14 190 -16C183 -18 173 -32 170 -39C168 -45 172 -50 175 -52C177 -55 179 -54 185 -55C190 -56 201 -61 209 -58C217 -56 233 -46 233 -40ZM233 200C233 205 215 210 208 214C201 218 196 226 190 224C183 222 173 208 170 201C168 195 172 190 175 188C177 185 179 186 185 185C190 184 201 179 209 182C217 184 233 194 233 200ZM151 -18C151 -11 141 1 133 7C125 13 115 19 105 19C95 18 76 12 73 5C69 -1 80 -15 85 -22C90 -28 96 -34 104 -36C112 -38 123 -36 131 -33C139 -30 150 -25 151 -18ZM151 222C151 229 141 241 133 247C125 253 115 259 105 259C95 258 76 252 73 245C69 239 80 225 85 218C90 212 96 206 104 204C112 202 123 204 131 207C139 210 150 215 151 222Z%22/%3E%3Cpath fill=%22%236f7a45%22 d=%22M161 162C160 166 149 164 145 166C141 167 143 170 137 169C131 169 114 167 111 164C108 160 112 152 116 148C121 144 132 138 138 138C143 137 147 139 151 143C155 147 162 158 161 162ZM124 107C122 111 119 118 115 120C112 123 109 124 103 124C97 123 83 122 80 118C77 114 81 102 84 99C87 96 92 98 99 98C105 98 121 97 125 99C129 100 126 104 124 107ZM164 95C166 99 167 106 163 108C159 111 147 111 140 110C132 109 122 105 120 101C117 97 121 90 123 87C126 84 131 84 135 84C140 84 146 85 151 87C155 89 162 92 164 95ZM100 44C103 49 99 57 92 59C84 62 65 59 55 58C45 58 35 64 32 58C28 53 31 30 35 24C39 18 49 21 56 22C63 23 70 26 78 29C85 33 98 39 100 44ZM100 284C103 289 99 297 92 299C84 302 65 299 55 298C45 298 35 304 32 298C28 293 31 270 35 264C39 258 49 261 56 262C63 263 70 266 78 269C85 273 98 279 100 284ZM47 -31C47 -26 45 -19 42 -15C38 -12 32 -8 27 -9C21 -10 12 -15 9 -20C5 -24 2 -30 5 -34C9 -38 23 -42 29 -44C35 -46 38 -47 41 -45C44 -43 47 -36 47 -31ZM47 209C47 214 45 221 42 225C38 228 32 232 27 231C21 230 12 225 9 220C5 216 2 210 5 206C9 202 23 198 29 196C35 194 38 193 41 195C44 197 47 204 47 209ZM287 -31C287 -26 285 -19 282 -15C278 -12 272 -8 267 -9C261 -10 252 -15 249 -20C245 -24 242 -30 245 -34C249 -38 263 -42 269 -44C275 -46 278 -47 281 -45C284 -43 287 -36 287 -31ZM287 209C287 214 285 221 282 225C278 228 272 232 267 231C261 230 252 225 249 220C245 216 242 210 245 206C249 202 263 198 269 196C275 194 278 193 281 195C284 197 287 204 287 209ZM90 108C90 111 79 116 72 119C65 122 54 130 49 129C44 127 44 117 42 111C40 106 33 99 35 97C38 95 50 97 56 98C62 98 64 98 70 100C76 102 90 105 90 108ZM330 108C330 111 319 116 312 119C305 122 294 130 289 129C284 127 284 117 282 111C280 106 273 99 275 97C278 95 290 97 296 98C302 98 304 98 310 100C316 102 330 105 330 108Z%22/%3E%3Cpath fill=%22%231d2416%22 d=%22M162 -2C164 1 171 8 169 9C167 11 155 7 149 6C143 5 134 5 131 3C128 1 131 -2 133 -6C134 -9 136 -15 140 -16C144 -17 153 -13 157 -10C161 -8 160 -6 162 -2ZM162 238C164 241 171 248 169 249C167 251 155 247 149 246C143 245 134 245 131 243C128 241 131 238 133 234C134 231 136 225 140 224C144 223 153 227 157 230C161 232 160 234 162 238ZM23 123C23 126 13 129 6 132C-1 135 -13 139 -20 140C-27 140 -32 138 -35 134C-38 131 -42 121 -39 118C-36 114 -23 113 -16 113C-8 112 -0 114 6 116C13 117 23 121 23 123ZM263 123C263 126 253 129 246 132C239 135 227 139 220 140C213 140 208 138 205 134C202 131 198 121 201 118C204 114 217 113 224 113C232 112 240 114 246 116C253 117 263 121 263 123ZM12 95C11 99 9 102 3 105C-3 108 -16 114 -22 113C-28 112 -28 105 -30 100C-32 95 -38 85 -35 82C-33 78 -23 79 -15 79C-7 78 9 77 14 80C18 83 14 91 12 95ZM252 95C251 99 249 102 243 105C237 108 224 114 218 113C212 112 212 105 210 100C208 95 202 85 205 82C207 78 217 79 225 79C233 78 249 77 254 80C258 83 254 91 252 95ZM24 51C22 55 21 57 16 60C11 63 1 70 -4 70C-10 70 -13 65 -16 60C-18 55 -22 46 -20 42C-18 38 -12 37 -5 37C2 36 20 35 25 38C30 40 25 48 24 51ZM24 291C22 295 21 297 16 300C11 303 1 310 -4 310C-10 310 -13 305 -16 300C-18 295 -22 286 -20 282C-18 278 -12 277 -5 277C2 276 20 275 25 278C30 280 25 288 24 291ZM264 51C262 55 261 57 256 60C251 63 241 70 236 70C230 70 227 65 224 60C222 55 218 46 220 42C222 38 228 37 235 37C242 36 260 35 265 38C270 40 265 48 264 51ZM264 291C262 295 261 297 256 300C251 303 241 310 236 310C230 310 227 305 224 300C222 295 218 286 220 282C222 278 228 277 235 277C242 276 260 275 265 278C270 280 265 288 264 291ZM195 169C195 173 193 181 189 183C184 185 173 182 168 181C163 179 163 176 159 173C155 170 142 166 144 162C146 159 164 153 172 152C179 152 188 155 191 158C195 161 196 164 195 169ZM2 161C2 164 -5 175 -11 178C-16 181 -26 179 -32 178C-37 177 -44 176 -46 173C-47 170 -44 164 -41 161C-39 158 -35 156 -30 155C-26 154 -17 156 -12 157C-7 158 2 157 2 161ZM242 161C242 164 235 175 229 178C224 181 214 179 208 178C203 177 196 176 194 173C193 170 196 164 199 161C201 158 205 156 210 155C214 154 223 156 228 157C233 158 242 157 242 161Z%22/%3E%3C/svg%3E");--c1:#2F6FED;--on1:#fff;--c2:#0F1419;--c3:#3A4452;--on3:#fff;--c4:#D64545;--blue:var(--c1);--pale:#f1f3f6;--ink:#111827;--mut:#5d6573;--line:#dde1e7;--ok:#0f8a4a;--bad:#c62828;--warn:#b26a00;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:var(--fd),Inter,sans-serif;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+button.pri{background:var(--c1);border-color:var(--c1);color:var(--on1)}
+button.dan{color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+input,select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
+label input,label select{margin-top:4px;color:var(--ink)}
+.top{background-color:var(--c2);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background-image:none;background:linear-gradient(color-mix(in srgb,var(--c2) 82%,transparent),color-mix(in srgb,var(--c2) 82%,transparent)),var(--camo);background-size:auto,240px;color:#fff;padding:12px max(3vw,14px);position:relative;border-bottom:2px solid var(--c1)}
+.brand{display:flex;align-items:center;gap:12px;flex:1}
+.brand img{height:44px;width:auto;max-width:140px;object-fit:contain}
+.top h1{font-size:22px;text-transform:uppercase;letter-spacing:2px;color:var(--c1);font-weight:600}
+.top button{background:transparent;color:#fff;border-color:#ffffff40}
+.top button.on{background:var(--c1);border-color:var(--c1);color:var(--on1)}
+h1,h2,h3{font-weight:700}
+.wrap{padding:20px max(3vw,14px);max-width:1300px;margin:0 auto}
+.hide{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--pale)}
+td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.anul td{opacity:.5;text-decoration:line-through}.anul td:last-child,.anul td:nth-last-child(2){text-decoration:none;opacity:1}
+.t-in{background:#e3f5ea;color:var(--ok)}.t-out{background:#e8ecff;color:var(--blue)}.t-late{background:#fff1dc;color:var(--warn)}.t-al{background:#fde7e7;color:var(--bad)}
+.thumb{width:48px;height:36px;object-fit:cover;border-radius:6px;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 160px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.modal{position:fixed;inset:0;background:#0d102099;display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.modal .card{width:min(560px,100%);max-height:94vh;overflow:auto}
+.muted{color:var(--mut);font-size:14px}
+.warnbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff4e0;color:#6b4300;border:1px solid #f1d29a;border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.warnbar span{flex:1 1 240px}
+.ayuda details{border-bottom:1px solid var(--line);padding:12px 0}.ayuda summary{cursor:pointer;font-weight:600;font-size:17px}.ayuda p{margin:8px 0 0;max-width:75ch}
+.diag{list-style:none;padding:0;margin:8px 0 0}.diag li{padding:6px 0;border-bottom:1px solid var(--line)}
+.nube{font-size:13px;padding:6px 10px;border-radius:99px;background:#ffffff1a;color:#e5e7eb;white-space:nowrap}.nube.nok{background:#16a34a33;color:#bbf7d0}.nube.nmal{background:#dc262640;color:#fecaca}.nube:empty{display:none}
+.zona{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.zona b{flex:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;z-index:40;max-width:min(560px,92vw);box-shadow:0 8px 24px #0005}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><img id="logoTop" class="hide" alt="Logo"><h1 id="nameTop">Checador de asistencia</h1></div>
+  <span class="nube" id="nube" title="Estado de la nube"></span>
+  <button id="tabK" class="on">Checador</button>
+  <button id="tabA">Administración</button>
+</div>
+
+<!-- ============ CHECADOR ============ -->
+<style>
+#vK{background-color:var(--c2);--pn:color-mix(in srgb,var(--c2) 90%,var(--tint));--pl:color-mix(in srgb,var(--tint) 12%,transparent);--mu:var(--mu0);background:linear-gradient(color-mix(in srgb,var(--c2) 93%,transparent),color-mix(in srgb,var(--c2) 93%,transparent)),var(--camo);background-size:auto,420px;color:#fff;min-height:calc(100vh - 64px);padding:clamp(20px,2.6vw,32px) clamp(14px,2.5vw,28px)}
+.kiosk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:clamp(14px,2vw,28px);max-width:1400px;margin:0 auto}
+.cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;border:3px solid var(--pl);transition:border-color .2s}
+#vK[data-s=rec] .cam{border-color:var(--c1)}#vK[data-s=ok] .cam{border-color:#22a35a}#vK[data-s=bad] .cam{border-color:var(--c4)}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.guide .mask{fill:#000000a6}
+.guide ellipse{fill:none;stroke:var(--gc,#ffffffb0);stroke-width:5;stroke-dasharray:var(--gd,12 9);transition:stroke .2s}
+#vK[data-s=rec]{--gc:var(--c1);--gd:none}#vK[data-s=bad]{--gc:var(--c4)}#vK[data-s=ok]{--gc:#22a35a;--gd:none}#vK[data-s=warn]{--gc:#ffb020}
+.cam .start{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(color-mix(in srgb,var(--c2) 90%,transparent),color-mix(in srgb,var(--c2) 90%,transparent)),var(--camo);background-size:auto,320px}
+.cam .start img{max-height:110px;max-width:60%;object-fit:contain}
+.cam .start h2{font-size:clamp(28px,3.6vw,44px);text-transform:uppercase;color:var(--c1);letter-spacing:.5px}
+.cam .start button{min-height:68px;font-size:22px;padding:0 38px;border-radius:14px;font-family:var(--fd),Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.go{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:#000000b3;text-align:center;padding:20px}
+.go .q{font-family:var(--fd),Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;letter-spacing:.5px}
+.gobtns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.go button{min-width:220px;min-height:104px;padding:0 34px;border-radius:12px;border:0;background:var(--c1);color:var(--on1);font-family:var(--fd),Inter,sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;text-transform:uppercase;letter-spacing:1px;box-shadow:0 8px 24px #00000059}
+.go button small{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;opacity:.75;margin-top:-2px}
+.go button.mine{min-height:48px;min-width:0;font-size:16px;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;background:transparent;color:#fff;border:1px solid #ffffff59;box-shadow:none;padding:0 20px}
+.ok.info{background:var(--c2);color:#fff}.ok table{border-collapse:collapse;font-size:18px;margin-top:6px;min-width:min(520px,90vw)}.ok td,.ok th{padding:6px 12px;border-bottom:1px solid #ffffff26;text-align:left}.ok th{background:transparent;color:#ffffffb3;font-size:14px}
+.go button.out{background:var(--c3);color:var(--on3);border:1px solid #ffffff26}
+.go button:active{transform:scale(.98)}
+.cancel{position:absolute;top:14px;right:14px;background:#000000b3;color:#fff;border-color:#ffffff40}
+.say{margin-top:14px;border-radius:12px;padding:16px 22px;background:var(--pn);border:1px solid var(--pl);font-family:var(--fd),Inter,system-ui,sans-serif;font-size:clamp(22px,2.8vw,32px);font-weight:600;line-height:1.2;min-height:80px;display:flex;align-items:center;transition:background .2s}
+#vK[data-s=rec] .say{background:var(--c1);color:var(--on1);border-color:var(--c1)}#vK[data-s=bad] .say{background:var(--c4);border-color:var(--c4)}#vK[data-s=ok] .say{background:#22a35a;border-color:#22a35a}#vK[data-s=warn] .say{background:#8a5600;border-color:#8a5600}
+.steps{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.steps span{flex:1 1 110px;padding:10px 12px;border-radius:10px;background:var(--pn);color:var(--mu);font-weight:600;font-size:15px;text-align:center}
+.steps span.on{background:var(--c1);color:var(--on1)}.steps span.done{background:#22a35a33;color:#5fd38f}
+.side{display:flex;flex-direction:column;gap:16px}
+.clockbox{background:var(--pn);border:1px solid var(--pl);border-radius:14px;padding:18px 20px}
+.clock{font-family:var(--fd),Inter,system-ui,sans-serif;font-size:clamp(56px,7.4vw,104px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--c1)}
+.date{color:var(--mu);font-size:18px;margin-top:8px}.date::first-letter{text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--pn);border:1px solid var(--pl);border-radius:12px;padding:12px 14px}
+.stats b{display:block;font-family:var(--fd),Inter,system-ui,sans-serif;font-size:36px;font-weight:600;line-height:1.1;color:var(--hi)}
+.stats span{color:var(--mu);font-size:13px}
+.feedbox{background:var(--pn);border:1px solid var(--pl);border-radius:14px;padding:14px 18px;flex:1}
+.feedbox h3{font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:1.5px;color:var(--c1);font-weight:600}
+.feed{list-style:none;padding:0;margin:0;max-height:42vh;overflow:auto}
+.feed li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--pl)}
+.feed li:last-child{border:0}
+.feed img,.feed .ph{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--pl);flex:none}
+.feed .who{flex:1}.feed .who b{display:block;font-weight:600}.feed .who small{color:var(--mu)}
+.feed .tag.t-in{background:var(--c1);color:var(--on1)}.feed .tag.t-out{background:var(--c3);color:var(--on3)}
+.feed .t{font-family:var(--fd),Inter,system-ui,sans-serif;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.ghost{background:transparent;color:#ddd;border-color:var(--pl)}
+.ok{position:fixed;inset:0;background:var(--c1);color:var(--on1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:30;text-align:center;padding:20px}
+.ok.salida{background:var(--c3);color:var(--on3)}.ok.tarde{background:#b26a00;color:#fff}.ok.err{background:var(--c4);color:#fff}
+.ok img{width:210px;height:210px;object-fit:cover;border-radius:50%;border:6px solid currentColor}
+.ok .big{font-size:clamp(42px,6.5vw,84px);text-transform:uppercase;letter-spacing:1px}
+.ok .name{font-size:clamp(24px,3.4vw,40px);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.keys button{min-height:64px;font-size:26px}
+.pinshow{font-family:var(--fd),Inter,system-ui,sans-serif;font-size:36px;letter-spacing:10px;text-align:center;min-height:50px}
+@media(max-width:860px){.kiosk{grid-template-columns:1fr}.feed{max-height:none}}
+.top,#vK,.cam .start{background-color:var(--c2)!important}
+</style>
+<section id="vK" data-s="idle">
+  <div class="kiosk">
+    <div>
+      <div class="cam">
+        <video id="vid" autoplay muted playsinline></video>
+        <svg class="guide" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs><mask id="hole"><rect width="400" height="300" fill="#fff"/><ellipse cx="200" cy="145" rx="88" ry="112" fill="#000"/></mask></defs>
+          <rect class="mask" width="400" height="300" mask="url(#hole)"/>
+          <ellipse cx="200" cy="145" rx="88" ry="112"/>
+        </svg>
+        <div class="go hide" id="goBox"><span class="q">¿Qué vas a registrar?</span><div class="gobtns"><button id="btnIn">Entrada<small>Voy llegando</small></button><button id="btnOut" class="out">Salida<small>Ya me voy</small></button></div><button class="mine" id="btnMine">Consultar mis horas</button></div>
+        <button class="cancel hide" id="btnCancel">✕ Cancelar</button>
+        <div class="start" id="startBox">
+          <img id="logoStart" class="hide" alt="Logo"><h2 id="nameStart">Checador de asistencia</h2>
+          <p id="loadMsg" style="color:var(--mu);margin:0">Toca para encender la cámara</p>
+          <button class="pri" id="btnStart">Iniciar checador</button>
+        </div>
+      </div>
+      <div class="say" id="say">Toca «Iniciar checador»</div>
+      <div class="steps" id="steps"><span id="step1">1 · Pon tu cara en el óvalo</span><span>2 · Parpadea o voltea</span><span>3 · ¡Listo!</span></div>
+    </div>
+    <div class="side">
+      <div class="clockbox">
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date"></div>
+      </div>
+      <div class="stats">
+        <div><b id="stIn">0</b><span>Trabajando ahora</span></div>
+        <div><b id="stTot">0</b><span>Checadas hoy</span></div>
+        <div><b id="stLate">0</b><span>Retardos hoy</span></div>
+      </div>
+      <div class="feedbox"><h3>Últimos registros</h3><ul class="feed" id="feed"></ul></div>
+      <button class="ghost" id="btnFull">Pantalla completa</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<style>
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.sub button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--pale);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--fd),Inter,system-ui,sans-serif;font-size:30px;color:var(--blue)}
+pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-size:13px}
+</style>
+<section id="vA" class="wrap hide">
+  <div class="sub">
+    <button data-s="emp" class="on">Empleados</button>
+    <button data-s="rep">Reportes</button>
+    <button data-s="cfg">Ajustes</button>
+    <button data-s="ayu">Ayuda</button>
+    <button id="btnLock" style="margin-left:auto">Cerrar sesión</button>
+  </div>
+  <div class="warnbar hide" id="bakWarn"><span id="bakTxt">No has descargado un respaldo en más de 7 días.</span><button id="bakNow">Descargar respaldo ahora</button></div>
+
+  <div id="sEmp">
+    <div class="row" style="margin-bottom:14px">
+      <input id="empQ" placeholder="Buscar empleado…">
+      <button class="pri" id="btnNewEmp" style="flex:0 0 auto">+ Nuevo empleado</button>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Foto</th><th>No.</th><th>Nombre</th><th>Puesto</th><th>Horario</th><th>Cara</th><th class="fpcol">Huella</th><th>Consentimiento</th><th></th></tr></thead><tbody id="empTb"></tbody></table></div>
+  </div>
+
+  <div id="sRep" class="hide">
+    <div class="row" style="margin-bottom:14px">
+      <label>Desde<input type="date" id="rFrom"></label>
+      <label>Hasta<input type="date" id="rTo"></label>
+      <label>Empleado<select id="rEmp"></select></label>
+      <button id="btnManual" style="flex:0 0 auto;margin-bottom:12px">+ Registro manual</button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="row" style="margin-bottom:8px"><h3 style="font-size:20px">Resumen por día</h3><button id="csvSum" style="flex:0 0 auto">Descargar Excel (CSV)</button></div>
+    <div class="scroll" style="margin-bottom:26px"><table><thead><tr><th>Fecha</th><th>Empleado</th><th>Entrada</th><th>Salida</th><th class="n">Horas</th><th>Notas</th></tr></thead><tbody id="sumTb"></tbody></table></div>
+    <div class="row" style="margin-bottom:8px"><h3 style="font-size:20px">Horas por semana y horas extra</h3><button id="csvWeek" style="flex:0 0 auto">Descargar Excel (CSV)</button></div>
+    <p class="muted" id="weekNote" style="margin-top:0"></p>
+    <div class="scroll" style="margin-bottom:26px"><table><thead><tr><th>Semana (lunes)</th><th>Empleado</th><th class="n">Días</th><th class="n">Horas</th><th class="n">Horas extra</th><th>Notas</th></tr></thead><tbody id="weekTb"></tbody></table></div>
+    <div class="row" style="margin-bottom:8px"><h3 style="font-size:20px">Todos los registros</h3><button id="csvRec" style="flex:0 0 auto">Descargar Excel (CSV)</button></div>
+    <div class="scroll"><table><thead><tr><th>Evidencia</th><th>Fecha</th><th>Hora</th><th>Empleado</th><th>Tipo</th><th>Método</th><th>Avisos</th><th></th></tr></thead><tbody id="recTb"></tbody></table></div>
+  </div>
+
+  <div id="sAyu" class="hide">
+    <div class="card ayuda">
+      <h3>Guía rápida</h3>
+      <details open><summary>¿Cómo checan los trabajadores?</summary><p>Tocan <b>Entrada</b> o <b>Salida</b>, ponen la cara en el óvalo y parpadean (o voltean la cabeza y regresan). Sale una pantalla de color con su nombre y la hora. Si está activada la huella, también pueden poner el dedo en el lector.</p></details>
+      <details><summary>No reconoce a alguien</summary><p>Que se quite la gorra o los lentes oscuros, baje el cubrebocas un momento y mire de frente con buena luz. Si sigue fallando, entra a Empleados → Editar → <b>Registrar cara</b> otra vez, y agrega <b>variantes</b> si usa cubrebocas, lentes o gorra. Mientras tanto, regístrale la checada con <b>+ Registro manual</b> en Reportes.</p></details>
+      <details><summary>Alguien olvidó checar o se equivocó</summary><p>En Reportes puedes <b>Editar</b> o <b>Anular</b> un registro, o agregar uno manual. Siempre pide el motivo y guarda el historial: por ley los registros no se borran.</p></details>
+      <details><summary>Se fue la luz, el internet o se reinició el equipo</summary><p>No pasa nada: todo se guarda en el equipo y no necesita internet. Al volver a abrir el archivo, el checador arranca solo. Si la cámara se desconecta, se reconecta sola.</p></details>
+      <details><summary>Respaldos</summary><p>Descarga un respaldo cada semana (Ajustes → Descargar respaldo) y guárdalo en una USB o en tu correo. El sistema te avisa si pasan más de 7 días.</p></details>
+      <details><summary>Registro de jornada 2027</summary><p>Desde el 1 de enero de 2027 las empresas deben llevar un registro electrónico de entradas y salidas. Este checador guarda cada registro con un sello que detecta alteraciones, no permite borrar registros (solo anularlos con motivo), calcula las horas por semana y las horas extra según la jornada máxima de cada año, y cada trabajador puede consultar sus horas en el checador. Las reglas detalladas aún no se publican; cuando salgan se ajustará.</p></details>
+      <details><summary>Dejar el equipo fijo como checador</summary><p>Pon la computadora o tablet en la entrada, con la cámara a la altura de la cara y buena luz de frente (no una ventana detrás de la persona). Toca «Pantalla completa». Para que nadie pueda cerrarlo, crea un acceso directo de Chrome con la opción <b>--kiosk</b> y el archivo del checador. Si alguien cambia la hora del equipo, los registros quedan marcados para revisar.</p></details>
+      <details><summary>Datos de la cara y privacidad</summary><p>Antes de registrar la cara de alguien, imprime su formato de consentimiento (Empleados → Editar → Imprimir formato) y que lo firme. Las fotos de cada checada se borran solas después de los días que elijas en Ajustes.</p></details>
+    </div>
+  </div>
+  <div id="sCfg" class="hide">
+    <div class="row" style="align-items:start">
+      <div class="card">
+        <h3 style="margin-bottom:12px">General</h3>
+        <label>Contraseña de administrador (solo números)<input id="cAdm" inputmode="numeric" maxlength="8"></label>
+        <label>Jornada máxima semanal (horas)<input id="cJor" type="number" min="1" max="72"></label>
+        <p class="muted" style="margin:-6px 0 12px">Por ley baja cada año: 46 h en 2027, 44 en 2028, 42 en 2029 y 40 en 2030. Si lo dejas vacío se ajusta solo.</p>
+        <label>Minutos de tolerancia antes de marcar retardo<input id="cTol" type="number" min="0"></label>
+        <label>Segundos mínimos entre dos checadas de la misma persona<input id="cCool" type="number" min="10"></label>
+        <label>Qué tan estricto es el reconocimiento de cara
+          <select id="cThr"><option value="0.45">Muy estricto</option><option value="0.5">Normal (recomendado)</option><option value="0.55">Flexible</option></select></label>
+        <button class="pri" id="btnSaveCfg">Guardar ajustes</button>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px">Imagen de la empresa</h3>
+        <label>Estilo<select id="cTema"><option value="neutro">Neutro (para cualquier empresa)</option><option value="militar">Militar / camuflaje</option></select></label>
+        <label>Nombre que aparece arriba<input id="cName" placeholder="Ej. Ferretería López"></label>
+        <label>Logo (PNG con fondo transparente se ve mejor)<input type="file" id="cLogo" accept="image/*" style="padding-top:9px"></label>
+        <div class="row" style="align-items:center;margin-bottom:12px"><img id="cLogoPrev" alt="" style="max-height:60px;max-width:160px;object-fit:contain;flex:0 0 auto;background:var(--c2);padding:6px;border-radius:8px" class="hide"><button id="cLogoDel" class="dan hide" style="flex:0 0 auto">Quitar logo</button></div>
+        <div class="row">
+          <label>Color principal<input type="color" id="cC1" style="padding:4px"></label>
+          <label>Fondo<input type="color" id="cC2" style="padding:4px"></label>
+          <label>Secundario<input type="color" id="cC3" style="padding:4px"></label>
+          <label>Alertas<input type="color" id="cC4" style="padding:4px"></label>
+        </div>
+        <div class="row"><button id="cBrandReset" style="flex:0 0 auto">Colores originales</button><button class="pri" id="cBrandSave">Guardar imagen</button></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px">Respaldo</h3>
+        <p class="muted">Descarga un respaldo completo (empleados, caras y registros) y guárdalo seguido. Con él también puedes pasar todo a otra tablet.</p>
+        <div class="row"><button id="btnBak">Descargar respaldo</button><button id="btnRes">Restaurar respaldo</button></div>
+        <input type="file" id="fRes" accept=".json" class="hide">
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-bottom:6px">Huella digital (opcional)</h3>
+      <p class="muted">Actívala solo si tienes un lector de huella SecuGen (por ejemplo Hamster Pro 20) conectado a este equipo y su programa «SgiBioSrv» instalado. Si no, el checador sigue funcionando solo con la cara.</p>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input id="fpOn" type="checkbox" style="width:22px;min-height:22px;margin:0"> Usar lector de huella</label>
+      <div class="row">
+        <label>Puerto del programa del lector<input id="fpPort" type="number" placeholder="8443"></label>
+        <label>Qué tan estricta es la comparación<select id="fpThr"><option value="80">Flexible</option><option value="100">Normal (recomendado)</option><option value="130">Estricta</option></select></label>
+        <label>Licencia de SecuGen (si tienes)<input id="fpLic" placeholder="Opcional"></label>
+      </div>
+      <div class="row" style="align-items:center"><button id="fpTest" style="flex:0 0 auto">Probar lector</button><button class="pri" id="fpSave" style="flex:0 0 auto">Guardar</button><span class="muted" id="fpMsg"></span></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="row" style="align-items:center;margin-bottom:6px"><h3>Estado del sistema</h3><button class="pri" id="btnDiag" style="flex:0 0 auto">Revisar ahora</button></div>
+      <ul id="diagOut" class="diag"><li class="muted">Toca «Revisar ahora» para comprobar cámara, reconocimiento, espacio, respaldos y empleados.</li></ul>
+      <label style="margin-top:10px">Borrar las fotos de evidencia después de (días)<input id="cFotoDias" type="number" min="7" style="max-width:200px"></label>
+    </div>
+    <div class="card" style="margin-top:14px" id="cuentaCard">
+      <h3 style="margin-bottom:6px">Tu cuenta</h3>
+      <p class="muted" id="ctEmpresa"></p>
+      <div class="row" style="align-items:center"><div><b id="ctEstado"></b><div class="muted" id="ctCobro"></div></div><button class="pri" id="ctPagar" style="flex:0 0 auto">Pagar con Mercado Pago</button></div>
+      <p class="muted" id="ctSync"></p>
+      <div class="row"><button id="ctSyncNow" style="flex:0 0 auto">Sincronizar ahora</button><button id="ctPass" style="flex:0 0 auto">Cambiar contraseña</button><button id="ctSalir" class="dan" style="flex:0 0 auto">Cerrar sesión de la cuenta</button></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-bottom:6px">Lugares de trabajo (para checar en campo)</h3>
+      <p class="muted">Los trabajadores de campo checan desde su celular con su cara y su ubicación. Si a un trabajador le pones «Solo en los lugares de trabajo», el sistema no le deja checar fuera de estos lugares.</p>
+      <div id="zonasList"></div>
+      <div class="row" style="margin-top:10px"><label>Nombre del lugar<input id="zNom" placeholder="Ej. Obra Zapopan"></label><label>Radio permitido (metros)<input id="zRad" type="number" min="30" value="150"></label></div>
+      <div class="row"><label>Latitud<input id="zLat" inputmode="decimal" placeholder="20.6736"></label><label>Longitud<input id="zLng" inputmode="decimal" placeholder="-103.3440"></label></div>
+      <div class="row"><button id="zAqui" style="flex:0 0 auto">Usar mi ubicación actual</button><button class="pri" id="zAdd" style="flex:0 0 auto">Agregar lugar</button></div>
+      <p class="muted">Tip: en Google Maps deja presionado el lugar, copia las coordenadas (por ejemplo «20.6736, -103.344») y pégalas en Latitud.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODALES ============ -->
+<div class="modal hide" id="mPin"><div class="card">
+  <h2 id="pinTitle" style="font-size:24px">Acceso de administrador</h2>
+  <p class="muted" id="pinSub"></p>
+  <div class="pinshow" id="pinShow"></div>
+  <div class="keys" id="keys"></div>
+  <div class="row" style="margin-top:12px"><button id="pinCancel">Cancelar</button><button class="pri" id="pinOk">Aceptar</button></div>
+</div></div>
+
+<div class="modal hide" id="mEmp"><div class="card">
+  <h2 style="font-size:24px;margin-bottom:14px" id="empTitle">Empleado</h2>
+  <label>Número de empleado<input id="eNum"></label>
+  <label>Nombre completo<input id="eNom"></label>
+  <label>Puesto<input id="ePue"></label>
+  <div class="row"><label>Hora de entrada<input id="eIn" type="time" value="09:00"></label><label>Hora de salida<input id="eOut" type="time" value="18:00"></label></div>
+  <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input id="eCon" type="checkbox" style="width:22px;min-height:22px;margin:0"> Firmó su consentimiento para usar su cara (aviso de privacidad)</label>
+  <div class="card" style="background:var(--pale);border:0;margin-bottom:12px">
+    <div class="cam" style="aspect-ratio:4/3;margin-bottom:10px"><video id="eVid" autoplay muted playsinline></video></div>
+    <p id="eFaceMsg" style="margin:0 0 10px;font-weight:600">Sin cara registrada.</p>
+    <div class="row"><button id="btnFace" class="pri">Registrar cara</button><button id="btnFaceVar" class="hide">+ Variantes (cubrebocas, lentes, gorra)</button></div>
+    <p class="muted" style="margin:8px 0 0">Te pediremos mirar de frente, sonreír y girar un poco la cara, para reconocerte en cualquier situación.</p>
+  </div>
+  <div class="card fpOnly hide" style="background:var(--pale);border:0;margin-bottom:12px">
+    <p id="eFpMsg" style="margin:0 0 10px;font-weight:600">Sin huella registrada.</p>
+    <button id="btnFp" class="pri">Registrar huella</button>
+  </div>
+  <div class="card" style="background:var(--pale);border:0;margin-bottom:12px">
+    <label style="display:flex;gap:10px;align-items:center;color:var(--ink);margin:0"><input id="eCampo" type="checkbox" style="width:22px;min-height:22px;margin:0"> Trabaja en campo: puede checar desde su celular</label>
+    <div id="eCampoOpts" class="hide" style="margin-top:12px">
+      <label>¿Dónde puede checar?<select id="eCampoModo"><option value="libre">En cualquier lugar (se guarda su ubicación)</option><option value="zona">Solo en los lugares de trabajo registrados</option></select></label>
+      <button id="eLink" class="pri">Crear enlace para su celular</button>
+      <div id="eLinkOut" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <button id="ePrint" style="margin-bottom:12px">Imprimir formato de consentimiento</button>
+  <div class="row"><button id="eDel" class="dan">Dar de baja</button><button id="eCancel">Cancelar</button><button class="pri" id="eSave">Guardar</button></div>
+</div></div>
+
+<div class="modal hide" id="mMan"><div class="card">
+  <h2 style="font-size:24px;margin-bottom:14px" id="mTitle">Registro manual</h2>
+  <p class="muted hide" id="mOrig" style="margin-top:-6px"></p>
+  <label>Empleado<select id="mEmpSel"></select></label>
+  <div class="row"><label>Fecha<input type="date" id="mFecha"></label><label>Hora<input type="time" id="mHora"></label></div>
+  <label>Tipo<select id="mTipo"><option value="entrada">Entrada</option><option value="salida">Salida</option></select></label>
+  <label id="mNotaL">Motivo (obligatorio)<input id="mNota" placeholder="Ej. falla de luz, olvidó checar…"></label>
+  <div class="row"><button id="mCancel">Cancelar</button><button class="pri" id="mSave">Guardar</button></div>
+</div></div>
+
+<div class="modal hide" id="mAnul"><div class="card">
+  <h2 style="font-size:24px;margin-bottom:6px">Anular registro</h2>
+  <p class="muted" id="anOrig"></p>
+  <p class="muted">Por ley los registros no se borran: queda guardado como «anulado» con el motivo, y ya no cuenta para las horas.</p>
+  <label>Motivo (obligatorio)<input id="anMot" placeholder="Ej. se registró por error"></label>
+  <div class="row"><button id="anCancel">Cancelar</button><button class="pri" id="anOk">Anular</button></div>
+</div></div>
+<div class="modal hide" id="mWelcome"><div class="card">
+  <h2 style="font-size:26px;margin-bottom:8px">Bienvenido a tu checador</h2>
+  <p>Vamos a dejarlo listo en 3 pasos:</p>
+  <ol style="line-height:1.8;margin:0 0 14px;padding-left:22px">
+    <li>Escribe el nombre de tu empresa y, si quieres, sube tu logo.</li>
+    <li>Cambia la contraseña de administrador (la inicial es <b>1234</b>).</li>
+    <li>Da de alta a tus empleados y registra su cara. Imprime su formato de consentimiento para que lo firmen.</li>
+  </ol>
+  <p class="muted">Usa Chrome o Edge en una computadora o tablet con Windows, con la cámara frente a la entrada.</p>
+  <div class="row"><button id="wLater">Después</button><button class="pri" id="wGo">Empezar ahora</button></div>
+</div></div>
+<div class="modal hide" id="mLogin"><div class="card">
+  <h2 style="font-size:26px;margin-bottom:6px">Entra a tu cuenta</h2>
+  <p class="muted">Usa el correo y la contraseña con los que te registraste.</p>
+  <label>Correo<input id="lgMail" type="email" autocomplete="username"></label>
+  <label>Contraseña<input id="lgPass" type="password" autocomplete="current-password"></label>
+  <p id="lgMsg" style="min-height:22px;margin:0 0 10px;color:var(--bad)"></p>
+  <button class="pri" id="lgOk" style="width:100%">Entrar</button>
+  <div class="row" style="margin-top:12px"><button id="lgForgot">Olvidé mi contraseña</button><a href="index.html#registro" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:600;text-decoration:none">Crear cuenta</a></div>
+</div></div>
+<div class="modal hide" id="mPass"><div class="card">
+  <h2 style="font-size:24px;margin-bottom:12px">Nueva contraseña</h2>
+  <label>Escribe tu nueva contraseña (mínimo 8 caracteres)<input id="npPass" type="password" autocomplete="new-password"></label>
+  <p id="npMsg" class="muted"></p>
+  <div class="row"><button id="npCancel">Cancelar</button><button class="pri" id="npOk">Guardar</button></div>
+</div></div>
+<div class="modal hide" id="mMsg"><div class="card"><p id="msgTxt" style="font-size:18px"></p><div class="row" id="msgBtns"></div></div></div>
+
+<div class="toast hide" id="toast" role="status"></div>
+<div class="ok hide" id="okBox"><img id="okImg" alt=""><div class="big" id="okTxt"></div><div id="okSub" style="font-size:22px"></div></div>
+
+<script src="lib/face-api.js"></script>
+<script src="lib/supabase.js"></script>
+<script>
+{
+const MODEL='./modelos/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm=ts=>{const d=new Date(ts);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+
+/* ---------- Base de datos local (IndexedDB) ---------- */
+let db;
+let DBNAME='checador';
+const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open(DBNAME,1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('emp',{keyPath:'id'});d.createObjectStore('rec',{keyPath:'id'});d.createObjectStore('cfg',{keyPath:'k'})};
+  r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)});
+const st=(s,m='readonly')=>db.transaction(s,m).objectStore(s);
+const all=s=>new Promise((res,rej)=>{const r=st(s).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const put=(s,v)=>new Promise((res,rej)=>{const r=st(s,'readwrite').put(v);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)});
+const putMany=(s,arr)=>new Promise((res,rej)=>{if(!arr.length)return res();const tx=db.transaction(s,'readwrite'),o=tx.objectStore(s);for(const v of arr)o.put(v);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)});
+const del=(s,k)=>new Promise((res,rej)=>{const r=st(s,'readwrite').delete(k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)});
+
+const THEMES={
+  neutro:{c1:'#2F6FED',c2:'#0F1419',c3:'#3A4452',c4:'#D64545',camo:0,fd:'Inter',tint:'#cfd6e4',mu:'#9aa3b2',hi:'#f3f4f6'},
+  militar:{c1:'#BFAE7A',c2:'#10170E',c3:'#34431F',c4:'#B3261E',camo:1,fd:'Oswald',tint:'#d9d2b0',mu:'#a8a58f',hi:'#f2efe3'}};
+const colorsOf=t=>({c1:THEMES[t].c1,c2:THEMES[t].c2,c3:THEMES[t].c3,c4:THEMES[t].c4});
+const FP_DEF={on:false,port:8443,thr:100,lic:''};
+const TURNO=18*36e5;
+const jornadaLegal=y=>y<=2026?48:y===2027?46:y===2028?44:y===2029?42:40;
+const vivo=r=>!r.anulado; // una entrada y su salida no pueden estar separadas por más de 18 horas
+let emps=[],recs=[],cfg={adm:'1234',tol:10,cool:60,thr:0.5,sbU:'',sbK:'',name:'',logo:'',tema:'neutro',fotoDias:90,lastBak:0,huella:{...FP_DEF},...colorsOf('neutro')};
+const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function applyTheme(){const r=document.documentElement.style,T=THEMES[cfg.tema]||THEMES.neutro;['c1','c2','c3','c4'].forEach(k=>r.setProperty('--'+k,cfg[k]));
+  r.setProperty('--camo',T.camo?'var(--camo-img)':'none');r.setProperty('--fd',T.fd);r.setProperty('--tint',T.tint);r.setProperty('--mu0',T.mu);r.setProperty('--hi',T.hi);
+  r.setProperty('--on1',lum(cfg.c1)>.4?'#141414':'#ffffff');r.setProperty('--on3',lum(cfg.c3)>.4?'#141414':'#ffffff');
+  const nm=cfg.name||'Checador de asistencia';$('nameTop').textContent=nm;$('nameStart').textContent=nm;document.title='Checador · '+nm;
+  for(const id of ['logoTop','logoStart']){const i=$(id);if(cfg.logo){i.src=cfg.logo;i.classList.remove('hide')}else i.classList.add('hide')}}
+let models=false,stream=null,busy=false,admin=false,running=false,gen=0,lastLoop=0;
+let toastT=null;
+function toast(t,ms=5000){const x=$('toast');x.textContent=t;x.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>x.classList.add('hide'),ms)}
+window.addEventListener('error',ev=>{console.error(ev.error||ev.message);toast('Se detectó un error, el checador sigue funcionando.')});
+window.addEventListener('unhandledrejection',ev=>{console.error(ev.reason);toast('Se detectó un error, el checador sigue funcionando.')});
+
+/* ---------- Mensajes ---------- */
+function msg(t,btns=[['Entendido',null]]){$('msgTxt').textContent=t;const b=$('msgBtns');b.innerHTML='';
+  btns.forEach(([l,fn,cls])=>{const x=document.createElement('button');x.textContent=l;if(cls)x.className=cls;x.onclick=()=>{$('mMsg').classList.add('hide');fn&&fn()};b.appendChild(x)});
+  $('mMsg').classList.remove('hide')}
+function beep(f=880){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();o.stop(a.currentTime+.18)}catch(e){}}
+
+/* ---------- Reloj ---------- */
+function tick(){const d=new Date();$('clock').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  $('date').textContent=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+setInterval(tick,1000);tick();
+
+/* ---------- Cámara y modelos ---------- */
+async function loadModels(){if(models)return;$('loadMsg').textContent='Cargando reconocimiento facial…';
+  try{await faceapi.tf.setBackend('webgl');await faceapi.tf.ready()}catch(e){await faceapi.tf.setBackend('cpu');await faceapi.tf.ready()}
+  await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL);
+  await faceapi.nets.faceLandmark68Net.loadFromUri(MODEL);
+  await faceapi.nets.faceRecognitionNet.loadFromUri(MODEL);
+  // Calentamiento: la primera detección ya no tarda
+  try{const c=document.createElement('canvas');c.width=c.height=160;await faceapi.detectSingleFace(c,opts()).withFaceLandmarks().withFaceDescriptor()}catch(e){}
+  models=true}
+async function startCam(){if(stream)return stream;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('sin soporte');
+  stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});
+  const tr=stream.getVideoTracks()[0];if(tr)tr.onended=()=>camLost('Se desconectó la cámara.');
+  $('vid').srcObject=stream;if(!$('mEmp').classList.contains('hide'))$('eVid').srcObject=stream;return stream}
+let camRetry=null;
+function camLost(why){if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(e){}}stream=null;$('vid').srcObject=null;
+  if(!running)return;$('startBox').classList.remove('hide');$('loadMsg').textContent=(why||'Se perdió la cámara.')+' Reintentando…';
+  clearTimeout(camRetry);camRetry=setTimeout(async()=>{try{await startCam();$('startBox').classList.add('hide');toast('La cámara volvió a funcionar.')}catch(e){camLost(camError(e))}},4000)}
+let wl=null;
+async function keepAwake(){try{if('wakeLock' in navigator&&!wl&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)keepAwake()});
+// Vigilante: si la cámara deja de mandar imagen o el ciclo se detiene, lo reinicia solo
+setInterval(()=>{if(!running)return;const tr=stream&&stream.getVideoTracks()[0];
+  if(stream&&(!tr||tr.readyState!=='live'))camLost('La cámara dejó de responder.');
+  if(Date.now()-lastLoop>10000){busy=false;cand=null;gen++;loop(gen)}},5000);
+function camError(e){
+  if(window.self!==window.top)return 'Estás viendo una vista previa que no permite la cámara. Descarga el archivo y ábrelo con Chrome o Edge.';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return 'Este navegador no permite la cámara. Abre el archivo con Chrome o Edge.';
+  const n=e&&e.name;
+  if(n==='NotAllowedError')return 'La cámara está bloqueada. Haz clic en el ícono de cámara o candado junto a la dirección, elige «Permitir» y recarga.';
+  if(n==='NotFoundError'||n==='OverconstrainedError')return 'No se encontró ninguna cámara conectada.';
+  if(n==='NotReadableError')return 'Otra aplicación está usando la cámara (Zoom, Teams, etc.). Ciérrala e intenta de nuevo.';
+  return 'No se pudo abrir la cámara: '+(e&&e.message||'error desconocido');}
+$('btnStart').onclick=async()=>{
+  $('loadMsg').textContent='Abriendo cámara…';
+  try{await startCam()}catch(e){console.error(e);$('loadMsg').textContent=camError(e);return}
+  if(typeof faceapi==='undefined'){$('loadMsg').textContent='El reconocimiento de cara no cargó. Prueba con Chrome actualizado.';return}
+  try{await loadModels()}catch(e){console.error(e);$('loadMsg').textContent='No se pudo iniciar el reconocimiento de cara ('+(e&&e.message||e)+'). Prueba con Chrome actualizado.';return}
+  $('startBox').classList.add('hide');keepAwake();if(!running){running=true;gen++;loop(gen)}};
+
+let OPT_A,OPT_B;
+const opts=()=>OPT_A||(OPT_A=new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.5}));
+const optsT=()=>OPT_B||(OPT_B=new faceapi.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.4}));
+const dist=(a,b)=>{let s=0;for(let i=0;i<128;i++){const d=a[i]-b[i];s+=d*d}return Math.sqrt(s)};
+/* Índice en memoria: descriptores en Float32Array para comparar rápido aunque haya cientos de empleados */
+let IDX=[];
+function buildIdx(){IDX=[];for(const e of emps){if(!e.act||!e.desc)continue;for(const d of [...e.desc,...(e.recent||[])])IDX.push({e,v:Float32Array.from(d)})}}
+/* Aprende poco a poco: guarda hasta 5 lecturas recientes muy seguras de cada persona (barba, corte de pelo, lentes nuevos) */
+async function aprender(e,desc,d){if(!desc||d>cfg.thr-0.1)return;e.recent=(e.recent||[]).concat([Array.from(desc)]).slice(-5);e._dirty=true;try{await put('emp',e);buildIdx()}catch(err){}}
+/* Ajuste automático de luz: aclara u oscurece la imagen antes de buscar la cara */
+const PC=document.createElement('canvas'),PX=PC.getContext('2d',{willReadFrequently:true}),SC=document.createElement('canvas');SC.width=32;SC.height=24;const SX=SC.getContext('2d',{willReadFrequently:true});
+let gain=1,boost=1,faceLuma=128;
+const luma=(src,x,y,w,h)=>{SX.drawImage(src,x,y,w,h,0,0,32,24);const p=SX.getImageData(0,0,32,24).data;let s=0;for(let i=0;i<p.length;i+=4)s+=p[i]*.299+p[i+1]*.587+p[i+2]*.114;return s/(p.length/4)};
+function frame(v){const w=v.videoWidth,h=v.videoHeight;if(PC.width!==w||PC.height!==h){PC.width=w;PC.height=h}
+  const m=luma(v,0,0,w,h),g=Math.min(2.4,Math.max(.6,125/Math.max(m,1))*boost);gain=gain*.7+g*.3;
+  PX.filter=Math.abs(gain-1)>.06?`brightness(${gain.toFixed(2)}) contrast(1.12)`:'none';PX.drawImage(v,0,0,w,h);PX.filter='none';return PC}
+function medirCara(box){try{faceLuma=luma(PC,box.x,box.y,Math.max(8,box.width),Math.max(8,box.height));
+  // contraluz o gorra: la cara queda oscura aunque el fondo esté bien iluminado
+  boost=faceLuma<90?Math.min(1.8,boost*1.08):faceLuma>200?Math.max(.7,boost*.94):boost*.98+.02}catch(e){}}
+const PISTAS=['Mira de frente a la cámara y quédate quieto','Si traes gorra o lentes oscuros, quítatelos un momento','Si traes cubrebocas, bájalo un momento','Acércate un poco a la cámara'];
+/* ---------- Lector de huella (SecuGen WebAPI) ---------- */
+const FP_ERR={1:'El lector no está bien instalado.',54:'No se puso el dedo a tiempo.',55:'No se encontró el lector de huella.',57:'La imagen de la huella salió mal.',101:'La huella salió poco clara.',103:'Huella guardada no válida.',105:'No se pudo leer la huella.',10001:'Problema con la licencia del lector.',10002:'La licencia no es para este equipo.',10004:'La licencia del lector venció.'};
+const FP={
+  async call(path,p,ms){const H=cfg.huella||FP_DEF,ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
+    try{const r=await fetch(`https://localhost:${+H.port||8443}/${path}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({...p,Licstr:H.lic||'',licstr:H.lic||''}).toString(),signal:ctl.signal});return await r.json()}
+    catch(e){throw Object.assign(new Error('No responde el programa del lector de huella (SgiBioSrv). Revisa que esté instalado y abierto.'),{code:-1})}
+    finally{clearTimeout(t)}},
+  async capture(timeout=8000){const j=await FP.call('SGIFPCapture',{Timeout:timeout,Quality:50,TemplateFormat:'ISO',templateFormat:'ISO',FakeDetection:1},timeout+6000);
+    if(j.ErrorCode!==0)throw Object.assign(new Error(FP_ERR[j.ErrorCode]||('Error del lector '+j.ErrorCode)),{code:j.ErrorCode});return j},
+  async score(a,b){const j=await FP.call('SGIMatchScore',{Template1:a,Template2:b,template1:a,template2:b,TemplateFormat:'ISO',templateFormat:'ISO'},6000);
+    if(j.ErrorCode!==0)throw Object.assign(new Error(FP_ERR[j.ErrorCode]||('Error del lector '+j.ErrorCode)),{code:j.ErrorCode});return +j.MatchingScore||0},
+  // Busca a quién pertenece una huella comparándola con todos (de 6 en 6 para que sea rápido)
+  async identify(tpl,skipId){const thr=+(cfg.huella||FP_DEF).thr||100,list=[];for(const e of emps)if(e.act&&e.fp&&e.id!==skipId)for(const t of e.fp)list.push({e,t});
+    let best=null;for(let i=0;i<list.length;i+=6){const sc=await Promise.all(list.slice(i,i+6).map(x=>FP.score(tpl,x.t).catch(()=>0)));
+      sc.forEach((v,k)=>{if(v>=thr&&(!best||v>best.s))best={e:list[i+k].e,s:v}});if(best&&best.s>=thr+40)break}
+    return best}};
+const fpOn=()=>!!(cfg.huella&&cfg.huella.on);
+function best(desc,skipId){const per=new Map();
+  for(const it of (skipId===undefined?IDX:IDX.filter(x=>x.e.id!==skipId))){const x=dist(desc,it.v),p=per.get(it.e.id);if(p===undefined||x<p.d)per.set(it.e.id,{e:it.e,d:x})}
+  const arr=[...per.values()].sort((a,b)=>a.d-b.d),b1=arr[0],b2=arr[1];
+  if(!b1||b1.d>=cfg.thr)return{e:null,d:b1?b1.d:9};
+  // Si dos personas se parecen casi igual, no adivina
+  if(b2&&b2.d-b1.d<0.04)return{e:null,d:b1.d,amb:true};
+  return{e:b1.e,d:b1.d}}
+const pd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const ear=p=>(pd(p[1],p[5])+pd(p[2],p[4]))/(2*pd(p[0],p[3]));
+function snap(v=$('vid')){const c=document.createElement('canvas');c.width=200;c.height=150;const x=c.getContext('2d');
+  x.translate(200,0);x.scale(-1,1);try{x.drawImage(v,0,0,200,150);return c.toDataURL('image/jpeg',.7)}catch(e){return null}}
+function setStatus(t,s='idle'){$('say').textContent=t;$('vK').dataset.s=s}
+function step(n){[...$('steps').children].forEach((x,i)=>{x.className=i+1<n?'done':i+1===n?'on':''})}
+
+let cand=null,unk=0,armed=false,armedAt=0,idleMsg='';
+let armTipo='entrada';
+let armId=0,fpWarned=0;
+function arm(t){if(armed||busy||!$('startBox').classList.contains('hide'))return;armTipo=t;armed=true;armedAt=Date.now();idleMsg='';cand=null;unk=0;armId++;if(fpOn())fpLoop(armId,gen);$('goBox').classList.add('hide');$('btnCancel').classList.remove('hide');beep(520)}
+function disarm(m){armed=false;cand=null;$('btnCancel').classList.add('hide');if(m){idleMsg=m;setTimeout(()=>{idleMsg=''},4000)}}
+async function fpLoop(id,g){
+  while(armed&&armId===id){let cap;
+    try{cap=await FP.capture(6000)}catch(e){if(!(armed&&armId===id))return;if(e.code===54||e.code===57||e.code===101||e.code===105)continue;
+      if(Date.now()-fpWarned>60000){fpWarned=Date.now();toast(e.message+' Puedes checar con tu cara.')}return}
+    if(!(armed&&armId===id))return;
+    let m=null;try{m=await FP.identify(cap.TemplateBase64)}catch(e){}
+    if(!(armed&&armId===id))return;
+    if(!m){beep(300);setStatus('Huella no reconocida. Intenta otra vez o usa tu cara','bad');continue}
+    const tp=armTipo;disarm();busy=true;step(3);setStatus(`¡Listo, ${m.e.nom.split(' ')[0]}!`,'ok');
+    try{if(tp==='consulta')misHoras(m.e,snap());else await registrar(m.e,'Huella',snap(),'',null,null,tp)}finally{setTimeout(()=>{busy=false;loop(g)},2900)}return}}
+function misHoras(e,foto){const hoyD=new Date(),lun=lunes(dKey(hoyD));
+  const rs=resumen(recs.filter(r=>vivo(r)&&r.empId===e.id&&r.fecha>=lun)).filter(s=>s.fecha>=lun).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  const tot=rs.reduce((s,x)=>s+x.h,0),max=jornadaDe(lun),dia=f=>{const [y,m,d]=f.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric'})};
+  const b=$('okBox');b.className='ok info';$('okImg').src=foto||'';$('okImg').style.display=foto?'':'none';$('okTxt').textContent='Mis horas de esta semana';
+  $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div><table><thead><tr><th>Día</th><th>Entrada</th><th>Salida</th><th>Horas</th></tr></thead><tbody>${rs.map(s=>`<tr><td>${esc(dia(s.fecha))}</td><td>${s.ent||'—'}</td><td>${s.sal||'—'}</td><td>${s.h.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="4">Sin registros esta semana</td></tr>'}</tbody></table><div style="margin-top:10px;font-size:20px">Total: <b>${tot.toFixed(2)} h</b> de ${max} h de jornada máxima${tot>max?` · <b>${(tot-max).toFixed(2)} h extra</b>`:''}</div><div style="margin-top:10px;font-size:14px;opacity:.7">Toca la pantalla para cerrar</div>`;
+  clearTimeout(misT);misT=setTimeout(()=>b.classList.add('hide'),12000)}
+let misT=null;$('okBox').onclick=()=>{$('okBox').classList.add('hide')};
+$('btnMine').onclick=()=>arm('consulta');
+$('btnIn').onclick=()=>arm('entrada');$('btnOut').onclick=()=>arm('salida');$('btnCancel').onclick=()=>disarm();
+async function loop(g){if(g!==gen)return;lastLoop=Date.now();
+  try{await loopStep(g)}catch(err){console.error(err);busy=false;cand=null;try{disarm()}catch(e){}setStatus('Algo falló, reintentando…','warn');setTimeout(()=>loop(g),1000)}}
+async function loopStep(g){const next=ms=>setTimeout(()=>loop(g),ms);
+  const v=$('vid');
+  if(busy||$('vK').classList.contains('hide')||!v.videoWidth){next(300);return}
+  if(!armed){$('goBox').classList.remove('hide');setStatus(idleMsg||'Elige Entrada o Salida',idleMsg?'warn':'idle');step(0);next(250);return}
+  if(Date.now()-armedAt>20000){disarm('Se acabó el tiempo. Vuelve a elegir Entrada o Salida');next(50);return}
+  const TT=armTipo==='entrada'?'ENTRADA':armTipo==='salida'?'SALIDA':'CONSULTA';
+  const fpTxt=fpOn()?' o tu dedo en el lector':'';$('step1').textContent='1 · Pon tu cara en el óvalo'+(fpOn()?' o tu dedo':'');
+  if(!emps.some(e=>e.act&&e.desc)){setStatus(fpOn()&&emps.some(e=>e.act&&e.fp)?`${TT} · Pon tu dedo en el lector`:'Aún no hay caras registradas. Entra a Administración.',fpOn()?'idle':'warn');step(1);next(400);return}
+  // Solo calcula la "huella" de la cara cuando hace falta; entre medias solo sigue ojos y cabeza (mucho más rápido)
+  const needDesc=!cand||cand.ok<2||cand.n%4===0;
+  const img=frame(v);let det=null;try{const q=faceapi.detectSingleFace(img,cand?optsT():opts()).withFaceLandmarks();det=needDesc?await q.withFaceDescriptor():await q}catch(e){}
+  if(det)medirCara(det.detection.box);
+  if(!det){if(cand&&Date.now()-(cand.lost||(cand.lost=Date.now()))<600){next(30);return}cand=null;unk=0;boost=boost*.95+.05;setStatus(`${TT} · Pon tu cara dentro del óvalo${fpTxt}`);step(1);next(150);return}
+  if(det.detection.box.width<v.videoWidth*0.18){cand=null;setStatus('Acércate un poco más','warn');step(1);next(150);return}
+  let e,d;
+  if(needDesc){const m=best(det.descriptor);e=m.e;d=m.d;
+    if(!e){cand=null;unk++;setStatus(unk>70?'No te reconozco. Pide a tu supervisor que registre tu cara otra vez'+(fpOn()?' o usa tu huella':''):faceLuma<70?'Hay poca luz en tu cara. Acércate a la luz o quítate la gorra':PISTAS[Math.floor(unk/18)%PISTAS.length],'bad');step(1);next(150);return}
+    unk=0;
+    if(!cand||cand.id!==e.id)cand={id:e.id,closed:false,turned:false,n:0,ok:0,h:[],t:Date.now(),d:9};
+    cand.ok++;if(d<cand.d){cand.d=d;cand.desc=det.descriptor}
+  }else{e=emps.find(x=>x.id===cand.id);d=cand.d}
+  cand.n++;cand.lost=0;
+  const lm=det.landmarks,L=lm.getLeftEye(),R=lm.getRightEye();
+  const r=(ear(L)+ear(R))/2;
+  // Ojos: se compara contra lo abiertos que tiene los ojos ESA persona (no un número fijo)
+  cand.h.push(r);if(cand.h.length>25)cand.h.shift();
+  const open=[...cand.h].sort((a,b)=>a-b)[Math.floor(cand.h.length*0.8)];
+  if(cand.h.length>=4&&r<open*0.78)cand.closed=true;
+  const blink=cand.closed&&r>open*0.9;
+  // Alternativa: voltear la cabeza a un lado y regresar (una foto no puede hacerlo)
+  const cx=p=>p.reduce((s,q)=>s+q.x,0)/p.length,nose=lm.getNose()[3].x,yaw=(nose-cx(L))/((cx(R)-cx(L))||1);
+  if(yaw<0.3||yaw>0.7)cand.turned=true;
+  const turnBack=cand.turned&&yaw>0.4&&yaw<0.6;
+  const first=e.nom.split(' ')[0];
+  if((blink||turnBack)&&cand.n>=4&&cand.ok>=2){const tp=armTipo,ld=cand.desc,ldd=cand.d;disarm();busy=true;step(3);setStatus(`¡Listo, ${first}!`,'ok');
+    if(tp==='consulta'){misHoras(e,snap());aprender(e,ld,ldd);setTimeout(()=>{busy=false;loop(g)},1500);return}
+    const okR=await registrar(e,'Cara',snap(),'',d,null,tp);if(okR)aprender(e,ld,ldd);
+    setTimeout(()=>{busy=false;loop(g)},2900);return}
+  setStatus(Date.now()-cand.t>5000?`${TT} · ${first}: parpadea, o voltea la cabeza y regresa`:`${TT} · Hola, ${first}. Parpadea para confirmar`,'rec');step(2);
+  next(30);
+}
+
+/* ---------- Registrar checada ---------- */
+async function registrar(e,metodo,foto,alerta='',d=null,manual=null,elegido=null){
+  const now=manual?manual.ts:Date.now(),fecha=dKey(new Date(now));
+  const hoy=recs.filter(r=>vivo(r)&&r.empId===e.id&&r.fecha===fecha);
+  // El último registro de la persona (aunque sea de ayer, para turnos de noche)
+  let ult=null;for(const r of recs)if(!r.anulado&&r.empId===e.id&&r.ts<=now&&(!ult||r.ts>ult.ts))ult=r;
+  const rec=ult&&now-ult.ts<TURNO?ult:null;
+  if(!manual&&ult&&now-ult.ts<cfg.cool*1000){
+    flash(e,ult.tipo,foto,`Ya registraste tu ${ult.tipo} a las ${hm(ult.ts)}`);return}
+  const tipo=manual?manual.tipo:elegido;
+  if(!manual){
+    if(tipo==='entrada'&&rec&&rec.tipo==='entrada'){aviso(e,foto,'No se registró',`Ya tienes una entrada a las ${hm(rec.ts)}. Si te vas, elige «Salida».`);return false}
+    if(tipo==='salida'&&rec&&rec.tipo==='salida'){aviso(e,foto,'No se registró',`Ya registraste tu salida a las ${hm(rec.ts)}. Si vas llegando, elige «Entrada».`);return false}
+    if(tipo==='salida'&&!rec)alerta='Salida sin entrada';
+  }
+  let retardo=false;
+  if(tipo==='entrada'&&!hoy.some(r=>r.tipo==='entrada')&&e.hin){const[h,m]=e.hin.split(':').map(Number);const lim=new Date(now);lim.setHours(h,m+Number(cfg.tol),0,0);retardo=now>lim.getTime()}
+  const r={id:uid(),empId:e.id,num:e.num,nom:e.nom,tipo,ts:now,fecha,metodo,foto,retardo,alerta,nota:manual?manual.nota:'',dist:d?+d.toFixed(3):null,sync:false};
+  try{await sellar(r);await put('rec',r)}catch(err){console.error(err);
+    if(manual)msg('No se pudo guardar el registro: '+(err&&err.message||err));else aviso(e,foto,'No se guardó','Hubo un error al guardar. Intenta otra vez o avisa al administrador.');return false}
+  recs.push(r);renderFeed();if(admin)renderRep();
+  if(!manual)flash(e,tipo,foto,retardo?'Entrada con retardo':'');
+  sync();return true
+}
+/* Sello contra alteraciones: cada registro guarda una huella (SHA-256) de sus datos originales y de la del registro anterior.
+   Si alguien borra o cambia un registro por fuera del sistema, la cadena se rompe y la revisión lo detecta. */
+async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  catch(e){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16)}}
+const selloTxt=r=>JSON.stringify([r.id,r.seq,r.orig,r.prev]);
+let sellando=Promise.resolve();
+function sellar(r){const p=sellando.then(async()=>{const ahora=Date.now();if(cfg.lastCreated&&ahora<cfg.lastCreated-120000){r.alerta=(r.alerta?r.alerta+' · ':'')+'Hora del equipo atrasada';toast('La hora del equipo parece haberse cambiado hacia atrás. El registro quedó marcado para revisar.')}cfg.lastCreated=Math.max(cfg.lastCreated||0,ahora);r.orig={ts:r.ts,tipo:r.tipo,empId:r.empId,metodo:r.metodo,creado:Date.now()};r.dev=cfg.dev;r.seq=(cfg.seq||0)+1;r.prev=cfg.lastHash||'';r.h=await sha(selloTxt(r));
+  cfg.seq=r.seq;cfg.lastHash=r.h;await saveCfg()});sellando=p.catch(()=>{});return p}
+async function verificarSellos(){let malos=0,huecos=0,total=0;const G={};
+  for(const r of recs){if(!r.h)continue;total++;if(r.prev==='campo'){if(await sha(JSON.stringify([r.id,r.orig,'campo']))!==r.h)malos++;continue}(G[r.dev||'local']??=[]).push(r)}
+  for(const [dev,L] of Object.entries(G)){L.sort((a,b)=>a.seq-b.seq);let prev=null;
+    for(const r of L){if(await sha(selloTxt(r))!==r.h)malos++;if(prev&&(r.prev!==prev.h||r.seq!==prev.seq+1))huecos++;prev=r}
+    if((dev===cfg.dev||dev==='local')&&prev&&cfg.lastHash&&L.some(x=>x.dev===cfg.dev||!x.dev)&&prev.h!==cfg.lastHash&&dev===(cfg.dev||'local'))huecos++}
+  return{total,malos,huecos}}
+function aviso(e,foto,tit,txt){beep(300);const b=$('okBox');b.className='ok err';
+  $('okImg').src=foto||'';$('okImg').style.display=foto?'':'none';$('okTxt').textContent=tit;
+  $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div><div style="margin-top:6px">${esc(txt)}</div>`;setTimeout(()=>b.classList.add('hide'),4000)}
+function flash(e,tipo,foto,extra){beep(tipo==='entrada'?880:660);
+  const b=$('okBox');b.className='ok'+(tipo==='salida'?' salida':'')+(extra?' tarde':'');
+  $('okImg').src=foto||'';$('okImg').style.display=foto?'':'none';
+  $('okTxt').textContent=`${tipo==='entrada'?'Entrada':'Salida'} · ${hm(Date.now())}`;
+  $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div>${extra?`<div style="margin-top:6px">${esc(extra)}</div>`:''}`;
+  setTimeout(()=>b.classList.add('hide'),2800)}
+function renderFeed(){const now=Date.now(),t=dKey(new Date()),hoy=recs.filter(r=>vivo(r)&&r.fecha===t).sort((a,b)=>a.ts-b.ts),last={};
+  for(const r of recs)if(vivo(r)&&r.ts<=now&&now-r.ts<TURNO&&(!last[r.empId]||r.ts>last[r.empId].ts))last[r.empId]=r;
+  $('stIn').textContent=Object.values(last).filter(r=>r.tipo==='entrada').length;$('stTot').textContent=hoy.length;$('stLate').textContent=hoy.filter(r=>r.retardo).length;
+  $('feed').innerHTML=hoy.slice().reverse().slice(0,40).map(r=>`<li>${r.foto?`<img src="${esc(r.foto)}" alt="">`:'<span class="ph"></span>'}<div class="who"><b>${esc(r.nom)}</b><small>${r.tipo==='entrada'?'Entrada':'Salida'}${r.retardo?' · con retardo':''}${r.metodo.startsWith('Manual')?' · manual':''}</small></div><span class="tag ${r.tipo==='entrada'?'t-in':'t-out'}">${r.tipo}</span><span class="t">${hm(r.ts)}</span></li>`).join('')||'<li style="color:var(--mu)">Nadie ha checado hoy.</li>'}
+setInterval(()=>{try{renderFeed()}catch(e){}},60000);
+$('btnFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+
+/* ---------- PIN de administrador ---------- */
+let pin='',fails=0,lockUntil=0,pinCb=null;
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('keys').onclick=ev=>{const k=ev.target.dataset.k;if(!k)return;if(k==='⌫')pin=pin.slice(0,-1);else if(k==='✓')return pinOk();else if(pin.length<8)pin+=k;$('pinShow').textContent='•'.repeat(pin.length)};
+function openPin(cb){pin='';pinCb=cb;$('pinShow').textContent='';$('pinSub').textContent=cfg.adm==='1234'?'Contraseña inicial: 1234 (cámbiala en Ajustes).':'';$('mPin').classList.remove('hide')}
+$('pinCancel').onclick=()=>$('mPin').classList.add('hide');
+$('pinOk').onclick=()=>pinOk();
+function pinOk(){
+  if(Date.now()<lockUntil){$('pinSub').textContent='Demasiados intentos. Espera 30 segundos.';return}
+  if(pin===String(cfg.adm)){fails=0;$('mPin').classList.add('hide');pinCb&&pinCb();return}
+  fails++;pin='';$('pinShow').textContent='';$('pinSub').textContent='Contraseña incorrecta';if(fails>=3){lockUntil=Date.now()+30000;fails=0}}
+
+/* ---------- Navegación ---------- */
+function show(v){$('vK').classList.toggle('hide',v!=='k');$('vA').classList.toggle('hide',v!=='a');$('tabK').classList.toggle('on',v==='k');$('tabA').classList.toggle('on',v==='a')}
+$('tabK').onclick=()=>show('k');
+$('tabA').onclick=()=>admin?show('a'):openPin(()=>{admin=true;lastAct=Date.now();show('a');renderEmp();renderRep();fillCfg();bakCheck();renderCuenta();renderZonas()});
+$('btnLock').onclick=()=>{admin=false;show('k')};
+document.querySelectorAll('.sub [data-s]').forEach(b=>b.onclick=()=>{if(b.dataset.s==='rep'&&!vigente()){msg('Tu suscripción venció. Los registros se siguen guardando en este equipo, pero para ver reportes paga tu suscripción en Ajustes → Tu cuenta.');return}document.querySelectorAll('.sub [data-s]').forEach(x=>x.classList.toggle('on',x===b));
+  ['emp','rep','cfg','ayu'].forEach(s=>$('s'+s[0].toUpperCase()+s.slice(1)).classList.toggle('hide',s!==b.dataset.s))});
+
+/* ---------- Empleados ---------- */
+let editing=null,tmpDesc=null,tmpFoto=null,tmpFp=null;
+function renderEmp(){const q=$('empQ').value.toLowerCase();
+  $('empTb').innerHTML=emps.filter(e=>(e.nom+' '+e.num+' '+e.pue).toLowerCase().includes(q)).sort((a,b)=>a.nom.localeCompare(b.nom)).map(e=>`<tr>
+  <td>${e.foto?`<img class="thumb" src="${esc(e.foto)}" alt="">`:''}</td><td>${esc(e.num)}</td><td><b>${esc(e.nom)}</b>${e.act?'':' <span class="tag t-al">inactivo</span>'}</td><td>${esc(e.pue)}</td>
+  <td class="n">${esc(e.hin)}–${esc(e.hout)}</td><td>${e.desc?`<span class="tag t-in">Sí${e.desc.length>8?' + variantes':''}</span>`:'<span class="tag t-al">Falta</span>'}</td><td class="fpcol">${e.fp?'<span class="tag t-in">Sí</span>':'—'}</td><td>${e.con?'Sí':'<span class="tag t-late">Pendiente</span>'}</td>
+  <td><button data-ed="${esc(e.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="9" class="muted">Agrega a tu primer empleado.</td></tr>';fpCols()}
+$('empQ').oninput=renderEmp;
+const fpCols=()=>document.querySelectorAll('.fpcol').forEach(x=>x.classList.toggle('hide',!fpOn()));
+$('empTb').onclick=ev=>{const id=ev.target.dataset.ed;if(id)openEmp(emps.find(e=>e.id===id))};
+$('btnNewEmp').onclick=()=>openEmp(null);
+async function openEmp(e){editing=e;$('eCampo').checked=!!e?.campo?.on;$('eCampoModo').value=e?.campo?.modo||'libre';$('eCampoOpts').classList.toggle('hide',!e?.campo?.on);$('eLinkOut').innerHTML='';tmpDesc=e?.desc||null;tmpFoto=e?.foto||null;tmpFp=e?.fp||null;
+  document.querySelectorAll('.fpOnly').forEach(x=>x.classList.toggle('hide',!fpOn()));$('eFpMsg').textContent=tmpFp?'Huella registrada ✓ (puedes volver a registrarla)':'Sin huella registrada.';$('btnFaceVar').classList.toggle('hide',!tmpDesc);
+  $('empTitle').textContent=e?'Editar empleado':'Nuevo empleado';
+  $('eNum').value=e?.num||'';$('eNom').value=e?.nom||'';$('ePue').value=e?.pue||'';
+  $('eIn').value=e?.hin||'09:00';$('eOut').value=e?.hout||'18:00';$('eCon').checked=!!e?.con;
+  $('eDel').classList.toggle('hide',!e);
+  $('eFaceMsg').textContent=tmpDesc?'Cara registrada ✓ (puedes volver a registrarla)':'Sin cara registrada.';
+  $('mEmp').classList.remove('hide');
+  try{await startCam();$('eVid').srcObject=stream;await loadModels()}catch(err){$('eFaceMsg').textContent='No se pudo abrir la cámara.'}}
+$('ePrint').onclick=()=>{const nom=$('eNom').value.trim()||'______________________________',emp=cfg.name||'______________________________',hoy=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+  const w=window.open('','_blank');if(!w)return msg('Tu navegador bloqueó la ventana. Permite ventanas emergentes para imprimir.');
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Consentimiento - ${esc(nom)}</title><style>body{font:15px/1.6 Georgia,serif;max-width:720px;margin:40px auto;padding:0 24px;color:#111}h1{font-size:20px;text-align:center}h2{font-size:16px;margin-top:22px}.f{display:flex;gap:40px;margin-top:70px}.f div{flex:1;border-top:1px solid #000;text-align:center;padding-top:6px;font-size:13px}.n{font-size:12px;color:#555;margin-top:30px}</style></head><body>
+<h1>Aviso de privacidad y consentimiento para el uso de datos biométricos</h1>
+<p><b>${esc(emp)}</b> (en adelante «la empresa») usará un sistema electrónico de registro de jornada laboral para registrar las horas de entrada y salida de su personal.</p>
+<h2>Qué datos se usan</h2><p>Una representación numérica de los rasgos de la cara${fpOn()?' y, en su caso, de la huella digital':''} (dato biométrico, considerado dato personal sensible), una fotografía al momento de cada registro como evidencia, el nombre, número de empleado, puesto, horario y las horas de entrada y salida.</p>
+<h2>Para qué se usan</h2><p>Únicamente para confirmar la identidad al registrar la entrada y la salida, calcular las horas trabajadas y cumplir con las obligaciones de registro de jornada de la Ley Federal del Trabajo. No se usan para ningún otro fin ni se venden o comparten con terceros, salvo el proveedor del sistema que los resguarda por cuenta de la empresa, o cuando una autoridad lo requiera.</p>
+<h2>Cuánto tiempo se guardan</h2><p>Las fotografías de cada registro se borran a los ${+cfg.fotoDias||90} días. Los datos biométricos se eliminan al terminar la relación laboral. Los registros de jornada se conservan el tiempo que exija la ley.</p>
+<h2>Tus derechos</h2><p>Puedes pedir en cualquier momento acceder a tus datos, corregirlos, cancelarlos u oponerte a su uso (derechos ARCO), así como revocar este consentimiento, dirigiéndote a: ______________________________. Si no aceptas el uso de datos biométricos, la empresa te ofrecerá otra forma de registrar tu asistencia.</p>
+<h2>Consentimiento</h2><p>Yo, <b>${esc(nom)}</b>, leí este aviso y otorgo mi consentimiento expreso y por escrito para que la empresa trate mis datos biométricos con las finalidades aquí descritas.</p>
+<p>Lugar y fecha: ______________________, ${esc(hoy)}</p>
+<div class="f"><div>Firma del trabajador</div><div>Nombre y firma de quien recibe por la empresa</div></div>
+<p class="n">Formato de ejemplo generado por el sistema. Revísalo con un abogado antes de usarlo.</p>
+<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close()};
+$('eCancel').onclick=()=>$('mEmp').classList.add('hide');
+async function capturar(n,pasos,base){const v=$('eVid'),got=[];let foto=null,tries=0;
+  while(got.length<n&&tries<n*12){tries++;if(!v.videoWidth){await new Promise(r=>setTimeout(r,300));continue}const p=pasos[Math.min(pasos.length-1,Math.floor(got.length*pasos.length/n))];
+    $('eFaceMsg').textContent=`${p}… ${got.length}/${n}`;
+    const dets=await faceapi.detectAllFaces(frame(v),opts()).withFaceLandmarks().withFaceDescriptors();
+    if(dets.length===1&&dets[0].detection.score>.55){const nd=Array.from(dets[0].descriptor);if(![...base,...got].some(g=>dist(g,nd)<0.06))got.push(nd);if(!foto)foto=snap(v)}
+    else if(dets.length>1)$('eFaceMsg').textContent='Hay más de una persona en la cámara.';
+    await new Promise(r=>setTimeout(r,400))}
+  return{got,foto}}
+$('btnFace').onclick=async()=>{
+  if(!models){msg('El reconocimiento de cara aún no carga. Espera unos segundos.');return}
+  $('btnFace').disabled=true;let r;
+  try{r=await capturar(8,['Mira de frente con la cara normal','Ahora sonríe','Gira un poco la cara a tu izquierda','Ahora un poco a tu derecha'],[])}catch(e){r={got:[]}}
+  $('btnFace').disabled=false;
+  if(r.got.length<6){$('eFaceMsg').textContent='No se vio bien la cara. Busca buena luz e intenta otra vez.';return}
+  const dup=best(r.got[0],editing?.id);
+  if(dup.e||dup.amb){$('eFaceMsg').textContent=dup.e?`Esta cara se parece a ${dup.e.nom}. No se guardó.`:'Esta cara se parece a otro empleado ya registrado. No se guardó.';return}
+  tmpDesc=r.got;tmpFoto=r.foto;if(editing)editing.recent=[];$('eFaceMsg').textContent='Cara registrada ✓ Si a veces usa cubrebocas, lentes o gorra, agrega variantes.';$('btnFaceVar').classList.remove('hide');beep()};
+$('btnFaceVar').onclick=async()=>{if(!tmpDesc)return;$('btnFaceVar').disabled=true;let r;
+  try{r=await capturar(4,['Ponte el cubrebocas, lentes o gorra que usas y mira de frente','Ahora gira un poco la cara'],tmpDesc)}catch(e){r={got:[]}}
+  $('btnFaceVar').disabled=false;
+  if(!r.got.length){$('eFaceMsg').textContent='No se vio la cara con la variante. Intenta con más luz.';return}
+  tmpDesc=tmpDesc.concat(r.got).slice(-20);$('eFaceMsg').textContent=`Variante agregada ✓ (${tmpDesc.length} lecturas guardadas)`;beep()};
+$('btnFp').onclick=async()=>{const b=$('btnFp');b.disabled=true;
+  try{$('eFpMsg').textContent='Pon el dedo índice en el lector…';const a=await FP.capture(10000);
+    $('eFpMsg').textContent='Retíralo y ponlo otra vez…';await new Promise(r=>setTimeout(r,800));const c=await FP.capture(10000);
+    const sc=await FP.score(a.TemplateBase64,c.TemplateBase64);
+    if(sc<(+cfg.huella.thr||100)){$('eFpMsg').textContent='Las dos lecturas no coinciden. Limpia el lector y el dedo e intenta otra vez.';return}
+    const dup=await FP.identify(a.TemplateBase64,editing?.id);
+    if(dup){$('eFpMsg').textContent=`Esta huella se parece a la de ${dup.e.nom}. No se guardó.`;return}
+    tmpFp=[a.TemplateBase64,c.TemplateBase64];$('eFpMsg').textContent='Huella registrada ✓';beep()}
+  catch(e){$('eFpMsg').textContent=e.message}finally{b.disabled=false}};
+$('eSave').onclick=async()=>{
+  const nom=$('eNom').value.trim();
+  if(!nom)return msg('Falta el nombre.');
+  if(!tmpDesc&&!(fpOn()&&tmpFp))return msg(fpOn()?'Falta registrar la cara o la huella. Sin ellas no podrá checar.':'Falta registrar la cara. Sin ella no podrá checar.');
+  const e={...(editing||{id:uid(),act:true,alta:Date.now()}),num:$('eNum').value.trim(),nom,pue:$('ePue').value.trim(),pin:undefined,hin:$('eIn').value,hout:$('eOut').value,con:$('eCon').checked,desc:tmpDesc,foto:tmpFoto,fp:tmpFp,campo:{on:$('eCampo').checked,modo:$('eCampoModo').value},_dirty:true};
+  try{await put('emp',e);if(!cfg.setup){cfg.setup=true;saveCfg().catch(()=>{})}}catch(err){return msg('No se pudo guardar el empleado: '+(err&&err.message||err))}
+  emps=emps.filter(x=>x.id!==e.id).concat(e);buildIdx();editing=e;sync();$('mEmp').classList.add('hide');renderEmp();fillEmpSel()};
+$('eDel').onclick=()=>msg(`¿Dar de baja a ${editing.nom}? Sus registros se conservan.`,[['Cancelar'],['Dar de baja',async()=>{editing.act=false;editing.desc=null;editing.recent=[];editing._dirty=true;await put('emp',editing);buildIdx();sync();$('mEmp').classList.add('hide');renderEmp()},'pri']]);
+
+/* ---------- Reportes ---------- */
+function fillEmpSel(){const o=emps.slice().sort((a,b)=>a.nom.localeCompare(b.nom)).map(e=>`<option value="${esc(e.id)}">${esc(e.nom)}</option>`).join('');
+  $('rEmp').innerHTML='<option value="">Todos</option>'+o;$('mEmpSel').innerHTML=o}
+function filt(){const f=$('rFrom').value,t=$('rTo').value,id=$('rEmp').value;
+  return recs.filter(r=>r.fecha>=f&&r.fecha<=t&&(!id||r.empId===id)).sort((a,b)=>a.ts-b.ts)}
+function resumen(list){const by={},out={};list.forEach(r=>(by[r.empId]??=[]).push(r));
+  const G=r=>out[r.fecha+'|'+r.empId]??={fecha:r.fecha,nom:r.nom,ent:null,sal:null,ms:0,notes:new Set()};
+  const marks=(g,r)=>{if(r.retardo)g.notes.add('Retardo');if(r.alerta)g.notes.add('Revisar');if(String(r.metodo).startsWith('Manual'))g.notes.add('Manual');if(r.edits&&r.edits.length)g.notes.add('Editado')};
+  for(const rs of Object.values(by)){rs.sort((a,b)=>a.ts-b.ts);let open=null;
+    for(const r of rs){
+      if(r.tipo==='entrada'){if(open)G(open).notes.add('Sin salida');open=r;const g=G(r);if(!g.ent)g.ent=r.ts;marks(g,r)}
+      else if(open&&r.ts-open.ts<=TURNO){const g=G(open);g.ms+=r.ts-open.ts;g.sal=r.ts;marks(g,r);open=null}
+      else{const g=G(r);g.notes.add('Salida sin entrada');if(!g.sal||r.ts>g.sal)g.sal=r.ts;marks(g,r)}}
+    if(open)G(open).notes.add(Date.now()-open.ts<TURNO?'En turno':'Sin salida')}
+  return Object.values(out).map(g=>({fecha:g.fecha,nom:g.nom,ent:g.ent?hm(g.ent):'',sal:g.sal?hm(g.sal)+(dKey(new Date(g.sal))!==g.fecha?' (+1 día)':''):'',h:g.ms/36e5,notes:[...g.notes]}))
+    .sort((a,b)=>a.fecha<b.fecha?1:a.fecha>b.fecha?-1:a.nom.localeCompare(b.nom))}
+function renderRep(){const all0=filt(),list=all0.filter(vivo),sum=resumen(list);renderWeek(sum);
+  const ret=list.filter(r=>r.retardo).length,al=list.filter(r=>r.alerta).length,hrs=sum.reduce((s,x)=>s+x.h,0);
+  $('kpis').innerHTML=[['Personas que checaron',new Set(list.map(r=>r.empId)).size],['Horas trabajadas',hrs.toFixed(1)],['Retardos',ret],['Para revisar',al]].map(([l,v])=>`<div class="kpi"><b>${v}</b>${l}</div>`).join('');
+  $('sumTb').innerHTML=sum.map(s=>`<tr><td class="n">${s.fecha}</td><td>${esc(s.nom)}</td><td class="n">${s.ent}</td><td class="n">${s.sal}</td><td class="n">${s.h.toFixed(2)}</td><td>${s.notes.map(n=>`<span class="tag ${n==='Retardo'?'t-late':n==='Manual'||n==='Editado'||n==='En turno'?'t-out':'t-al'}">${n}</span>`).join(' ')}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Sin registros en estas fechas.</td></tr>';
+  $('recTb').innerHTML=all0.slice().reverse().slice(0,500).map(r=>`<tr class="${r.anulado?'anul':''}"><td>${r.foto?`<img class="thumb" src="${esc(r.foto)}" alt="">`:''}</td><td class="n">${r.fecha}</td><td class="n">${hm(r.ts)}</td><td>${esc(r.nom)}</td>
+   <td><span class="tag ${r.tipo==='entrada'?'t-in':'t-out'}">${r.tipo}</span></td><td>${esc(r.metodo)}${r.nota?`<div class="muted">${esc(r.nota)}</div>`:''}${isFinite(r.lat)&&r.lat!==null?`<div><a href="https://maps.google.com/?q=${+r.lat},${+r.lng}" target="_blank" rel="noopener">Ver en el mapa</a></div>`:''}</td>
+   <td>${r.retardo?'<span class="tag t-late">Retardo</span> ':''}${r.edits&&r.edits.length?`<span class="tag t-out" title="${esc(r.edits.map(x=>x.txt).join(' | '))}">Editado</span> `:''}${r.alerta?`<span class="tag t-al">${esc(r.alerta)}</span>`:''}${r.anulado?`<span class="tag t-al" title="${esc(r.anulado.motivo)}">Anulado</span>`:''}</td><td style="white-space:nowrap">${r.anulado?'':`<button data-er="${esc(r.id)}">Editar</button> <button class="dan" data-dr="${esc(r.id)}">Anular</button>`}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">Sin registros en estas fechas.</td></tr>'}
+['rFrom','rTo','rEmp'].forEach(i=>$(i).onchange=renderRep);
+let anRec=null;
+$('recTb').onclick=ev=>{if(ev.target.dataset.er)return openEdit(ev.target.dataset.er);const id=ev.target.dataset.dr;if(!id)return;anRec=recs.find(r=>r.id===id);if(!anRec)return;
+  $('anOrig').textContent=`${anRec.nom} · ${anRec.tipo} · ${anRec.fecha} ${hm(anRec.ts)} · ${anRec.metodo}`;$('anMot').value='';$('mAnul').classList.remove('hide')};
+$('anCancel').onclick=()=>{anRec=null;$('mAnul').classList.add('hide')};
+$('anOk').onclick=async()=>{const m=$('anMot').value.trim();if(!m)return msg('Escribe el motivo.');const r=anRec;if(!r)return;
+  r.anulado={ts:Date.now(),motivo:m};(r.edits||(r.edits=[])).push({ts:Date.now(),txt:`${new Date().toLocaleString('es-MX')}: anulado. Motivo: ${m}`});r.sync=false;
+  try{await put('rec',r)}catch(e){return msg('No se pudo guardar: '+e.message)}anRec=null;$('mAnul').classList.add('hide');renderRep();renderFeed();sync()};
+const lunes=f=>{const [y,m,d]=f.split('-').map(Number),x=new Date(y,m-1,d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dKey(x)};
+const jornadaDe=f=>+cfg.jornada||jornadaLegal(+f.slice(0,4));
+function semanas(sum){const g={};for(const s of sum){const k=lunes(s.fecha)+'|'+s.nom;const w=g[k]??={sem:lunes(s.fecha),nom:s.nom,dias:new Set(),h:0,notes:new Set()};w.h+=s.h;if(s.h>0)w.dias.add(s.fecha);s.notes.forEach(n=>{if(n!=='En turno')w.notes.add(n)})}
+  return Object.values(g).map(w=>{const max=jornadaDe(w.sem);return{sem:w.sem,nom:w.nom,dias:w.dias.size,h:w.h,max,extra:Math.max(0,w.h-max),notes:[...w.notes]}}).sort((a,b)=>a.sem<b.sem?1:a.sem>b.sem?-1:a.nom.localeCompare(b.nom))}
+function renderWeek(sum){const W=semanas(sum);const y=new Date().getFullYear();
+  $('weekNote').textContent=`Jornada máxima usada: ${+cfg.jornada||jornadaLegal(y)} horas por semana${cfg.jornada?' (fijada en Ajustes)':' (según la ley para '+y+')'}. Las horas arriba de eso se cuentan como extra.`;
+  $('weekTb').innerHTML=W.map(w=>`<tr><td class="n">${w.sem}</td><td>${esc(w.nom)}</td><td class="n">${w.dias}</td><td class="n">${w.h.toFixed(2)}</td><td class="n">${w.extra>0?`<span class="tag t-late">${w.extra.toFixed(2)}</span>`:'0'}</td><td>${w.notes.map(n=>`<span class="tag t-al">${esc(n)}</span>`).join(' ')}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Sin registros en estas fechas.</td></tr>'}
+$('csvWeek').onclick=()=>csv([['Semana (lunes)','Empleado','Días trabajados','Horas','Jornada máxima','Horas extra','Notas'],...semanas(resumen(filt().filter(vivo))).map(w=>[w.sem,w.nom,w.dias,w.h.toFixed(2),w.max,w.extra.toFixed(2),w.notes.join(' / ')])],`horas_semana_${$('rFrom').value}_${$('rTo').value}.csv`);
+function csv(rows,name){const s='﻿'+rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('csvSum').onclick=()=>csv([['Fecha','Empleado','Entrada','Salida','Horas','Notas'],...resumen(filt().filter(vivo)).map(s=>[s.fecha,s.nom,s.ent,s.sal,s.h.toFixed(2),s.notes.join(' / ')])],`resumen_${$('rFrom').value}_${$('rTo').value}.csv`);
+$('csvRec').onclick=()=>csv([['Fecha','Hora','No.','Empleado','Tipo','Método','Retardo','Aviso','Nota','Anulado','Historial de cambios','Sello'],...filt().map(r=>[r.fecha,hm(r.ts),r.num,r.nom,r.tipo,r.metodo,r.retardo?'Sí':'',r.alerta,r.nota,r.anulado?'Sí: '+r.anulado.motivo:'',(r.edits||[]).map(x=>x.txt).join(' | '),r.h||''])],`registros_${$('rFrom').value}_${$('rTo').value}.csv`);
+let editRec=null;
+function openEdit(id){const r=recs.find(x=>x.id===id);if(!r)return;editRec=r;
+  $('mTitle').textContent='Editar registro';$('mOrig').classList.remove('hide');
+  $('mOrig').textContent=`Original: ${r.nom} · ${r.tipo} · ${r.fecha} ${hm(r.ts)} · ${r.metodo}`;
+  if(![...$('mEmpSel').options].some(o=>o.value===r.empId))fillEmpSel();
+  $('mEmpSel').value=r.empId;$('mFecha').value=r.fecha;$('mHora').value=hm(r.ts);$('mTipo').value=r.tipo;$('mNota').value='';
+  $('mNotaL').firstChild.textContent='Motivo del cambio (obligatorio)';$('mMan').classList.remove('hide')}
+function calcRet(e,ts,tipo,skip){if(tipo!=='entrada'||!e||!e.hin)return false;const f=dKey(new Date(ts));
+  if(recs.some(x=>vivo(x)&&x.id!==skip&&x.empId===e.id&&x.fecha===f&&x.tipo==='entrada'&&x.ts<ts))return false;
+  const[h,m]=e.hin.split(':').map(Number);const lim=new Date(ts);lim.setHours(h,m+Number(cfg.tol),0,0);return ts>lim.getTime()}
+$('btnManual').onclick=()=>{if(!emps.length)return msg('Primero agrega empleados.');editRec=null;$('mTitle').textContent='Registro manual';$('mOrig').classList.add('hide');$('mNotaL').firstChild.textContent='Motivo (obligatorio)';const d=new Date();$('mFecha').value=dKey(d);$('mHora').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$('mNota').value='';$('mMan').classList.remove('hide')};
+$('mCancel').onclick=()=>{editRec=null;$('mMan').classList.add('hide')};
+$('mSave').onclick=async()=>{const nota=$('mNota').value.trim();if(!nota)return msg(editRec?'Escribe el motivo del cambio.':'Escribe el motivo del registro manual.');
+  if(!$('mFecha').value||!$('mHora').value)return msg('Falta la fecha o la hora.');
+  const e=emps.find(x=>x.id===$('mEmpSel').value);const [y,mo,da]=$('mFecha').value.split('-').map(Number);const [h,mi]=$('mHora').value.split(':').map(Number);
+  if(editRec){const r=editRec,ts=new Date(y,mo-1,da,h,mi).getTime(),tipo=$('mTipo').value;
+    const antes=`${r.nom} ${r.tipo} ${r.fecha} ${hm(r.ts)}`;
+    Object.assign(r,{empId:e.id,num:e.num,nom:e.nom,ts,fecha:dKey(new Date(ts)),tipo,retardo:calcRet(e,ts,tipo,r.id),sync:false});
+    (r.edits||(r.edits=[])).push({ts:Date.now(),txt:`${new Date().toLocaleString('es-MX')}: antes «${antes}». Motivo: ${nota}`});
+    r.nota=(r.nota?r.nota+' | ':'')+'Editado: '+nota;
+    await put('rec',r);editRec=null;$('mMan').classList.add('hide');renderRep();renderFeed();sync();return}
+  await registrar(e,'Manual (admin)',null,'',null,{ts:new Date(y,mo-1,da,h,mi).getTime(),tipo:$('mTipo').value,nota});$('mMan').classList.add('hide')};
+
+/* ---------- Ajustes, respaldo y nube ---------- */
+function fillBrand(){$('cTema').value=cfg.tema||'neutro';$('cName').value=cfg.name||'';['c1','c2','c3','c4'].forEach(k=>$('c'+k.toUpperCase()).value=cfg[k]);
+  $('cLogoPrev').classList.toggle('hide',!cfg.logo);$('cLogoDel').classList.toggle('hide',!cfg.logo);if(cfg.logo)$('cLogoPrev').src=cfg.logo}
+['c1','c2','c3','c4'].forEach(k=>$('c'+k.toUpperCase()).oninput=ev=>{cfg[k]=ev.target.value;applyTheme();saveSoon()});
+$('cName').oninput=()=>{cfg.name=$('cName').value.trim();applyTheme();saveSoon()};
+$('cFotoDias').onchange=()=>{cfg.fotoDias=Math.max(7,+$('cFotoDias').value||90);$('cFotoDias').value=cfg.fotoDias;saveSoon()};
+$('cLogo').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cfg.logo=c.toDataURL('image/png');applyTheme();fillBrand();saveSoon();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);ev.target.value=''};
+$('cLogoDel').onclick=()=>{cfg.logo='';applyTheme();fillBrand();saveSoon()};
+$('cBrandReset').onclick=()=>{Object.assign(cfg,colorsOf(cfg.tema||'neutro'));applyTheme();fillBrand();saveSoon()};
+$('cTema').onchange=()=>{cfg.tema=$('cTema').value;Object.assign(cfg,colorsOf(cfg.tema));applyTheme();fillBrand();saveSoon()};
+$('cBrandSave').onclick=async()=>{await saveCfg();msg('Imagen de la empresa guardada.')};
+function fillFp(){const H=cfg.huella||FP_DEF;$('fpOn').checked=!!H.on;$('fpPort').value=H.port||8443;$('fpThr').value=String(H.thr||100);$('fpLic').value=H.lic||''}
+function readFp(){cfg.huella={on:$('fpOn').checked,port:+$('fpPort').value||8443,thr:+$('fpThr').value||100,lic:$('fpLic').value.trim()}}
+$('fpSave').onclick=async()=>{readFp();try{await saveCfg();$('fpMsg').textContent=cfg.huella.on?'Huella activada ✓':'Huella desactivada';renderEmp()}catch(e){$('fpMsg').textContent='No se pudo guardar'}};
+$('fpTest').onclick=async()=>{readFp();$('fpMsg').textContent='Pon un dedo en el lector…';
+  try{const c=await FP.capture(10000);$('fpMsg').textContent=`El lector funciona ✓ ${c.Model?'('+c.Model+')':''} Calidad de la huella: ${c.ImageQuality??'—'}`}catch(e){$('fpMsg').textContent=e.message}};
+function fillCfg(){fillBrand();fillFp();$('cJor').value=cfg.jornada||'';$('cJor').placeholder=String(jornadaLegal(new Date().getFullYear()));$('cFotoDias').value=cfg.fotoDias||90;$('cAdm').value=cfg.adm;$('cTol').value=cfg.tol;$('cCool').value=cfg.cool;$('cThr').value=String(cfg.thr)}
+async function saveCfg(){await put('cfg',{k:'main',v:cfg});if(typeof pushCfgSoon==='function')pushCfgSoon()}
+let saveT=null;function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>saveCfg().then(()=>toast('Cambios guardados ✓',1800)).catch(()=>toast('No se pudieron guardar los cambios')),700)}
+$('btnSaveCfg').onclick=async()=>{const a=$('cAdm').value.trim();if(!/^\d{4,8}$/.test(a))return msg('La contraseña de administrador debe tener de 4 a 8 números.');
+  cfg.adm=a;cfg.jornada=+$('cJor').value||0;cfg.tol=Math.max(0,+$('cTol').value||0);cfg.cool=Math.max(10,+$('cCool').value||60);cfg.thr=+$('cThr').value;await saveCfg();msg('Ajustes guardados.')};
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,fecha:new Date().toISOString(),emps,recs,cfg})],{type:'application/json'}));a.download=`respaldo_checador_${dKey(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();
+  cfg.lastBak=Date.now();saveCfg().catch(()=>{});bakCheck()}
+$('btnBak').onclick=backup;$('bakNow').onclick=backup;
+function bakCheck(){const need=(recs.length||emps.length)&&(!cfg.lastBak||Date.now()-cfg.lastBak>7*864e5);
+  $('bakWarn').classList.toggle('hide',!need);if(need)$('bakTxt').textContent=cfg.lastBak?`Tu último respaldo fue el ${new Date(cfg.lastBak).toLocaleDateString('es-MX')}. Descarga uno nuevo para no perder información.`:'Aún no has descargado ningún respaldo. Hazlo para no perder información si algo le pasa a este equipo.'}
+async function diag(){const out=[];const ok=(b,t,f)=>out.push(`<li><span class="tag ${b?'t-in':'t-al'}">${b?'Bien':'Revisar'}</span> ${esc(b?t:f)}</li>`);
+  const tr=stream&&stream.getVideoTracks()[0];ok(!!(tr&&tr.readyState==='live'),'La cámara está funcionando.','La cámara no está encendida: ve al Checador y toca «Iniciar checador».');
+  ok(models,'El reconocimiento de cara está listo.','El reconocimiento de cara aún no se ha cargado.');
+  let pers=false;try{pers=await navigator.storage.persisted()}catch(e){}
+  ok(pers,'El navegador tiene prohibido borrar estos datos.','El navegador podría borrar los datos si se queda sin espacio. Descarga respaldos seguido.');
+  try{const q=await navigator.storage.estimate();out.push(`<li class="muted">Espacio usado: ${(q.usage/1048576).toFixed(1)} MB de ${(q.quota/1073741824).toFixed(1)} GB disponibles</li>`)}catch(e){}
+  const act=emps.filter(e=>e.act),sin=act.filter(e=>!e.desc),sc=act.filter(e=>!e.con);
+  ok(act.length>0,`${act.length} empleado(s) activos.`,'No hay empleados dados de alta.');
+  ok(!sin.length,'Todos los empleados tienen su cara registrada.',`Sin cara registrada: ${sin.map(e=>e.nom).join(', ')}`);
+  ok(!sc.length,'Todos firmaron su consentimiento.',`Falta consentimiento firmado: ${sc.map(e=>e.nom).join(', ')}`);
+  ok(cfg.lastBak&&Date.now()-cfg.lastBak<7*864e5,`Último respaldo: ${cfg.lastBak?new Date(cfg.lastBak).toLocaleString('es-MX'):''}.`,'No hay respaldo de los últimos 7 días.');
+  try{const v=await verificarSellos();ok(!v.malos&&!v.huecos,`Los ${v.total} registros sellados están completos y sin alteraciones.`,`Se detectaron registros alterados o faltantes (${v.malos} alterados, ${v.huecos} huecos). Revisa con tu respaldo.`)}catch(e){}
+  if(fpOn()){const sinFp=act.filter(e=>!e.fp);ok(!sinFp.length,'Todos tienen su huella registrada.',`Sin huella registrada: ${sinFp.map(e=>e.nom).join(', ')}`)}
+  if(cfg.sbU){const p=recs.filter(r=>!r.sync).length;ok(p===0,'Todo está subido a la nube.',`${p} registro(s) pendientes de subir a la nube.`)}
+  $('diagOut').innerHTML=out.join('')}
+$('wLater').onclick=()=>{$('mWelcome').classList.add('hide')};
+$('wGo').onclick=()=>{$('mWelcome').classList.add('hide');cfg.setup=true;saveCfg().catch(()=>{});admin=true;lastAct=Date.now();show('a');renderEmp();renderRep();fillCfg();bakCheck();
+  document.querySelector('.sub [data-s=cfg]').click();setTimeout(()=>$('cName').focus(),100)};
+$('btnDiag').onclick=()=>diag().catch(e=>toast('No se pudo revisar: '+e.message));
+let lastAct=Date.now();['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{lastAct=Date.now()},true));
+// La administración se cierra sola tras 3 minutos sin uso, para que nadie la deje abierta frente a los empleados
+setInterval(()=>{if(admin&&Date.now()-lastAct>180000){admin=false;document.querySelectorAll('.modal').forEach(m=>m.classList.add('hide'));show('k');toast('Se cerró la administración por inactividad.')}},15000);
+async function limpiarFotos(){const lim=Date.now()-Math.max(7,+cfg.fotoDias||90)*864e5;let n=0;
+  const L=recs.filter(r=>r.foto&&r.ts<lim);L.forEach(r=>{r.foto=null});try{await putMany('rec',L);n=L.length}catch(e){}return n}
+$('btnRes').onclick=()=>$('fRes').click();
+$('fRes').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{toast('Restaurando respaldo…',60000);const d=JSON.parse(await f.text());
+  if(!Array.isArray(d.emps)||!Array.isArray(d.recs))throw new Error('formato');
+  await putMany('emp',d.emps);for(let i=0;i<d.recs.length;i+=5000)await putMany('rec',d.recs.slice(i,i+5000));if(d.cfg){cfg={...cfg,...d.cfg,adm:d.cfg.adm||cfg.adm,huella:{...FP_DEF,...(d.cfg.huella||{})}};await saveCfg();applyTheme()}
+  emps=await all('emp');recs=await all('rec');buildIdx();renderEmp();renderRep();fillEmpSel();renderFeed();fillCfg();$('toast').classList.add('hide');msg(`Respaldo restaurado: ${d.emps.length} empleados y ${d.recs.length} registros.`)}catch(e){console.error(e);$('toast').classList.add('hide');msg('Ese archivo no es un respaldo válido.')}ev.target.value=''};
+/* ================= NUBE: cuenta, sincronización entre equipos y cobro =================
+   Todo se guarda primero en este equipo (funciona sin internet) y se sube a la nube en cuanto hay conexión. */
+const SB_URL='https://czldxhrtwtyoexavgdgm.supabase.co',SB_KEY='sb_publishable_sjYFPcAT1MtbJic8QUeCvA_yANMJzeI';
+const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+let EMP=null,syncing=false,lastSyncOk=0,syncErr='';
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// Ajustes que comparten todos los equipos de la empresa
+const CLOUD_CFG=['name','logo','tema','c1','c2','c3','c4','tol','cool','thr','jornada','fotoDias','adm','huella','zonas'];
+const cfgNube=()=>{const o={};for(const k of CLOUD_CFG)if(cfg[k]!==undefined)o[k]=cfg[k];return o};
+function vigente(){if(!EMP)return true;if(EMP.estado==='activa')return true;if(EMP.estado==='cancelada')return false;return new Date(EMP.prueba_hasta).getTime()+7*864e5>Date.now()}
+async function cargarEmpresa(){const {data,error}=await sb.from('miembros').select('rol,empresas(*)').limit(1).maybeSingle();
+  if(error)throw error;if(!data||!data.empresas)throw new Error('No se encontró tu empresa.');EMP=data.empresas;lsSet('ck_emp',EMP);return EMP}
+function pedirLogin(){return new Promise(res=>{$('mLogin').classList.remove('hide');setTimeout(()=>$('lgMail').focus(),50);
+  const entrar=async()=>{const em=$('lgMail').value.trim(),pw=$('lgPass').value;if(!em||!pw){$('lgMsg').textContent='Escribe tu correo y tu contraseña.';return}
+    $('lgMsg').style.color='var(--mut)';$('lgMsg').textContent='Entrando…';
+    try{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+      if(error){$('lgMsg').style.color='var(--bad)';$('lgMsg').textContent=/invalid/i.test(error.message)?'Correo o contraseña incorrectos.':/confirm/i.test(error.message)?'Primero confirma tu correo: abre el mensaje que te enviamos.':'No se pudo entrar: '+error.message;return}
+      $('mLogin').classList.add('hide');res()}
+    catch(e){$('lgMsg').style.color='var(--bad)';$('lgMsg').textContent='Sin conexión a internet. Conéctate para entrar la primera vez.'}};
+  $('lgOk').onclick=entrar;$('lgPass').onkeydown=ev=>{if(ev.key==='Enter')entrar()};
+  $('lgForgot').onclick=async()=>{const em=$('lgMail').value.trim();if(!em){$('lgMsg').textContent='Escribe tu correo primero.';return}
+    const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+    $('lgMsg').style.color=error?'var(--bad)':'var(--ok)';$('lgMsg').textContent=error?'No se pudo enviar: '+error.message:'Listo: te enviamos un correo para cambiar tu contraseña.'}})}
+async function arrancarNube(){
+  if(!sb){EMP=lsGet('ck_emp');return}
+  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')$('mPass').classList.remove('hide')});
+  let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
+  if(!session){const cache=lsGet('ck_emp');if(!navigator.onLine&&cache){EMP=cache;return}await pedirLogin()}
+  try{await cargarEmpresa()}catch(e){console.warn(e);EMP=lsGet('ck_emp');if(!EMP)msg('No se pudo cargar tu empresa. Revisa tu internet y recarga la página.')}}
+function mezclarCfgNube(){if(!EMP)return;const c=EMP.config||{};
+  if(Object.keys(c).length){for(const k of CLOUD_CFG)if(c[k]!==undefined)cfg[k]=c[k];cfg.huella={...FP_DEF,...(cfg.huella||{})}}
+  if(!cfg.name)cfg.name=EMP.nombre;if(!cfg.setup&&EMP.nombre){cfg.setup=false}}
+let cfgT=null,cfgUltimo='';
+function pushCfgSoon(){if(!sb||!EMP)return;const j=JSON.stringify(cfgNube());if(j===cfgUltimo)return;clearTimeout(cfgT);
+  cfgT=setTimeout(async()=>{try{const {error}=await sb.from('empresas').update({config:cfgNube(),nombre:(cfg.name||EMP.nombre||'Mi empresa').slice(0,120)}).eq('id',EMP.id);if(!error){cfgUltimo=j;EMP.config=cfgNube()}}catch(e){}},1500)}
+const limpiarE=e=>{const o={...e};delete o._dirty;return o};
+const sigR=r=>r.ts+'|'+r.tipo+'|'+r.empId+'|'+(r.anulado?1:0)+'|'+(r.edits?r.edits.length:0);
+async function pushEmps(){const L=emps.filter(e=>e._dirty);if(!L.length)return;
+  const {error}=await sb.from('empleados').upsert(L.map(e=>({id:e.id,empresa_id:EMP.id,activo:!!e.act,datos:limpiarE(e)})),{onConflict:'empresa_id,id'});if(error)throw error;
+  L.forEach(e=>{e._dirty=false});await putMany('emp',L);cobroSoon()}
+async function pushRecs(){const L=recs.filter(r=>!r.sync).slice(0,500);if(!L.length)return;const s0=new Map(L.map(r=>[r.id,sigR(r)]));
+  const rows=L.map(r=>{const d={...r};delete d.foto;delete d.sync;return{id:r.id,empresa_id:EMP.id,empleado_id:r.empId,tipo:r.tipo,ts:new Date(r.ts).toISOString(),fecha:r.fecha,anulado:!!r.anulado,sello:r.h||null,datos:d,lat:isFinite(r.lat)?r.lat:null,lng:isFinite(r.lng)?r.lng:null,precision_m:isFinite(r.precision)?r.precision:null}});
+  const {error}=await sb.from('registros').upsert(rows,{onConflict:'empresa_id,id'});if(error)throw error;
+  const ok=L.filter(r=>s0.get(r.id)===sigR(r));ok.forEach(r=>{r.sync=true});await putMany('rec',ok);if(recs.some(r=>!r.sync))setTimeout(()=>sync(),800)}
+async function pull(){let cambio=false;
+  // Empleados (otros equipos, o cambios hechos en otra tablet)
+  const sE=cfg.pullE||'1970-01-01T00:00:00Z';let mE=sE;
+  for(let from=0;;from+=1000){const {data,error}=await sb.from('empleados').select('id,activo,datos,actualizado').eq('empresa_id',EMP.id).gt('actualizado',sE).order('actualizado').range(from,from+999);if(error)throw error;
+    const up=[];for(const row of data){if(row.actualizado>mE)mE=row.actualizado;const i=emps.findIndex(x=>x.id===row.id);if(i>=0&&emps[i]._dirty)continue;
+      const e={...row.datos,act:row.activo,_dirty:false};if(i>=0)emps[i]=e;else emps.push(e);up.push(e)}
+    if(up.length){await putMany('emp',up);cambio=true}if(data.length<1000)break}
+  // Registros (otras tablets y checadas de campo desde celulares)
+  const sR=cfg.pullR||'1970-01-01T00:00:00Z';let mR=sR;const idx=new Map(recs.map((r,i)=>[r.id,i]));
+  for(let from=0;;from+=1000){const {data,error}=await sb.from('registros').select('id,anulado,datos,actualizado').eq('empresa_id',EMP.id).gt('actualizado',sR).order('actualizado').range(from,from+999);if(error)throw error;
+    const up=[];for(const row of data){if(row.actualizado>mR)mR=row.actualizado;const i=idx.get(row.id);if(i!==undefined&&!recs[i].sync)continue;
+      const r={...row.datos,sync:true};if(row.anulado&&!r.anulado)r.anulado={ts:Date.now(),motivo:''};if(i!==undefined&&recs[i].foto&&!r.foto)r.foto=recs[i].foto;
+      if(i!==undefined)recs[i]=r;else{idx.set(r.id,recs.length);recs.push(r)}up.push(r)}
+    if(up.length){await putMany('rec',up);cambio=true}if(data.length<1000)break}
+  if(mE!==sE||mR!==sR){cfg.pullE=mE;cfg.pullR=mR;await put('cfg',{k:'main',v:cfg})}
+  const {data:em}=await sb.from('empresas').select('*').eq('id',EMP.id).maybeSingle();if(em){EMP=em;lsSet('ck_emp',EMP);
+    const c=em.config||{};let cc=false;for(const k of CLOUD_CFG)if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(cfg[k])){cfg[k]=c[k];cc=true}
+    if(cc){cfgUltimo=JSON.stringify(cfgNube());await put('cfg',{k:'main',v:cfg});applyTheme()}}
+  if(cambio){buildIdx();renderFeed();if(admin){renderEmp();fillEmpSel();renderRep()}}}
+async function sync(){if(!sb||!EMP||syncing)return;if(!navigator.onLine){estadoNube();return}syncing=true;
+  try{await pushEmps();await pushRecs();await pull();lastSyncOk=Date.now();syncErr=''}
+  catch(e){console.warn(e);const m=String(e&&e.message||e);syncErr=/row-level|violates|permission/i.test(m)?'vencida':/JWT|token|session/i.test(m)?'sesion':m}
+  finally{syncing=false;estadoNube();if(admin&&!$('sCfg').classList.contains('hide'))renderCuenta()}}
+setInterval(()=>sync(),30000);window.addEventListener('online',()=>sync());window.addEventListener('offline',()=>estadoNube());
+function estadoNube(){const n=$('nube');if(!n)return;if(!sb||!EMP){n.textContent='';return}
+  const pend=recs.filter(r=>!r.sync).length+emps.filter(e=>e._dirty).length;n.className='nube';
+  if(!vigente()){n.textContent='Suscripción vencida';n.classList.add('nmal')}
+  else if(!navigator.onLine){n.textContent=pend?`Sin internet · ${pend} por subir`:'Sin internet · todo guardado aquí'}
+  else if(syncErr==='sesion'){n.textContent='Vuelve a iniciar sesión';n.classList.add('nmal')}
+  else if(syncErr){n.textContent=pend?`${pend} por subir`:'Reintentando…'}
+  else{n.textContent=pend?`Subiendo ${pend}…`:'Nube al día ✓';if(!pend)n.classList.add('nok')}}
+/* --- Cobro mensual: $99 + $12 por empleado activo --- */
+let cobroT=null;function cobroSoon(){if(!EMP||EMP.estado!=='activa'||!EMP.mp_preapproval_id)return;clearTimeout(cobroT);
+  cobroT=setTimeout(()=>sb.functions.invoke('suscribir',{body:{accion:'actualizar'}}).catch(()=>{}),15000)}
+async function renderCuenta(){if(!sb||!EMP){$('cuentaCard').classList.add('hide');return}
+  const n=Math.max(1,emps.filter(e=>e.act).length),monto=99+12*n,f=d=>new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+  $('ctEmpresa').textContent=`${EMP.nombre}`;
+  const est={activa:'Suscripción activa ✓',pausada:'Suscripción pausada: revisa tu método de pago',cancelada:'Suscripción cancelada'}[EMP.estado]||(new Date(EMP.prueba_hasta)>new Date()?`Prueba gratis hasta el ${f(EMP.prueba_hasta)}`:'Tu prueba gratis terminó');
+  $('ctEstado').textContent=est;$('ctCobro').textContent=`Pagas $${monto.toLocaleString('es-MX')} al mes: $99 + $12 × ${n} empleado${n===1?'':'s'} activo${n===1?'':'s'}.`;
+  $('ctPagar').textContent=EMP.estado==='activa'?'Ver mi suscripción':'Pagar con Mercado Pago';
+  $('ctSync').textContent=lastSyncOk?`Última sincronización: ${new Date(lastSyncOk).toLocaleTimeString('es-MX')}`:(navigator.onLine?'Sincronizando…':'Sin internet: todo se guarda en este equipo y se sube después.')}
+$('ctPagar').onclick=async()=>{if(EMP.estado==='activa'){msg('Tu suscripción está activa. Puedes ver o cancelar tus pagos desde tu cuenta de Mercado Pago, en «Suscripciones».');return}
+  toast('Abriendo Mercado Pago…',8000);
+  try{const {data,error}=await sb.functions.invoke('suscribir',{body:{accion:'crear',back_url:location.origin+location.pathname}});
+    if(data&&data.url){location.href=data.url;return}
+    let det='';try{det=(await error?.context?.json())?.error||''}catch(e){}
+    msg(det==='pagos_no_configurados'||(data&&data.error==='pagos_no_configurados')?'Los pagos en línea todavía no están activados. Escríbenos y te ayudamos a activar tu cuenta.':'No se pudo abrir el pago. Revisa tu internet e intenta de nuevo.')}
+  catch(e){msg('No se pudo abrir el pago. Revisa tu internet e intenta de nuevo.')}};
+$('ctSyncNow').onclick=async()=>{toast('Sincronizando…',3000);await sync();toast(syncErr?'No se pudo sincronizar todavía. Se reintentará solo.':'Todo sincronizado ✓')};
+$('ctPass').onclick=()=>{$('npPass').value='';$('npMsg').textContent='';$('mPass').classList.remove('hide')};
+$('npCancel').onclick=()=>$('mPass').classList.add('hide');
+$('npOk').onclick=async()=>{const p=$('npPass').value;if(p.length<8){$('npMsg').textContent='Debe tener al menos 8 caracteres.';return}
+  const {error}=await sb.auth.updateUser({password:p});$('npMsg').textContent=error?'No se pudo cambiar: '+error.message:'Contraseña cambiada ✓';if(!error)setTimeout(()=>$('mPass').classList.add('hide'),1200)};
+$('ctSalir').onclick=()=>msg('¿Cerrar la sesión de la cuenta en este equipo? El checador dejará de funcionar aquí hasta que vuelvas a entrar.',[['Cancelar'],['Cerrar sesión',async()=>{const pend=recs.filter(r=>!r.sync).length;if(pend){await sync();if(recs.some(r=>!r.sync)){msg(`Hay ${recs.filter(r=>!r.sync).length} registros sin subir. Conéctate a internet antes de cerrar sesión.`);return}}await sb.auth.signOut();localStorage.removeItem('ck_emp');location.reload()},'dan']]);
+/* --- Lugares de trabajo (zonas para campo) --- */
+function renderZonas(){const Z=cfg.zonas||[];$('zonasList').innerHTML=Z.map((z,i)=>`<div class="zona"><b>${esc(z.nombre)}</b><span class="muted">${(+z.lat).toFixed(5)}, ${(+z.lng).toFixed(5)} · ${+z.radio} m</span><a href="https://maps.google.com/?q=${+z.lat},${+z.lng}" target="_blank" rel="noopener">Mapa</a><button class="dan" data-zi="${i}">Quitar</button></div>`).join('')||'<p class="muted">Aún no hay lugares registrados.</p>'}
+$('zonasList').onclick=ev=>{const i=ev.target.dataset.zi;if(i===undefined)return;cfg.zonas=(cfg.zonas||[]).filter((_,k)=>k!==+i);saveCfg();renderZonas()};
+$('zLat').addEventListener('input',()=>{const m=$('zLat').value.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);if(m){$('zLat').value=m[1];$('zLng').value=m[2]}});
+$('zAqui').onclick=()=>{if(!navigator.geolocation)return msg('Este equipo no tiene ubicación.');toast('Buscando tu ubicación…',8000);
+  navigator.geolocation.getCurrentPosition(p=>{$('zLat').value=p.coords.latitude.toFixed(6);$('zLng').value=p.coords.longitude.toFixed(6);toast(`Ubicación encontrada (±${Math.round(p.coords.accuracy)} m)`)},e=>msg('No se pudo obtener la ubicación: permite el acceso a la ubicación e intenta de nuevo.'),{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+$('zAdd').onclick=()=>{const nombre=$('zNom').value.trim(),lat=parseFloat($('zLat').value),lng=parseFloat($('zLng').value),radio=Math.max(30,+$('zRad').value||150);
+  if(!nombre)return msg('Escribe el nombre del lugar.');if(!(Math.abs(lat)<=90&&Math.abs(lng)<=180))return msg('Revisa la latitud y la longitud.');
+  cfg.zonas=(cfg.zonas||[]).concat([{nombre,lat,lng,radio}]);saveCfg();renderZonas();$('zNom').value='';$('zLat').value='';$('zLng').value='';toast('Lugar agregado ✓')};
+/* --- Enlace personal para checar desde el celular (campo) --- */
+$('eCampo').onchange=()=>$('eCampoOpts').classList.toggle('hide',!$('eCampo').checked);
+$('eLink').onclick=async()=>{const out=$('eLinkOut');
+  if(!editing){out.textContent='Primero guarda al empleado y vuelve a abrirlo.';return}
+  if(!editing.desc&&!tmpDesc){out.textContent='Primero registra su cara: con ella se confirma que sí es él al checar desde el celular.';return}
+  if(!sb||!EMP||!navigator.onLine){out.textContent='Necesitas internet para crear el enlace.';return}
+  out.textContent='Creando enlace…';
+  try{editing.campo={on:true,modo:$('eCampoModo').value};editing._dirty=true;await put('emp',editing);await sync();
+    if(editing._dirty)throw new Error('No se pudo subir el empleado a la nube. Revisa tu internet.');
+    const b=new Uint8Array(24);crypto.getRandomValues(b);const tok=btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    await sb.from('accesos_campo').update({activo:false}).eq('empresa_id',EMP.id).eq('empleado_id',editing.id);
+    const {error}=await sb.from('accesos_campo').insert({token_hash:await sha(tok),empresa_id:EMP.id,empleado_id:editing.id});if(error)throw error;
+    const link=location.href.replace(/[^/]*([?#].*)?$/,'')+'campo.html#t='+tok;
+    const txt=`Hola ${editing.nom.split(' ')[0]}, con este enlace puedes checar tu entrada y salida desde tu celular: ${link} (ábrelo en Chrome y guárdalo en tu pantalla de inicio; no lo compartas).`;
+    out.innerHTML=`<p style="margin:0 0 8px">Enlace creado ✓ Envíaselo solo a él. Si creas uno nuevo, el anterior deja de funcionar.</p><input readonly value="${esc(link)}" id="eLinkTxt" style="margin-bottom:8px"><div class="row"><button id="eLinkCopy" style="flex:0 0 auto">Copiar</button><a class="pri" style="flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#25D366;color:#fff;font-weight:600;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar por WhatsApp</a></div>`;
+    $('eLinkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Enlace copiado ✓')}catch(e){$('eLinkTxt').select()}}}
+  catch(e){out.textContent='No se pudo crear el enlace: '+(e.message||e)}};
+
+
+/* ---------- Inicio ---------- */
+(async()=>{
+  try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist()}catch(e){}
+  try{await arrancarNube()}catch(e){console.error(e)}
+  if(EMP)DBNAME='checador_'+EMP.id;
+  try{await openDB();emps=await all('emp');recs=await all('rec');buildIdx();const c=(await all('cfg')).find(x=>x.k==='main');
+    if(c){const v=c.v||{};cfg={...cfg,...v,huella:{...FP_DEF,...(v.huella||{})}};
+      // Instalaciones anteriores con los colores militares guardados conservan ese estilo
+      if(!v.tema)cfg.tema=['#BFAE7A','#C8B57A','#F5B800'].includes(String(v.c1).toUpperCase())?'militar':'neutro';
+      if(!v.tema&&cfg.tema==='militar')Object.assign(cfg,colorsOf('militar'))}}
+  catch(e){console.error(e);msg('Este navegador no permite guardar datos. Usa Chrome o Edge actualizado y no uses modo incógnito.')}
+  if(!cfg.dev){cfg.dev=uid();saveCfg().catch(()=>{})}
+  mezclarCfgNube();
+  applyTheme();const t=dKey(new Date()),w=new Date();w.setDate(w.getDate()-6);$('rFrom').value=dKey(w);$('rTo').value=t;
+  fillEmpSel();renderFeed();
+  estadoNube();sync();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  try{await limpiarFotos();setInterval(()=>limpiarFotos().catch(()=>{}),6*36e5)}catch(e){}
+  if(location.hash==='#prueba')window.__T={sync,pull,pushRecs,pushEmps,get EMP(){return EMP},set EMP(v){EMP=v},verificarSellos,semanas,misHoras,FP,frame,aprender,arm,get armed(){return armed},registrar,resumen,renderFeed,buildIdx,put,camLost,diag,get emps(){return emps},set emps(v){emps=v;buildIdx()},get recs(){return recs},get cfg(){return cfg},get running(){return running},get gen(){return gen}};
+  if(!cfg.setup&&!emps.length&&!location.hash.includes('prueba')){$('mWelcome').classList.remove('hide')}
+  // Si la tablet se reinició y la cámara ya tenía permiso, el checador arranca solo
+  try{const p=await navigator.permissions.query({name:'camera'});if(p.state==='granted')$('btnStart').click()}catch(e){}
+})();
+}
+</script>
+</body>
+</html>
