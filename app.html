@@ -93,6 +93,11 @@ td.n{text-align:right;white-space:nowrap}
 .ok.info{background:var(--c2);color:#fff}.ok table{border-collapse:collapse;font-size:18px;margin-top:6px;min-width:min(520px,90vw)}.ok td,.ok th{padding:6px 12px;border-bottom:1px solid #ffffff26;text-align:left}.ok th{background:transparent;color:#ffffffb3;font-size:14px}
 .go button.out{background:var(--c3);color:var(--on3);border:1px solid #ffffff26}
 .go button:active{transform:scale(.98)}
+.go.auto{inset:auto 0 0 0;background:linear-gradient(transparent,#000000cc);padding:30px 12px 12px;gap:8px;pointer-events:none}.go.auto *{pointer-events:auto}
+.go.auto .q{font-size:15px;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;opacity:.85}.go.auto .gobtns{gap:8px}
+.go.auto button,.go.auto button.mine{min-width:0;min-height:44px;padding:0 18px;font-size:15px;font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;background:#ffffff1f;color:#fff;border:1px solid #ffffff40;box-shadow:none}
+.go.auto button small{display:none}.go.auto{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.ok .corr{margin-top:14px;font-size:17px;padding:12px 22px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:600;cursor:pointer}
 .cancel{position:absolute;top:14px;right:14px;background:#000000b3;color:#fff;border-color:#ffffff40}
 .say{margin-top:14px;border-radius:12px;padding:16px 22px;background:var(--pn);border:1px solid var(--pl);font-family:var(--fd),Inter,system-ui,sans-serif;font-size:clamp(22px,2.8vw,32px);font-weight:600;line-height:1.2;min-height:80px;display:flex;align-items:center;transition:background .2s}
 #vK[data-s=rec] .say{background:var(--c1);color:var(--on1);border-color:var(--c1)}#vK[data-s=bad] .say{background:var(--c4);border-color:var(--c4)}#vK[data-s=ok] .say{background:#22a35a;border-color:#22a35a}#vK[data-s=warn] .say{background:#8a5600;border-color:#8a5600}
@@ -145,7 +150,7 @@ td.n{text-align:right;white-space:nowrap}
           <rect class="mask" width="400" height="300" mask="url(#hole)"/>
           <ellipse cx="200" cy="145" rx="88" ry="112"/>
         </svg>
-        <div class="go hide" id="goBox"><span class="q">¿Qué vas a registrar?</span><div class="gobtns"><button id="btnIn">Entrada<small>Voy llegando</small></button><button id="btnOut" class="out">Salida<small>Ya me voy</small></button></div><button class="mine" id="btnMine">Consultar mis horas</button></div>
+        <div class="go hide" id="goBox"><span class="q" id="goQ">¿Qué vas a registrar?</span><div class="gobtns"><button id="btnIn">Entrada<small>Voy llegando</small></button><button id="btnOut" class="out">Salida<small>Ya me voy</small></button></div><button class="mine" id="btnMine">Consultar mis horas</button></div>
         <button class="cancel hide" id="btnCancel">✕ Cancelar</button>
         <div class="start" id="startBox">
           <img id="logoStart" class="hide" alt="Logo"><h2 id="nameStart">Checador de asistencia</h2>
@@ -251,6 +256,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
         <label>Jornada máxima semanal (horas)<input id="cJor" type="number" min="1" max="72"></label>
         <p class="muted" style="margin:-6px 0 12px">Por ley baja cada año: 46 h en 2027, 44 en 2028, 42 en 2029 y 40 en 2030. Si lo dejas vacío se ajusta solo.</p>
         <label>Minutos de tolerancia antes de marcar retardo<input id="cTol" type="number" min="0"></label>
+        <label>Cómo checan los trabajadores<select id="cModo"><option value="auto">Automático: solo ponen su cara (recomendado)</option><option value="elegir">Eligen «Entrada» o «Salida» antes</option></select></label>
         <label>Segundos mínimos entre dos checadas de la misma persona<input id="cCool" type="number" min="10"></label>
         <label>Qué tan estricto es el reconocimiento de cara
           <select id="cThr"><option value="0.45">Muy estricto</option><option value="0.5">Normal (recomendado)</option><option value="0.55">Flexible</option></select></label>
@@ -441,7 +447,7 @@ const FP_DEF={on:false,port:8443,thr:100,lic:''};
 const TURNO=18*36e5;
 const jornadaLegal=y=>y<=2026?48:y===2027?46:y===2028?44:y===2029?42:40;
 const vivo=r=>!r.anulado; // una entrada y su salida no pueden estar separadas por más de 18 horas
-let emps=[],recs=[],cfg={adm:'1234',tol:10,cool:60,thr:0.5,sbU:'',sbK:'',name:'',logo:'',tema:'neutro',fotoDias:90,lastBak:0,huella:{...FP_DEF},...colorsOf('neutro')};
+let emps=[],recs=[],cfg={adm:'1234',tol:10,cool:60,thr:0.5,sbU:'',sbK:'',name:'',logo:'',tema:'neutro',modoCheck:'auto',fotoDias:90,lastBak:0,huella:{...FP_DEF},...colorsOf('neutro')};
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 function applyTheme(){const r=document.documentElement.style,T=THEMES[cfg.tema]||THEMES.neutro;['c1','c2','c3','c4'].forEach(k=>r.setProperty('--'+k,cfg[k]));
   r.setProperty('--camo',T.camo?'var(--camo-img)':'none');r.setProperty('--fd',T.fd);r.setProperty('--tint',T.tint);r.setProperty('--mu0',T.mu);r.setProperty('--hi',T.hi);
@@ -559,7 +565,9 @@ function step(n){[...$('steps').children].forEach((x,i)=>{x.className=i+1<n?'don
 let cand=null,unk=0,armed=false,armedAt=0,idleMsg='';
 let armTipo='entrada';
 let armId=0,fpWarned=0;
-function arm(t){if(armed||busy||!$('startBox').classList.contains('hide'))return;armTipo=t;armed=true;armedAt=Date.now();idleMsg='';cand=null;unk=0;armId++;if(fpOn())fpLoop(armId,gen);$('goBox').classList.add('hide');$('btnCancel').classList.remove('hide');beep(520)}
+const modoAuto=()=>(cfg.modoCheck||'auto')==='auto';
+function arm(t){if((armed&&armTipo!=='auto')||busy||!$('startBox').classList.contains('hide'))return;const au=t==='auto';armTipo=t;armed=true;armedAt=Date.now();if(!au)idleMsg='';cand=null;unk=0;armId++;if(fpOn())fpLoop(armId,gen);
+  const g=$('goBox');g.classList.toggle('auto',au);g.classList.toggle('hide',!au);$('goQ').textContent=au?'Solo pon tu cara. Si quieres elegir:':'¿Qué vas a registrar?';$('btnMine').textContent=au?'Mis horas':'Consultar mis horas';$('btnCancel').classList.toggle('hide',au);if(!au)beep(520)}
 function disarm(m){armed=false;cand=null;$('btnCancel').classList.add('hide');if(m){idleMsg=m;setTimeout(()=>{idleMsg=''},4000)}}
 async function fpLoop(id,g){
   while(armed&&armId===id){let cap;
@@ -598,10 +606,11 @@ async function loop(g){if(g!==gen)return;lastLoop=Date.now();
   try{await loopStep(g)}catch(err){console.error(err);busy=false;cand=null;try{disarm()}catch(e){}setStatus('Algo falló, reintentando…','warn');setTimeout(()=>loop(g),1000)}}
 async function loopStep(g){const next=ms=>setTimeout(()=>loop(g),ms);
   const v=$('vid');
-  if(busy||$('vK').classList.contains('hide')||!v.videoWidth){next(300);return}
-  if(!armed){$('goBox').classList.remove('hide');setStatus(idleMsg||'Elige Entrada o Salida',idleMsg?'warn':'idle');step(0);next(250);return}
-  if(Date.now()-armedAt>20000){disarm('Se acabó el tiempo. Vuelve a elegir Entrada o Salida');next(50);return}
-  const TT=armTipo==='entrada'?'ENTRADA':armTipo==='salida'?'SALIDA':'CONSULTA';
+  if(busy||$('vK').classList.contains('hide')||!v.videoWidth||!$('okBox').classList.contains('hide')){next(300);return}
+  if(!armed&&modoAuto())arm('auto');
+  if(!armed){$('goBox').classList.remove('auto');$('goQ').textContent='¿Qué vas a registrar?';$('btnMine').textContent='Consultar mis horas';$('goBox').classList.remove('hide');setStatus(idleMsg||'Elige Entrada o Salida',idleMsg?'warn':'idle');step(0);next(250);return}
+  if(armTipo!=='auto'&&Date.now()-armedAt>20000){disarm('Se acabó el tiempo. Vuelve a elegir Entrada o Salida');next(50);return}
+  const TT=armTipo==='entrada'?'ENTRADA':armTipo==='salida'?'SALIDA':armTipo==='auto'?'Bienvenido':'CONSULTA';
   const fpTxt=fpOn()?' o tu dedo en el lector':'';$('step1').textContent='1 · Pon tu cara en el óvalo'+(fpOn()?' o tu dedo':'');
   if(!emps.some(e=>e.act&&e.desc)){setStatus(fpOn()&&emps.some(e=>e.act&&e.fp)?`${TT} · Pon tu dedo en el lector`:'Aún no hay caras registradas. Entra a Administración.',fpOn()?'idle':'warn');step(1);next(400);return}
   // Solo calcula la "huella" de la cara cuando hace falta; entre medias solo sigue ojos y cabeza (mucho más rápido)
@@ -617,6 +626,8 @@ async function loopStep(g){const next=ms=>setTimeout(()=>loop(g),ms);
     if(!cand||cand.id!==e.id)cand={id:e.id,closed:false,turned:false,n:0,ok:0,h:[],t:Date.now(),d:9};
     cand.ok++;if(d<cand.d){cand.d=d;cand.desc=det.descriptor}
   }else{e=emps.find(x=>x.id===cand.id);d=cand.d}
+  if(armTipo==='auto'){let u=null;for(const r of recs)if(!r.anulado&&r.empId===e.id&&(!u||r.ts>u.ts))u=r;
+    if(u&&Date.now()-u.ts<cfg.cool*1000){setStatus(`✓ ${e.nom.split(' ')[0]}, tu ${u.tipo} ya quedó (${hm(u.ts)})`,'ok');step(3);next(400);return}}
   cand.n++;cand.lost=0;
   const lm=det.landmarks,L=lm.getLeftEye(),R=lm.getRightEye();
   const r=(ear(L)+ear(R))/2;
@@ -634,23 +645,23 @@ async function loopStep(g){const next=ms=>setTimeout(()=>loop(g),ms);
     if(tp==='consulta'){misHoras(e,snap());aprender(e,ld,ldd);setTimeout(()=>{busy=false;loop(g)},1500);return}
     const okR=await registrar(e,'Cara',snap(),'',d,null,tp);if(okR)aprender(e,ld,ldd);
     setTimeout(()=>{busy=false;loop(g)},2900);return}
-  setStatus(Date.now()-cand.t>5000?`${TT} · ${first}: parpadea, o voltea la cabeza y regresa`:`${TT} · Hola, ${first}. Parpadea para confirmar`,'rec');step(2);
+  {const w=Date.now()-cand.t;setStatus(w>5000?`${first}: parpadea, o voltea la cabeza y regresa`:w>1500?`Hola, ${first}. Parpadea para confirmar`:`Hola, ${first}. Mira a la cámara…`,'rec')}step(2);
   next(30);
 }
 
 /* ---------- Registrar checada ---------- */
-async function registrar(e,metodo,foto,alerta='',d=null,manual=null,elegido=null){
+async function registrar(e,metodo,foto,alerta='',d=null,manual=null,elegido=null,sinEspera=false){
   const now=manual?manual.ts:Date.now(),fecha=dKey(new Date(now));
   const hoy=recs.filter(r=>vivo(r)&&r.empId===e.id&&r.fecha===fecha);
   // El último registro de la persona (aunque sea de ayer, para turnos de noche)
   let ult=null;for(const r of recs)if(!r.anulado&&r.empId===e.id&&r.ts<=now&&(!ult||r.ts>ult.ts))ult=r;
   const rec=ult&&now-ult.ts<TURNO?ult:null;
-  if(!manual&&ult&&now-ult.ts<cfg.cool*1000){
+  if(!manual&&!sinEspera&&ult&&now-ult.ts<cfg.cool*1000){
     flash(e,ult.tipo,foto,`Ya registraste tu ${ult.tipo} a las ${hm(ult.ts)}`);return}
-  const tipo=manual?manual.tipo:elegido;
+  const auto=elegido==='auto',tipo=manual?manual.tipo:auto?(rec&&rec.tipo==='entrada'?'salida':'entrada'):elegido;
   if(!manual){
-    if(tipo==='entrada'&&rec&&rec.tipo==='entrada'){aviso(e,foto,'No se registró',`Ya tienes una entrada a las ${hm(rec.ts)}. Si te vas, elige «Salida».`);return false}
-    if(tipo==='salida'&&rec&&rec.tipo==='salida'){aviso(e,foto,'No se registró',`Ya registraste tu salida a las ${hm(rec.ts)}. Si vas llegando, elige «Entrada».`);return false}
+    if(!sinEspera&&tipo==='entrada'&&rec&&rec.tipo==='entrada'){aviso(e,foto,'No se registró',`Ya tienes una entrada a las ${hm(rec.ts)}. Si te vas, elige «Salida».`);return false}
+    if(!sinEspera&&tipo==='salida'&&rec&&rec.tipo==='salida'){aviso(e,foto,'No se registró',`Ya registraste tu salida a las ${hm(rec.ts)}. Si vas llegando, elige «Entrada».`);return false}
     if(tipo==='salida'&&!rec)alerta='Salida sin entrada';
   }
   let retardo=false;
@@ -659,7 +670,7 @@ async function registrar(e,metodo,foto,alerta='',d=null,manual=null,elegido=null
   try{await sellar(r);await put('rec',r)}catch(err){console.error(err);
     if(manual)msg('No se pudo guardar el registro: '+(err&&err.message||err));else aviso(e,foto,'No se guardó','Hubo un error al guardar. Intenta otra vez o avisa al administrador.');return false}
   recs.push(r);renderFeed();if(admin)renderRep();
-  if(!manual)flash(e,tipo,foto,retardo?'Entrada con retardo':'');
+  if(!manual)flash(e,tipo,foto,retardo?'Entrada con retardo':'',auto?r:null);
   sync();return true
 }
 /* Sello contra alteraciones: cada registro guarda una huella (SHA-256) de sus datos originales y de la del registro anterior.
@@ -679,13 +690,18 @@ async function verificarSellos(){let malos=0,huecos=0,total=0;const G={};
 function aviso(e,foto,tit,txt){beep(300);const b=$('okBox');b.className='ok err';
   $('okImg').src=foto||'';$('okImg').style.display=foto?'':'none';$('okTxt').textContent=tit;
   $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div><div style="margin-top:6px">${esc(txt)}</div>`;setTimeout(()=>b.classList.add('hide'),4000)}
-function flash(e,tipo,foto,extra){beep(tipo==='entrada'?880:660);
+function flash(e,tipo,foto,extra,corregible){beep(tipo==='entrada'?880:660);
   const b=$('okBox');b.className='ok'+(tipo==='salida'?' salida':'')+(extra?' tarde':'');
   $('okImg').src=foto||'';$('okImg').style.display=foto?'':'none';
   $('okTxt').textContent=`${tipo==='entrada'?'Entrada':'Salida'} · ${hm(Date.now())}`;
   const pt=proxTurno(e,tipo==='entrada'?0:1);
-  $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div>${extra?`<div style="margin-top:6px">${esc(extra)}</div>`:''}${pt?`<div class="turno">${esc(pt)}</div>`:''}`;
-  setTimeout(()=>b.classList.add('hide'),pt?4200:2800)}
+  $('okSub').innerHTML=`<div class="name">${esc(e.nom)}</div>${extra?`<div style="margin-top:6px">${esc(extra)}</div>`:''}${pt?`<div class="turno">${esc(pt)}</div>`:''}${corregible?`<button class="corr" id="okCorr">¿No era ${tipo==='entrada'?'entrada':'salida'}? Cambiar a ${tipo==='entrada'?'salida':'entrada'}</button>`:''}`;
+  if(corregible)$('okCorr').onclick=ev=>{ev.stopPropagation();corregir(e,corregible)};
+  clearTimeout(flashT);flashT=setTimeout(()=>b.classList.add('hide'),corregible?6000:pt?4200:2800)}
+let flashT=null;
+async function corregir(e,r){if(r.anulado)return;const otro=r.tipo==='entrada'?'salida':'entrada',m=`El trabajador indicó que era ${otro}`;
+  r.anulado={ts:Date.now(),motivo:m};(r.edits||(r.edits=[])).push({ts:Date.now(),txt:`${new Date().toLocaleString('es-MX')}: anulado. Motivo: ${m}`});r.sync=false;
+  try{await put('rec',r)}catch(err){}await registrar(e,r.metodo,r.foto,'',r.dist,null,otro,true)}
 function renderFeed(){const now=Date.now(),t=dKey(new Date()),hoy=recs.filter(r=>vivo(r)&&r.fecha===t).sort((a,b)=>a.ts-b.ts),last={};
   for(const r of recs)if(vivo(r)&&r.ts<=now&&now-r.ts<TURNO&&(!last[r.empId]||r.ts>last[r.empId].ts))last[r.empId]=r;
   $('stIn').textContent=Object.values(last).filter(r=>r.tipo==='entrada').length;$('stTot').textContent=hoy.length;$('stLate').textContent=hoy.filter(r=>r.retardo).length;
@@ -920,11 +936,11 @@ function readFp(){cfg.huella={on:$('fpOn').checked,port:+$('fpPort').value||8443
 $('fpSave').onclick=async()=>{readFp();try{await saveCfg();$('fpMsg').textContent=cfg.huella.on?'Huella activada ✓':'Huella desactivada';renderEmp()}catch(e){$('fpMsg').textContent='No se pudo guardar'}};
 $('fpTest').onclick=async()=>{readFp();$('fpMsg').textContent='Pon un dedo en el lector…';
   try{const c=await FP.capture(10000);$('fpMsg').textContent=`El lector funciona ✓ ${c.Model?'('+c.Model+')':''} Calidad de la huella: ${c.ImageQuality??'—'}`}catch(e){$('fpMsg').textContent=e.message}};
-function fillCfg(){fillBrand();fillFp();$('cJor').value=cfg.jornada||'';$('cJor').placeholder=String(jornadaLegal(new Date().getFullYear()));$('cFotoDias').value=cfg.fotoDias||90;$('cAdm').value=cfg.adm;$('cTol').value=cfg.tol;$('cCool').value=cfg.cool;$('cThr').value=String(cfg.thr)}
+function fillCfg(){fillBrand();fillFp();$('cJor').value=cfg.jornada||'';$('cJor').placeholder=String(jornadaLegal(new Date().getFullYear()));$('cFotoDias').value=cfg.fotoDias||90;$('cAdm').value=cfg.adm;$('cTol').value=cfg.tol;$('cCool').value=cfg.cool;$('cModo').value=cfg.modoCheck||'auto';$('cThr').value=String(cfg.thr)}
 async function saveCfg(){await put('cfg',{k:'main',v:cfg});if(typeof pushCfgSoon==='function')pushCfgSoon()}
 let saveT=null;function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>saveCfg().then(()=>toast('Cambios guardados ✓',1800)).catch(()=>toast('No se pudieron guardar los cambios')),700)}
 $('btnSaveCfg').onclick=async()=>{const a=$('cAdm').value.trim();if(!/^\d{4,8}$/.test(a))return msg('La contraseña de administrador debe tener de 4 a 8 números.');
-  cfg.adm=a;cfg.jornada=+$('cJor').value||0;cfg.tol=Math.max(0,+$('cTol').value||0);cfg.cool=Math.max(10,+$('cCool').value||60);cfg.thr=+$('cThr').value;await saveCfg();msg('Ajustes guardados.')};
+  cfg.adm=a;cfg.jornada=+$('cJor').value||0;cfg.tol=Math.max(0,+$('cTol').value||0);cfg.cool=Math.max(10,+$('cCool').value||60);cfg.modoCheck=$('cModo').value;cfg.thr=+$('cThr').value;await saveCfg();msg('Ajustes guardados.')};
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,fecha:new Date().toISOString(),emps,recs,cfg})],{type:'application/json'}));a.download=`respaldo_checador_${dKey(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();
   cfg.lastBak=Date.now();saveCfg().catch(()=>{});bakCheck()}
 $('btnBak').onclick=backup;$('bakNow').onclick=backup;
@@ -966,7 +982,7 @@ const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createC
 let EMP=null,syncing=false,lastSyncOk=0,syncErr='';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // Ajustes que comparten todos los equipos de la empresa
-const CLOUD_CFG=['name','logo','tema','c1','c2','c3','c4','tol','cool','thr','jornada','fotoDias','adm','huella','zonas'];
+const CLOUD_CFG=['modoCheck','name','logo','tema','c1','c2','c3','c4','tol','cool','thr','jornada','fotoDias','adm','huella','zonas'];
 const cfgNube=()=>{const o={};for(const k of CLOUD_CFG)if(cfg[k]!==undefined)o[k]=cfg[k];return o};
 function vigente(){if(!EMP)return true;if(EMP.estado==='activa')return true;if(EMP.estado==='cancelada')return false;return new Date(EMP.prueba_hasta).getTime()+7*864e5>Date.now()}
 async function cargarEmpresa(){const {data,error}=await sb.from('miembros').select('rol,empresas(*)').limit(1).maybeSingle();
