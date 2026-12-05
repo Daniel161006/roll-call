@@ -32,6 +32,12 @@ main{max-width:520px;margin:0 auto;padding:18px}
 .big{display:block;width:100%;min-height:110px;font-size:32px;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase}
 .big small{display:block;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;opacity:.8}
 .in{background:var(--c1);color:#fff}.out{background:#3A4452;color:#fff}
+.aviso{background:var(--pn);border:1px solid var(--pl);border-radius:16px;padding:16px;margin:0 0 16px}
+.aviso h3{margin:0 0 6px;font-size:20px}.aviso p{margin:0 0 12px;color:#d1d5db}.aviso button{width:100%;background:var(--c1);color:#fff}
+.sec{font-size:20px;margin:22px 0 8px}
+.hor{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.hor li{display:flex;justify-content:space-between;gap:10px;background:var(--pn);border-radius:12px;padding:10px 14px}
+.hor li.hoy{outline:2px solid var(--c1)}.hor li .d{}.hor li .x{font-weight:700;font-variant-numeric:tabular-nums}.hor li.des .x{color:var(--mu);font-weight:600}.hor li.cambio .x::after{content:" ●";color:#fbbf24;font-size:12px}
 .pend{background:#b4530933;color:#fde68a;border-radius:12px;padding:10px 14px;margin-top:6px}
 </style>
 <section id="vCarga"><p class="muted" id="cargaTxt">Cargando…</p></section>
@@ -39,10 +45,16 @@ main{max-width:520px;margin:0 auto;padding:18px}
 <section id="vInicio" class="hide">
   <h1 id="saludo">Hola</h1>
   <div class="ult" id="ult">Aún no tienes registros.</div>
+  <div id="cardCara" class="aviso hide"></div>
+  <div id="botones">
   <button class="big in" id="bIn">Entrada<small>Voy llegando</small></button>
   <button class="big out" id="bOut">Salida<small>Ya me voy</small></button>
+  </div>
   <div class="pend hide" id="pend"></div>
   <p class="muted" id="zonaTxt"></p>
+  <h2 class="sec">Mi horario</h2>
+  <ul class="hor" id="horario"></ul>
+  <p class="muted" style="margin-top:-6px"><span style="color:#fbbf24">●</span> Horario distinto al normal</p>
   <p class="muted" id="instalar">Tip: en el menú de Chrome toca «Agregar a la pantalla de inicio» para tenerlo como app.</p>
 </section>
 
@@ -82,6 +94,7 @@ main{max-width:520px;margin:0 auto;padding:18px}
 const SB_URL='https://czldxhrtwtyoexavgdgm.supabase.co',SB_KEY='sb_publishable_sjYFPcAT1MtbJic8QUeCvA_yANMJzeI';
 const FN=SB_URL+'/functions/v1/campo',MODEL='./modelos/';
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),hm=ts=>{const d=new Date(ts);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -106,6 +119,17 @@ function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar 
   $('saludo').textContent='Hola, '+P.empleado.nom.split(' ')[0];
   const u=P.ultimo;$('ult').textContent=u?`Tu último registro: ${u.tipo} a las ${hm(u.ts)} del ${new Date(u.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}`:'Aún no tienes registros.';
   $('zonaTxt').textContent=P.modo==='zona'?`Solo puedes checar en: ${(P.zonas||[]).map(z=>z.nombre).join(', ')||'(tu encargado aún no registra lugares)'}`:'Se guardará tu ubicación al checar.';
+  const hoy=P.horario&&P.horario[0]&&P.horario[0].f;
+  $('horario').innerHTML=(P.horario||[]).map(h=>{const [y,mo,d]=h.f.split('-').map(Number),dt=new Date(y,mo-1,d);
+    const dia=h.f===hoy?'Hoy':dt.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'}).replace(/^./,c=>c.toUpperCase());
+    return `<li class="${h.f===hoy?'hoy ':''}${h.des?'des':h.cam?'cambio':''}"><span class="d">${esc(dia)}</span><span class="x">${h.des?'Descansas':h.in?esc(h.in+' a '+h.out):'Sin horario'}</span></li>`}).join('')||'<li class="des"><span class="d">Tu encargado aún no captura tu horario.</span></li>';
+  const consulta=P.modo==='consulta',sinCara=P.cara===false,c=$('cardCara');
+  $('botones').classList.toggle('hide',consulta||sinCara);$('zonaTxt').classList.toggle('hide',consulta||sinCara);
+  if(consulta){c.innerHTML='<h3>Tu horario</h3><p>Aquí ves tus turnos. Tu entrada y salida se registran en la tablet de tu trabajo.</p>';c.classList.remove('hide')}
+  else if(sinCara&&P.pendiente){c.innerHTML='<h3>Tu cara está en revisión</h3><p>Tu encargado debe aprobarla. Cuando lo haga, aquí podrás checar tu entrada y salida.</p><button id="bRecheck">Ya me avisaron, revisar</button>';c.classList.remove('hide');$('bRecheck').onclick=()=>{vista('vCarga');$('cargaTxt').textContent='Revisando…';cargar()}}
+  else if(sinCara){c.innerHTML=`<h3>Primero registra tu cara</h3><p>Te pediremos tu ubicación y mirar a la cámara unos segundos. Tu encargado la aprueba y listo.</p><button id="bEnrolar">Registrar mi cara</button>`;c.classList.remove('hide');$('bEnrolar').onclick=enrolar}
+  else if(P.enrolar&&!P.pendiente){c.classList.add('hide')}
+  else c.classList.add('hide');
   const q=ls.get('ck_campo_cola')||[];$('pend').classList.toggle('hide',!q.length);$('pend').textContent=`${q.length} registro(s) guardado(s) sin internet. Se enviarán solos al tener señal.`}
 
 async function cargar(){
@@ -174,6 +198,34 @@ async function checar(tipo){if(!P)return;const id=Date.now();armed=id;vista('vCh
       resultado('wait','Guardado sin internet',hm(Date.now()),'Tu registro se enviará solo en cuanto tengas señal. No lo vuelvas a hacer.',7000)}}
   catch(e){parar();if(armed===id)resultado('err','No se registró','',e.message)}
   finally{parar();if(armed===id)armed=null;pintar();vista('vInicio')}}
+/* --- Registrar su cara desde el celular (queda pendiente de aprobación) --- */
+async function capturarCara(id){
+  $('camBox').classList.remove('hide');say('Abriendo cámara…');
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+  const v=$('v');v.srcObject=stream;await new Promise(r=>{if(v.readyState>=2)r();else v.onloadeddata=r});
+  if(!models){say('Preparando reconocimiento…');await prepararModelos()}
+  const t0=Date.now(),D=[];let h=[],parpadeo=false,foto=null,last=0;
+  while(armed===id){if(Date.now()-t0>60000)throw new Error('Se acabó el tiempo. Intenta de nuevo con buena luz.');
+    let dets=[];try{dets=await faceapi.detectAllFaces(frame(v),opts).withFaceLandmarks().withFaceDescriptors()}catch(e){}
+    if(armed!==id)return null;
+    if(dets.length>1){say('Solo debe salir una persona en la cámara','bad');continue}
+    const det=dets[0];if(!det){say('Pon tu cara dentro del óvalo');await new Promise(r=>setTimeout(r,120));continue}
+    const L=det.landmarks.getLeftEye(),R=det.landmarks.getRightEye(),r=(ear(L)+ear(R))/2;h.push(r);if(h.length>25)h.shift();
+    const open=[...h].sort((a,b)=>a-b)[Math.floor(h.length*.8)];if(h.length>=4&&r<open*.78)parpadeo=true;
+    const abiertos=h.length<4||r>open*.88;
+    if(abiertos&&Date.now()-last>450&&(!D.length||Math.min(...D.map(x=>dist(x,det.descriptor)))<0.55)){D.push(Array.from(det.descriptor,x=>+x.toFixed(5)));last=Date.now();if(!foto)foto=snap(v)}
+    if(D.length>=5&&parpadeo){parar();return{descs:D,foto}}
+    say(D.length<2?'Mira de frente a la cámara':D.length<4?'Gira tantito la cara a un lado y regresa':parpadeo?'Un momento…':'Ahora parpadea','rec')}
+  return null}
+async function enrolar(){if(!P)return;const id=Date.now();armed=id;vista('vCheck');$('p3').textContent='3 · Enviar a tu encargado';paso(1);say('Buscando tu ubicación…');
+  try{prepararModelos().catch(()=>{});const c=await ubicacion();if(armed!==id)return;
+    paso(2);const cara=await capturarCara(id);if(!cara||armed!==id)return;
+    paso(3);say('Enviando…','ok');
+    await api({accion:'enrolar',descs:cara.descs,foto:cara.foto,lat:c.latitude,lng:c.longitude,precision:c.accuracy});armed=null;
+    P.pendiente=new Date().toISOString();ls.set('ck_campo_perfil',P);
+    resultado('wait','Cara enviada','','Tu encargado debe aprobarla. Te avisará cuando ya puedas checar.',8000)}
+  catch(e){parar();if(armed===id)resultado('err','No se envió','',e.status?e.message:(e.message&&/cámara|camera|Permission|NotAllowed/i.test(e.message+e.name)?'Permite el uso de la cámara e intenta otra vez.':e.message||'Sin internet. Intenta cuando tengas señal.'))}
+  finally{parar();if(armed===id)armed=null;$('p3').textContent='3 · Enviar';pintar();vista('vInicio')}}
 $('bIn').onclick=()=>checar('entrada');$('bOut').onclick=()=>checar('salida');
 $('bCancel').onclick=()=>{armed=null;parar();vista('vInicio')};
 

@@ -11,6 +11,13 @@ async function sha(t: string) { const b = await crypto.subtle.digest('SHA-256', 
 function distM(a: number, b: number, c: number, d: number) { const R = 6371000, r = Math.PI / 180; const x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
 const TZ = 'America/Mexico_City';
 const fechaMX = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(ms));
+const addDia = (f: string, n: number) => { const [y, m, d] = f.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+// Horario de un día: el cambio guardado para esa fecha o, si no hay, el horario normal
+function horarioDe(datos: any, f: string): { des?: boolean; in?: string; out?: string; cam?: boolean } {
+  const t = datos?.turnos?.[f]; if (t) return t.des ? { des: true } : { in: t.in, out: t.out, cam: true };
+  return datos?.hin ? { in: datos.hin, out: datos.hout } : {};
+}
+const esDesc = (x: unknown) => Array.isArray(x) && x.length === 128 && x.every((v) => typeof v === 'number' && isFinite(v) && Math.abs(v) < 2);
 const minutosMX = (ms: number) => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)).split(':').map(Number); return p[0] * 60 + p[1]; };
 
 Deno.serve(async (req) => {
@@ -31,15 +38,39 @@ Deno.serve(async (req) => {
     const thr = +cfg.thr || 0.5;
     const { data: ult } = await db.from('registros').select('tipo,ts').eq('empresa_id', acc.empresa_id).eq('empleado_id', acc.empleado_id).eq('anulado', false).order('ts', { ascending: false }).limit(1).maybeSingle();
 
+    const modo = String(campo.modo || 'libre');
+    const tieneCara = Array.isArray(emp.datos.desc) && emp.datos.desc.length > 0;
+    const puedeEnrolar = !!campo.enrolar || !tieneCara;
+
     if (body.accion === 'perfil') {
       await db.from('accesos_campo').update({ ultimo_uso: new Date().toISOString() }).eq('token_hash', th);
+      const hoy = fechaMX(Date.now());
+      const horario = Array.from({ length: 14 }, (_, i) => { const f = addDia(hoy, i); return { f, ...horarioDe(emp.datos, f) }; });
+      const { data: pend } = await db.from('caras_pendientes').select('creado').eq('empresa_id', acc.empresa_id).eq('empleado_id', acc.empleado_id).maybeSingle();
       return json({ empleado: { nom: emp.datos.nom, desc: [...(emp.datos.desc || []), ...(emp.datos.recent || [])], foto: emp.datos.foto || null },
-        empresa: { nombre: em?.nombre, logo: cfg.logo || null, c1: cfg.c1 || null }, modo: campo.modo || 'libre', zonas, ultimo: ult, thr });
+        empresa: { nombre: em?.nombre, logo: cfg.logo || null, c1: cfg.c1 || null }, modo, zonas, ultimo: ult, thr, horario,
+        cara: tieneCara, enrolar: puedeEnrolar, pendiente: pend ? pend.creado : null, tol: +(cfg.tol ?? 10) });
+    }
+
+    // Registrar su cara desde el celular: queda pendiente hasta que el encargado la apruebe viendo la foto y la ubicación
+    if (body.accion === 'enrolar') {
+      if (!puedeEnrolar) return json({ error: 'Tu encargado no activó el registro de cara desde el celular.' }, 403);
+      const descs = Array.isArray(body.descs) ? body.descs : [];
+      if (descs.length < 3 || descs.length > 8 || !descs.every(esDesc)) return json({ error: 'No se pudo leer bien tu cara. Intenta otra vez con buena luz.' }, 400);
+      const foto = typeof body.foto === 'string' && body.foto.startsWith('data:image/jpeg') && body.foto.length < 80000 ? body.foto : null;
+      if (!foto) return json({ error: 'Falta la foto. Intenta otra vez.' }, 400);
+      const lat = +body.lat, lng = +body.lng, prec = +body.precision || 0;
+      if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: 'No se recibió tu ubicación. Activa el GPS.' }, 400);
+      const { error } = await db.from('caras_pendientes').upsert({ empresa_id: acc.empresa_id, empleado_id: acc.empleado_id, descs, foto, lat, lng, precision_m: prec, creado: new Date().toISOString() }, { onConflict: 'empresa_id,empleado_id' });
+      if (error) return json({ error: 'No se pudo guardar: ' + error.message }, 500);
+      return json({ ok: true });
     }
 
     if (body.accion === 'registrar') {
       const tipo = String(body.tipo);
       if (!['entrada', 'salida'].includes(tipo)) return json({ error: 'Tipo no válido' }, 400);
+      if (modo === 'consulta') return json({ error: 'Tu enlace solo sirve para ver tu horario. Checa en la tablet de tu trabajo.' }, 403);
+      if (!tieneCara) return json({ error: 'Primero registra tu cara y espera a que tu encargado la apruebe.' }, 403);
       const lat = +body.lat, lng = +body.lng, prec = +body.precision || 0;
       if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: 'No se recibió tu ubicación. Activa el GPS.' }, 400);
       const vig = em?.estado === 'activa' || (['prueba', 'pausada'].includes(em?.estado) && new Date(em!.prueba_hasta).getTime() + 7 * 864e5 > Date.now());
@@ -52,16 +83,17 @@ Deno.serve(async (req) => {
       const rec = ult && now - new Date(ult.ts).getTime() < T ? ult : null;
       let zona: string | null = null, zd: number | null = null;
       for (const z of zonas) { const d = distM(lat, lng, +z.lat, +z.lng); if (zd === null || d < zd) { zd = d; if (d <= (+z.radio || 150) + Math.min(prec, 100)) zona = String(z.nombre || 'Lugar de trabajo'); } }
-      if ((campo.modo || 'libre') === 'zona' && !zona) return json({ error: `Estás fuera de tu lugar de trabajo${zd !== null ? ` (a ${Math.round(zd)} m)` : ''}. Acércate e intenta otra vez.` }, 403);
+      if (modo === 'zona' && !zona) return json({ error: `Estás fuera de tu lugar de trabajo${zd !== null ? ` (a ${Math.round(zd)} m)` : ''}. Acércate e intenta otra vez.` }, 403);
       const alerta: string[] = [];
       if (prec > 200) alerta.push('Ubicación poco precisa');
       if (tipo === 'salida' && !rec) alerta.push('Salida sin entrada');
       if (sinRed) alerta.push('Registrado sin internet');
       const id = crypto.randomUUID(), ts = new Date(now).toISOString(), fecha = fechaMX(now);
       let retardo = false;
-      if (tipo === 'entrada' && emp.datos.hin) {
+      const hd = horarioDe(emp.datos, fecha);
+      if (tipo === 'entrada' && hd.in) {
         const { count } = await db.from('registros').select('id', { count: 'exact', head: true }).eq('empresa_id', acc.empresa_id).eq('empleado_id', acc.empleado_id).eq('fecha', fecha).eq('tipo', 'entrada').eq('anulado', false);
-        if (!count) { const [h, m] = String(emp.datos.hin).split(':').map(Number); retardo = minutosMX(now) > h * 60 + m + (+(cfg.tol ?? 10)); }
+        if (!count) { const [h, m] = String(hd.in).split(':').map(Number); retardo = minutosMX(now) > h * 60 + m + (+(cfg.tol ?? 10)); }
       }
       const orig = { ts: now, tipo, empId: acc.empleado_id, metodo: 'Campo (GPS)', creado: Date.now() };
       const sello = await sha(JSON.stringify([id, orig, 'campo']));
