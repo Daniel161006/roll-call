@@ -47,8 +47,8 @@ main{max-width:520px;margin:0 auto;padding:18px}
   <div class="ult" id="ult">Aún no tienes registros.</div>
   <div id="cardCara" class="aviso hide"></div>
   <div id="botones">
-  <button class="big in" id="bIn">Entrada<small>Voy llegando</small></button>
-  <button class="big out" id="bOut">Salida<small>Ya me voy</small></button>
+  <button class="big in" id="bIn">Checar<small></small></button>
+  <button id="bOut" style="background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;font-size:15px;min-height:40px;margin-top:4px"></button>
   </div>
   <div class="pend hide" id="pend"></div>
   <p class="muted" id="zonaTxt"></p>
@@ -117,7 +117,7 @@ function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar 
   if(P.empresa?.logo){$('logo').src=P.empresa.logo;$('logo').classList.remove('hide')}
   if(P.empresa?.c1)document.documentElement.style.setProperty('--c1',P.empresa.c1);
   $('saludo').textContent='Hola, '+P.empleado.nom.split(' ')[0];
-  const u=P.ultimo;$('ult').textContent=u?`Tu último registro: ${u.tipo} a las ${hm(u.ts)} del ${new Date(u.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}`:'Aún no tienes registros.';
+  botonesTipo();const u=P.ultimo;$('ult').textContent=u?`Tu último registro: ${u.tipo} a las ${hm(u.ts)} del ${new Date(u.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}`:'Aún no tienes registros.';
   $('zonaTxt').textContent=P.modo==='zona'?`Solo puedes checar en: ${(P.zonas||[]).map(z=>z.nombre).join(', ')||'(tu encargado aún no registra lugares)'}`:'Se guardará tu ubicación al checar.';
   const hoy=P.horario&&P.horario[0]&&P.horario[0].f;
   $('horario').innerHTML=(P.horario||[]).map(h=>{const [y,mo,d]=h.f.split('-').map(Number),dt=new Date(y,mo-1,d);
@@ -193,7 +193,7 @@ async function checar(tipo){if(!P)return;const id=Date.now();armed=id;vista('vCh
     paso(2);const cara=await confirmarCara(id);if(!cara||armed!==id)return;
     paso(3);say('Enviando…','ok');
     const datos={accion:'registrar',tipo,lat:c.latitude,lng:c.longitude,precision:c.accuracy,dist:cara.dist,foto:cara.foto};
-    try{const r=await api(datos);armed=null;P.ultimo={tipo,ts:new Date(r.ts).toISOString()};ls.set('ck_campo_perfil',P);
+    try{const r=await api(datos);armed=null;P.ultimo={tipo,ts:new Date(r.ts).toISOString()};ls.set('ck_campo_perfil',P);botonesTipo();
       resultado(r.retardo?'late':tipo==='entrada'?'ok':'out',tipo==='entrada'?'Entrada registrada':'Salida registrada',hm(r.ts),(r.zona?`En ${r.zona}. `:'')+(r.retardo?'Llegaste con retardo.':'¡Gracias!'),6000)}
     catch(e){if(e.status){throw e}
       // Sin señal: se guarda en el celular con la hora real y se envía después
@@ -229,7 +229,9 @@ async function enrolar(){if(!P)return;if(!$('cOk')||!$('cOk').checked)return say
     resultado('wait','Cara enviada','','Tu encargado debe aprobarla. Te avisará cuando ya puedas checar.',8000)}
   catch(e){parar();if(armed===id)resultado('err','No se envió','',e.status?e.message:(e.message&&/cámara|camera|Permission|NotAllowed/i.test(e.message+e.name)?'Permite el uso de la cámara e intenta otra vez.':e.message||'Sin internet. Intenta cuando tengas señal.'))}
   finally{parar();if(armed===id)armed=null;$('p3').textContent='3 · Enviar';pintar();vista('vInicio')}}
-$('bIn').onclick=()=>checar('entrada');$('bOut').onclick=()=>checar('salida');
+const sigTipo=()=>P&&P.ultimo&&P.ultimo.tipo==='entrada'?'salida':'entrada';
+function botonesTipo(){if(!P)return;const t=sigTipo(),o=t==='entrada'?'salida':'entrada';$('bIn').className='big '+(t==='entrada'?'in':'out');$('bIn').innerHTML=`Checar ${t}<small>${t==='entrada'?'Voy llegando':'Ya me voy'}</small>`;$('bOut').textContent=`No, quiero marcar mi ${o}`}
+$('bIn').onclick=()=>checar(sigTipo());$('bOut').onclick=()=>checar(sigTipo()==='entrada'?'salida':'entrada');
 $('bCancel').onclick=()=>{armed=null;parar();vista('vInicio')};
 
 let enviando=false;
