@@ -410,6 +410,13 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
   <p id="npMsg" class="muted"></p>
   <div class="row"><button id="npCancel">Cancelar</button><button class="pri" id="npOk">Guardar</button></div>
 </div></div>
+<div class="modal hide" id="mTarjeta" style="z-index:60;background:#0d1020e6"><div class="card">
+  <h2 id="tjTit" style="font-size:26px;margin-bottom:10px">Empieza tus 14 días gratis</h2>
+  <p id="tjTxt" style="font-size:17px;line-height:1.45"></p>
+  <ul id="tjLista" style="margin:12px 0 4px 18px;font-size:15px;line-height:1.6;color:var(--muted)"></ul>
+  <p id="tjMsg" class="muted" style="margin-top:8px"></p>
+  <div class="row"><button id="tjSalir">Cerrar sesión</button><button id="tjYa">Ya agregué mi tarjeta</button><button class="pri" id="tjOk">Agregar mi tarjeta</button></div>
+</div></div>
 <div class="modal hide" id="mMsg"><div class="card"><p id="msgTxt" style="font-size:18px"></p><div class="row" id="msgBtns"></div></div></div>
 
 <div class="toast hide" id="toast" role="status"></div>
@@ -1003,7 +1010,8 @@ async function arrancarNube(){
   sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')$('mPass').classList.remove('hide')});
   let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
   if(!session){const cache=lsGet('ck_emp');if(!navigator.onLine&&cache){EMP=cache;return}await pedirLogin()}
-  try{await cargarEmpresa()}catch(e){console.warn(e);EMP=lsGet('ck_emp');if(!EMP)msg('No se pudo cargar tu empresa. Revisa tu internet y recarga la página.')}}
+  let fresca=true;try{await cargarEmpresa()}catch(e){fresca=false;console.warn(e);EMP=lsGet('ck_emp');if(!EMP)msg('No se pudo cargar tu empresa. Revisa tu internet y recarga la página.')}
+  if(fresca){gateTarjeta();if(sinTarjeta()&&/preapproval_id/.test(location.search)){for(let i=0;i<5&&sinTarjeta();i++){$('tjMsg').textContent='Confirmando tu tarjeta…';await new Promise(r=>setTimeout(r,3000));try{await cargarEmpresa()}catch(e){}gateTarjeta()}if(sinTarjeta())$('tjMsg').textContent='Todavía no vemos tu tarjeta. Si ya la agregaste, toca «Ya agregué mi tarjeta».'}}}
 function mezclarCfgNube(){if(!EMP)return;const c=EMP.config||{};
   if(Object.keys(c).length){for(const k of CLOUD_CFG)if(c[k]!==undefined)cfg[k]=c[k];cfg.huella={...FP_DEF,...(cfg.huella||{})}}
   if(!cfg.name)cfg.name=EMP.nombre;if(!cfg.setup&&EMP.nombre){cfg.setup=false}}
@@ -1037,7 +1045,7 @@ async function pull(){let cambio=false;pullPend();
       if(i!==undefined)recs[i]=r;else{idx.set(r.id,recs.length);recs.push(r)}up.push(r)}
     if(up.length){await putMany('rec',up);cambio=true}if(data.length<1000)break}
   if(mE!==sE||mR!==sR){cfg.pullE=mE;cfg.pullR=mR;await put('cfg',{k:'main',v:cfg})}
-  const {data:em}=await sb.from('empresas').select('*').eq('id',EMP.id).maybeSingle();if(em){EMP=em;lsSet('ck_emp',EMP);
+  const {data:em}=await sb.from('empresas').select('*').eq('id',EMP.id).maybeSingle();if(em){EMP=em;lsSet('ck_emp',EMP);gateTarjeta();
     const c=em.config||{};let cc=false;for(const k of CLOUD_CFG)if(c[k]!==undefined&&JSON.stringify(c[k])!==JSON.stringify(cfg[k])){cfg[k]=c[k];cc=true}
     if(cc){cfgUltimo=JSON.stringify(cfgNube());await put('cfg',{k:'main',v:cfg});applyTheme()}}
   if(cambio){buildIdx();renderFeed();if(admin){renderEmp();fillEmpSel();renderRep()}}}
@@ -1061,15 +1069,28 @@ async function renderCuenta(){if(!sb||!EMP){$('cuentaCard').classList.add('hide'
   $('ctEmpresa').textContent=`${EMP.nombre}`;
   const est={activa:'Suscripción activa ✓',pausada:'Suscripción pausada: revisa tu método de pago',cancelada:'Suscripción cancelada'}[EMP.estado]||(new Date(EMP.prueba_hasta)>new Date()?`Prueba gratis hasta el ${f(EMP.prueba_hasta)}`:'Tu prueba gratis terminó');
   $('ctEstado').textContent=est;$('ctCobro').textContent=`Pagas $${monto.toLocaleString('es-MX')} al mes: $99 + $12 × ${n} empleado${n===1?'':'s'} activo${n===1?'':'s'}.`;
-  $('ctPagar').textContent=EMP.estado==='activa'?'Ver mi suscripción':'Pagar con Mercado Pago';
+  $('ctPagar').textContent=EMP.estado==='activa'?'Ver mi suscripción':sinTarjeta()?'Agregar mi tarjeta':'Pagar con Mercado Pago';
   $('ctSync').textContent=lastSyncOk?`Última sincronización: ${new Date(lastSyncOk).toLocaleTimeString('es-MX')}`:(navigator.onLine?'Sincronizando…':'Sin internet: todo se guarda en este equipo y se sube después.')}
-$('ctPagar').onclick=async()=>{if(EMP.estado==='activa'){msg('Tu suscripción está activa. Puedes ver o cancelar tus pagos desde tu cuenta de Mercado Pago, en «Suscripciones».');return}
-  toast('Abriendo Mercado Pago…',8000);
+async function abrirPago(){toast('Abriendo Mercado Pago…',8000);
   try{const {data,error}=await sb.functions.invoke('suscribir',{body:{accion:'crear',back_url:location.origin+location.pathname}});
     if(data&&data.url){location.href=data.url;return}
     let det='';try{det=(await error?.context?.json())?.error||''}catch(e){}
     msg(det==='pagos_no_configurados'||(data&&data.error==='pagos_no_configurados')?'Los pagos en línea todavía no están activados. Escríbenos y te ayudamos a activar tu cuenta.':'No se pudo abrir el pago. Revisa tu internet e intenta de nuevo.')}
-  catch(e){msg('No se pudo abrir el pago. Revisa tu internet e intenta de nuevo.')}};
+  catch(e){msg('No se pudo abrir el pago. Revisa tu internet e intenta de nuevo.')}}
+$('ctPagar').onclick=()=>{if(EMP.estado==='activa'){msg('Tu suscripción está activa. Puedes ver o cancelar tus pagos desde tu cuenta de Mercado Pago, en «Suscripciones».');return}abrirPago()};
+/* --- Tarjeta obligatoria al empezar: 14 días gratis y el cobro corre solo --- */
+const sinTarjeta=()=>!!(sb&&EMP&&!['activa','pausada','cancelada'].includes(EMP.estado));
+function gateTarjeta(){const m=$('mTarjeta');if(!sinTarjeta()){m.classList.add('hide');return}
+  const n=Math.max(1,emps.filter(e=>e.act).length),monto=99+12*n,$$=x=>x.toLocaleString('es-MX'),dias=Math.min(14,Math.max(0,Math.ceil((new Date(EMP.prueba_hasta)-Date.now())/864e5)));
+  const f=d=>new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long'});
+  if(dias>0){$('tjTit').textContent=`Empieza tus ${dias} días gratis`;
+    $('tjTxt').textContent=`Agrega tu tarjeta en Mercado Pago para empezar. Hoy no se te cobra nada.`;
+    $('tjLista').innerHTML=`<li>Tienes <b>${dias} días gratis</b>, hasta el ${f(EMP.prueba_hasta)}.</li><li>Si <b>cancelas antes</b>, no pagas nada.</li><li>Si no cancelas, el ${f(new Date(EMP.prueba_hasta).getTime()+864e5)} se cobra tu primer mes: $${$$(monto)} ($99 + $12 × ${n} empleado${n===1?'':'s'} activo${n===1?'':'s'}).</li><li>Cancelas cuando quieras desde tu cuenta de Mercado Pago, en «Suscripciones».</li><li>Mercado Pago puede hacer un cargo mínimo para verificar tu tarjeta y lo devuelve.</li>`}
+  else{$('tjTit').textContent='Activa tu suscripción';$('tjTxt').textContent=`Tu prueba gratis terminó. Para seguir usando Rolmo, agrega tu tarjeta en Mercado Pago: $${$$(monto)} al mes.`;$('tjLista').innerHTML=''}
+  $('tjMsg').textContent='';m.classList.remove('hide')}
+$('tjOk').onclick=()=>abrirPago();
+$('tjYa').onclick=async()=>{$('tjMsg').textContent='Revisando…';try{await cargarEmpresa()}catch(e){}gateTarjeta();if(sinTarjeta())$('tjMsg').textContent='Todavía no vemos tu tarjeta. Si ya la agregaste, espera unos segundos e intenta otra vez.'};
+$('tjSalir').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}localStorage.removeItem('ck_emp');location.reload()};
 $('ctSyncNow').onclick=async()=>{toast('Sincronizando…',3000);await sync();toast(syncErr?'No se pudo sincronizar todavía. Se reintentará solo.':'Todo sincronizado ✓')};
 $('ctPass').onclick=()=>{$('npPass').value='';$('npMsg').textContent='';$('mPass').classList.remove('hide')};
 $('npCancel').onclick=()=>$('mPass').classList.add('hide');
@@ -1186,7 +1207,7 @@ async function resolverPend(ok){const p=editing&&PEND[editing.id];if(!p)return;
   fillEmpSel();renderFeed();
   estadoNube();sync();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   try{await limpiarFotos();setInterval(()=>limpiarFotos().catch(()=>{}),6*36e5)}catch(e){}
-  if(location.hash==='#prueba')window.__T={dKey,addD,calcRet,horarioDe,proxTurno,sync,pull,pushRecs,pushEmps,get EMP(){return EMP},set EMP(v){EMP=v},verificarSellos,semanas,misHoras,FP,frame,aprender,arm,get armed(){return armed},registrar,resumen,renderFeed,buildIdx,put,camLost,diag,get emps(){return emps},set emps(v){emps=v;buildIdx()},get recs(){return recs},get cfg(){return cfg},get running(){return running},get gen(){return gen}};
+  if(location.hash==='#prueba')window.__T={gateTarjeta,sinTarjeta,dKey,addD,calcRet,horarioDe,proxTurno,sync,pull,pushRecs,pushEmps,get EMP(){return EMP},set EMP(v){EMP=v},verificarSellos,semanas,misHoras,FP,frame,aprender,arm,get armed(){return armed},registrar,resumen,renderFeed,buildIdx,put,camLost,diag,get emps(){return emps},set emps(v){emps=v;buildIdx()},get recs(){return recs},get cfg(){return cfg},get running(){return running},get gen(){return gen}};
   if(!cfg.setup&&!emps.length&&!location.hash.includes('prueba')){$('mWelcome').classList.remove('hide')}
   // Si la tablet se reinició y la cámara ya tenía permiso, el checador arranca solo
   try{const p=await navigator.permissions.query({name:'camera'});if(p.state==='granted')$('btnStart').click()}catch(e){}
