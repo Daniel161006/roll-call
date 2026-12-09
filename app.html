@@ -304,6 +304,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <p class="muted" id="ctEmpresa"></p>
       <div class="row" style="align-items:center"><div><b id="ctEstado"></b><div class="muted" id="ctCobro"></div></div><button class="pri" id="ctPagar" style="flex:0 0 auto">Pagar con Mercado Pago</button></div>
       <p class="muted" id="ctSync"></p>
+      <p class="muted" style="font-size:14px"><a href="terminos.html" target="_blank">Términos y condiciones</a> · <a href="privacidad.html" target="_blank">Aviso de privacidad</a> · <a href="#" id="ctAviso">Imprimir aviso y formato de consentimiento para tus trabajadores</a></p>
       <div class="row"><button id="ctSyncNow" style="flex:0 0 auto">Sincronizar ahora</button><button id="ctPass" style="flex:0 0 auto">Cambiar contraseña</button><button id="ctSalir" class="dan" style="flex:0 0 auto">Cerrar sesión de la cuenta</button></div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -334,7 +335,8 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
   <label>Nombre completo<input id="eNom"></label>
   <label>Puesto<input id="ePue"></label>
   <div class="row"><label>Hora de entrada<input id="eIn" type="time" value="09:00"></label><label>Hora de salida<input id="eOut" type="time" value="18:00"></label></div>
-  <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input id="eCon" type="checkbox" style="width:22px;min-height:22px;margin:0"> Firmó su consentimiento para usar su cara (aviso de privacidad)</label>
+  <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input id="eCon" type="checkbox" style="width:22px;min-height:22px;margin:0"> Ya dio su consentimiento para usar su cara (firmó el formato impreso o aceptó en pantalla)</label>
+  <div id="eConRow" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><button id="eConPant" type="button">Que el trabajador acepte en pantalla</button><span id="eConInfo" class="muted" style="font-size:14px"></span></div>
   <div class="card" style="background:var(--pale);border:0;margin-bottom:12px">
     <div class="cam" style="aspect-ratio:4/3;margin-bottom:10px"><video id="eVid" autoplay muted playsinline></video></div>
     <p id="eFaceMsg" style="margin:0 0 10px;font-weight:600">Sin cara registrada.</p>
@@ -354,7 +356,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <div id="eLinkOut" style="margin-top:10px"></div>
     </div>
   </div>
-  <button id="ePrint" style="margin-bottom:12px">Imprimir formato de consentimiento</button>
+  <button id="ePrint" style="margin-bottom:12px">Imprimir aviso y formato de consentimiento</button>
   <div class="row"><button id="eDel" class="dan">Dar de baja</button><button id="eCancel">Cancelar</button><button class="pri" id="eSave">Guardar</button></div>
 </div></div>
 
@@ -409,6 +411,13 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
   <label>Escribe tu nueva contraseña (mínimo 8 caracteres)<input id="npPass" type="password" autocomplete="new-password"></label>
   <p id="npMsg" class="muted"></p>
   <div class="row"><button id="npCancel">Cancelar</button><button class="pri" id="npOk">Guardar</button></div>
+</div></div>
+<div class="modal hide" id="mConsent" style="z-index:50"><div class="card">
+  <h2 style="font-size:22px;margin-bottom:8px">Aviso de privacidad y consentimiento</h2>
+  <p id="cnTxt" style="font-size:16px;line-height:1.5"></p>
+  <p class="muted" style="font-size:14px"><a href="privacidad.html" target="_blank">Aviso de privacidad completo</a></p>
+  <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);margin:10px 0"><input id="cnOk" type="checkbox" style="width:24px;min-height:24px;margin:2px 0 0"> <span id="cnLbl"></span></label>
+  <div class="row"><button id="cnCancel">Cancelar</button><button class="pri" id="cnAcepto" disabled>Acepto</button></div>
 </div></div>
 <div class="modal hide" id="mTarjeta" style="z-index:60;background:#0d1020e6"><div class="card">
   <h2 id="tjTit" style="font-size:26px;margin-bottom:10px">Empieza tus 14 días gratis</h2>
@@ -737,7 +746,7 @@ document.querySelectorAll('.sub [data-s]').forEach(b=>b.onclick=()=>{if(b.datase
   ['emp','hor','rep','cfg','ayu'].forEach(s=>$('s'+s[0].toUpperCase()+s.slice(1)).classList.toggle('hide',s!==b.dataset.s));if(b.dataset.s==='hor')renderHor();if(b.dataset.s==='emp')renderEmp()});
 
 /* ---------- Empleados ---------- */
-let editing=null,tmpDesc=null,tmpFoto=null,tmpFp=null;
+let editing=null,tmpDesc=null,tmpFoto=null,tmpFp=null,tmpCon=null;
 function renderEmp(){const q=$('empQ').value.toLowerCase();
   const np=Object.keys(PEND).filter(id=>emps.some(e=>e.id===id&&e.act));$('pendBar').classList.toggle('hide',!np.length);
   if(np.length)$('pendBar').innerHTML=`<span>${np.length===1?'Hay 1 cara registrada desde el celular':'Hay '+np.length+' caras registradas desde el celular'} esperando tu aprobación: ${np.map(id=>esc(emps.find(e=>e.id===id).nom)).join(', ')}.</span><button data-ed="${esc(np[0])}">Revisar</button>`;
@@ -750,30 +759,41 @@ const fpCols=()=>document.querySelectorAll('.fpcol').forEach(x=>x.classList.togg
 $('empTb').onclick=ev=>{const id=ev.target.dataset.ed;if(id)openEmp(emps.find(e=>e.id===id))};
 $('pendBar').onclick=ev=>{const id=ev.target.dataset.ed;if(id)openEmp(emps.find(e=>e.id===id))};
 $('btnNewEmp').onclick=()=>openEmp(null);
-async function openEmp(e){editing=e;$('eCampo').checked=!!e?.campo?.on;$('eCampoModo').value=e?.campo?.modo||'libre';$('eEnrolar').checked=!!e?.campo?.enrolar;campoUI();renderPendEmp();$('eCampoOpts').classList.toggle('hide',!e?.campo?.on);$('eLinkOut').innerHTML='';tmpDesc=e?.desc||null;tmpFoto=e?.foto||null;tmpFp=e?.fp||null;
+async function openEmp(e){editing=e;$('eCampo').checked=!!e?.campo?.on;$('eCampoModo').value=e?.campo?.modo||'libre';$('eEnrolar').checked=!!e?.campo?.enrolar;campoUI();renderPendEmp();$('eCampoOpts').classList.toggle('hide',!e?.campo?.on);$('eLinkOut').innerHTML='';tmpDesc=e?.desc||null;tmpFoto=e?.foto||null;tmpFp=e?.fp||null;tmpCon=e?.conInfo||null;
   document.querySelectorAll('.fpOnly').forEach(x=>x.classList.toggle('hide',!fpOn()));$('eFpMsg').textContent=tmpFp?'Huella registrada ✓ (puedes volver a registrarla)':'Sin huella registrada.';$('btnFaceVar').classList.toggle('hide',!tmpDesc);
   $('empTitle').textContent=e?'Editar empleado':'Nuevo empleado';
   $('eNum').value=e?.num||'';$('eNom').value=e?.nom||'';$('ePue').value=e?.pue||'';
-  $('eIn').value=e?.hin||'09:00';$('eOut').value=e?.hout||'18:00';$('eCon').checked=!!e?.con;
+  $('eIn').value=e?.hin||'09:00';$('eOut').value=e?.hout||'18:00';$('eCon').checked=!!e?.con;conInfoUI();
   $('eDel').classList.toggle('hide',!e);
   $('eFaceMsg').textContent=tmpDesc?'Cara registrada ✓ (puedes volver a registrarla)':'Sin cara registrada.';
   $('mEmp').classList.remove('hide');
   try{await startCam();$('eVid').srcObject=stream;await loadModels()}catch(err){$('eFaceMsg').textContent='No se pudo abrir la cámara.'}}
-$('ePrint').onclick=()=>{const nom=$('eNom').value.trim()||'______________________________',emp=cfg.name||'______________________________',hoy=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+function imprimirConsent(nom0){const nom=nom0||'______________________________',emp=cfg.name||'______________________________',hoy=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
   const w=window.open('','_blank');if(!w)return msg('Tu navegador bloqueó la ventana. Permite ventanas emergentes para imprimir.');
   w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Consentimiento - ${esc(nom)}</title><style>body{font:15px/1.6 Georgia,serif;max-width:720px;margin:40px auto;padding:0 24px;color:#111}h1{font-size:20px;text-align:center}h2{font-size:16px;margin-top:22px}.f{display:flex;gap:40px;margin-top:70px}.f div{flex:1;border-top:1px solid #000;text-align:center;padding-top:6px;font-size:13px}.n{font-size:12px;color:#555;margin-top:30px}</style></head><body>
 <h1>Aviso de privacidad y consentimiento para el uso de datos biométricos</h1>
 <p><b>${esc(emp)}</b> (en adelante «la empresa») usará un sistema electrónico de registro de jornada laboral para registrar las horas de entrada y salida de su personal.</p>
-<h2>Qué datos se usan</h2><p>Una representación numérica de los rasgos de la cara${fpOn()?' y, en su caso, de la huella digital':''} (dato biométrico, considerado dato personal sensible), una fotografía al momento de cada registro como evidencia, el nombre, número de empleado, puesto, horario y las horas de entrada y salida.</p>
-<h2>Para qué se usan</h2><p>Únicamente para confirmar la identidad al registrar la entrada y la salida, calcular las horas trabajadas y cumplir con las obligaciones de registro de jornada de la Ley Federal del Trabajo. No se usan para ningún otro fin ni se venden o comparten con terceros, salvo el proveedor del sistema que los resguarda por cuenta de la empresa, o cuando una autoridad lo requiera.</p>
+<h2>Qué datos se usan</h2><p>Una representación numérica de los rasgos de la cara${fpOn()?' y, en su caso, de la huella digital':''} (dato biométrico, considerado dato personal sensible), una fotografía al momento de cada registro como evidencia, el nombre, número de empleado, puesto, horario y las horas de entrada y salida y, si checas desde tu celular, tu ubicación en ese momento.</p>
+<h2>Para qué se usan</h2><p>Únicamente para confirmar la identidad al registrar la entrada y la salida, calcular las horas trabajadas y cumplir con las obligaciones de registro de jornada de la Ley Federal del Trabajo. No se usan para ningún otro fin ni se venden o comparten con terceros, salvo el proveedor del sistema (Rolmo, de Daniel Rodríguez Peralta, que actúa como encargado y los resguarda por cuenta de la empresa) y sus proveedores de alojamiento en la nube, o cuando una autoridad lo requiera.</p>
 <h2>Cuánto tiempo se guardan</h2><p>Las fotografías de cada registro se borran a los ${+cfg.fotoDias||90} días. Los datos biométricos se eliminan al terminar la relación laboral. Los registros de jornada se conservan el tiempo que exija la ley.</p>
-<h2>Tus derechos</h2><p>Puedes pedir en cualquier momento acceder a tus datos, corregirlos, cancelarlos u oponerte a su uso (derechos ARCO), así como revocar este consentimiento, dirigiéndote a: ______________________________. Si no aceptas el uso de datos biométricos, la empresa te ofrecerá otra forma de registrar tu asistencia.</p>
+<h2>Tus derechos</h2><p>Puedes pedir en cualquier momento acceder a tus datos, corregirlos, cancelarlos u oponerte a su uso (derechos ARCO), así como revocar este consentimiento, dirigiéndote a: ______________________________. Si consideras que tu derecho a la protección de datos fue vulnerado, puedes acudir ante la Secretaría Anticorrupción y Buen Gobierno. Si no aceptas el uso de datos biométricos, la empresa te ofrecerá otra forma de registrar tu asistencia.</p>
 <h2>Consentimiento</h2><p>Yo, <b>${esc(nom)}</b>, leí este aviso y otorgo mi consentimiento expreso y por escrito para que la empresa trate mis datos biométricos con las finalidades aquí descritas.</p>
 <p>Lugar y fecha: ______________________, ${esc(hoy)}</p>
 <div class="f"><div>Firma del trabajador</div><div>Nombre y firma de quien recibe por la empresa</div></div>
 <p class="n">Formato de ejemplo generado por el sistema. Revísalo con un abogado antes de usarlo.</p>
-<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close()};
+<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close()}
+$('ePrint').onclick=()=>imprimirConsent($('eNom').value.trim());
 $('eCancel').onclick=()=>$('mEmp').classList.add('hide');
+function conInfoUI(){const i=tmpCon;$('eConInfo').textContent=i?`Aceptó ${i.via==='pantalla'?'en pantalla':i.via==='celular'?'desde su celular':'por escrito'} el ${new Date(i.ts).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}.`:''}
+$('eCon').onchange=()=>{if($('eCon').checked&&!tmpCon)tmpCon={ts:Date.now(),via:'firma impresa',v:'1'};if(!$('eCon').checked)tmpCon=null;conInfoUI()};
+$('eConPant').onclick=()=>{const nom=$('eNom').value.trim();if(!nom)return msg('Primero escribe el nombre del trabajador.');
+  const emp=cfg.name||EMP?.nombre||'La empresa';
+  $('cnTxt').textContent=`${emp} usará un sistema electrónico para registrar tus entradas y salidas. Para eso guardará una representación numérica de tu cara${fpOn()?' y de tu huella digital':''} (datos biométricos, que son datos sensibles), una foto de evidencia en cada registro, tu nombre, horario y horas, y tu ubicación si checas desde tu celular. Solo se usan para registrar tu asistencia y cumplir la ley laboral. Puedes pedir acceso, corrección, cancelación u oposición, y retirar este consentimiento cuando quieras. Si no aceptas, la empresa debe ofrecerte otra forma de registrar tu asistencia.`;
+  $('cnLbl').textContent=`Yo, ${nom}, leí el aviso de privacidad y doy mi consentimiento expreso para el uso de mis datos biométricos para registrar mi asistencia.`;
+  $('cnOk').checked=false;$('cnAcepto').disabled=true;$('mConsent').classList.remove('hide')};
+$('cnOk').onchange=()=>{$('cnAcepto').disabled=!$('cnOk').checked};
+$('cnCancel').onclick=()=>$('mConsent').classList.add('hide');
+$('cnAcepto').onclick=()=>{tmpCon={ts:Date.now(),via:'pantalla',v:'1'};$('eCon').checked=true;conInfoUI();$('mConsent').classList.add('hide');toast('Consentimiento guardado ✓')};
 async function capturar(n,pasos,base){const v=$('eVid'),got=[];let foto=null,tries=0;
   while(got.length<n&&tries<n*12){tries++;if(!v.videoWidth){await new Promise(r=>setTimeout(r,300));continue}const p=pasos[Math.min(pasos.length-1,Math.floor(got.length*pasos.length/n))];
     $('eFaceMsg').textContent=`${p}… ${got.length}/${n}`;
@@ -809,8 +829,10 @@ $('eSave').onclick=async()=>{
   const nom=$('eNom').value.trim();
   if(!nom)return msg('Falta el nombre.');
   const porCel=$('eCampo').checked&&$('eEnrolar').checked&&$('eCampoModo').value!=='consulta';
+  const cambioBio=(tmpDesc&&tmpDesc!==editing?.desc)||(tmpFp&&tmpFp!==editing?.fp);
+  if(cambioBio&&!$('eCon').checked)return msg('Antes de guardar la cara o la huella, el trabajador debe dar su consentimiento: que firme el formato impreso (y marca la casilla) o que acepte en pantalla.');
   if(!tmpDesc&&!(fpOn()&&tmpFp)&&!porCel)return msg(fpOn()?'Falta registrar la cara o la huella. Sin ellas no podrá checar.':'Falta registrar la cara. Sin ella no podrá checar.');
-  const e={...(editing||{id:uid(),act:true,alta:Date.now()}),num:$('eNum').value.trim(),nom,pue:$('ePue').value.trim(),pin:undefined,hin:$('eIn').value,hout:$('eOut').value,con:$('eCon').checked,desc:tmpDesc,foto:tmpFoto,fp:tmpFp,campo:{on:$('eCampo').checked,modo:$('eCampoModo').value,enrolar:$('eEnrolar').checked},_dirty:true};
+  const e={...(editing||{id:uid(),act:true,alta:Date.now()}),num:$('eNum').value.trim(),nom,pue:$('ePue').value.trim(),pin:undefined,hin:$('eIn').value,hout:$('eOut').value,con:$('eCon').checked,conInfo:$('eCon').checked?(tmpCon||editing?.conInfo||{ts:Date.now(),via:'firma impresa',v:'1'}):undefined,desc:tmpDesc,foto:tmpFoto,fp:tmpFp,campo:{on:$('eCampo').checked,modo:$('eCampoModo').value,enrolar:$('eEnrolar').checked},_dirty:true};
   try{await put('emp',e);if(!cfg.setup){cfg.setup=true;saveCfg().catch(()=>{})}}catch(err){return msg('No se pudo guardar el empleado: '+(err&&err.message||err))}
   emps=emps.filter(x=>x.id!==e.id).concat(e);buildIdx();editing=e;sync();$('mEmp').classList.add('hide');renderEmp();fillEmpSel()};
 $('eDel').onclick=()=>msg(`¿Dar de baja a ${editing.nom}? Sus registros se conservan.`,[['Cancelar'],['Dar de baja',async()=>{editing.act=false;editing.desc=null;editing.recent=[];editing._dirty=true;await put('emp',editing);buildIdx();sync();$('mEmp').classList.add('hide');renderEmp()},'pri']]);
@@ -1028,7 +1050,7 @@ async function pushRecs(){const L=recs.filter(r=>!r.sync).slice(0,500);if(!L.len
   const {error}=await sb.from('registros').upsert(rows,{onConflict:'empresa_id,id'});if(error)throw error;
   const ok=L.filter(r=>s0.get(r.id)===sigR(r));ok.forEach(r=>{r.sync=true});await putMany('rec',ok);if(recs.some(r=>!r.sync))setTimeout(()=>sync(),800)}
 let PEND={};
-async function pullPend(){try{const {data,error}=await sb.from('caras_pendientes').select('empleado_id,descs,foto,lat,lng,precision_m,creado').eq('empresa_id',EMP.id);if(error)return;
+async function pullPend(){try{const {data,error}=await sb.from('caras_pendientes').select('empleado_id,descs,foto,lat,lng,precision_m,creado,consentimiento').eq('empresa_id',EMP.id);if(error)return;
   const n={};for(const r of data||[])n[r.empleado_id]=r;const cambio=JSON.stringify(Object.keys(n).sort())!==JSON.stringify(Object.keys(PEND).sort());PEND=n;if(cambio&&admin)renderEmp()}catch(e){}}
 async function pull(){let cambio=false;pullPend();
   // Empleados (otros equipos, o cambios hechos en otra tablet)
@@ -1091,6 +1113,7 @@ function gateTarjeta(){const m=$('mTarjeta');if(!sinTarjeta()){m.classList.add('
 $('tjOk').onclick=()=>abrirPago();
 $('tjYa').onclick=async()=>{$('tjMsg').textContent='Revisando…';try{await cargarEmpresa()}catch(e){}gateTarjeta();if(sinTarjeta())$('tjMsg').textContent='Todavía no vemos tu tarjeta. Si ya la agregaste, espera unos segundos e intenta otra vez.'};
 $('tjSalir').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}localStorage.removeItem('ck_emp');location.reload()};
+$('ctAviso').onclick=ev=>{ev.preventDefault();imprimirConsent('')};
 $('ctSyncNow').onclick=async()=>{toast('Sincronizando…',3000);await sync();toast(syncErr?'No se pudo sincronizar todavía. Se reintentará solo.':'Todo sincronizado ✓')};
 $('ctPass').onclick=()=>{$('npPass').value='';$('npMsg').textContent='';$('mPass').classList.remove('hide')};
 $('npCancel').onclick=()=>$('mPass').classList.add('hide');
@@ -1184,7 +1207,7 @@ function renderPendEmp(){const b=$('ePend'),p=editing&&PEND[editing.id];b.classL
   $('pAprobar').onclick=()=>resolverPend(true);$('pRechazar').onclick=()=>resolverPend(false)}
 async function resolverPend(ok){const p=editing&&PEND[editing.id];if(!p)return;
   if(!navigator.onLine)return msg('Necesitas internet para aprobar o rechazar.');
-  try{if(ok){tmpDesc=p.descs.map(d=>Array.from(d,Number));tmpFoto=p.foto;editing.desc=tmpDesc;editing.foto=tmpFoto;editing.recent=[];editing._dirty=true;await put('emp',editing);
+  try{if(ok){tmpDesc=p.descs.map(d=>Array.from(d,Number));tmpFoto=p.foto;editing.desc=tmpDesc;editing.foto=tmpFoto;if(p.consentimiento){editing.con=true;editing.conInfo={ts:p.consentimiento.ts||Date.now(),via:'celular',v:p.consentimiento.v||'1'};$('eCon').checked=true;tmpCon=editing.conInfo;conInfoUI()}editing.recent=[];editing._dirty=true;await put('emp',editing);
       const i=emps.findIndex(x=>x.id===editing.id);if(i>=0)emps[i]=editing;buildIdx();await sync();if(editing._dirty)throw new Error('No se pudo subir a la nube. Revisa tu internet.')}
     const {error}=await sb.from('caras_pendientes').delete().eq('empresa_id',EMP.id).eq('empleado_id',editing.id);if(error)throw error;
     delete PEND[editing.id];renderPendEmp();renderEmp();$('eFaceMsg').textContent=tmpDesc?'Cara registrada ✓ (puedes volver a registrarla)':'Sin cara registrada.';toast(ok?'Cara aprobada ✓ Ya puede checar desde su celular.':'Cara rechazada. Puede volver a registrarla.')}

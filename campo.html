@@ -127,7 +127,10 @@ function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar 
   $('botones').classList.toggle('hide',consulta||sinCara);$('zonaTxt').classList.toggle('hide',consulta||sinCara);
   if(consulta){c.innerHTML='<h3>Tu horario</h3><p>Aquí ves tus turnos. Tu entrada y salida se registran en la tablet de tu trabajo.</p>';c.classList.remove('hide')}
   else if(sinCara&&P.pendiente){c.innerHTML='<h3>Tu cara está en revisión</h3><p>Tu encargado debe aprobarla. Cuando lo haga, aquí podrás checar tu entrada y salida.</p><button id="bRecheck">Ya me avisaron, revisar</button>';c.classList.remove('hide');$('bRecheck').onclick=()=>{vista('vCarga');$('cargaTxt').textContent='Revisando…';cargar()}}
-  else if(sinCara){c.innerHTML=`<h3>Primero registra tu cara</h3><p>Te pediremos tu ubicación y mirar a la cámara unos segundos. Tu encargado la aprueba y listo.</p><button id="bEnrolar">Registrar mi cara</button>`;c.classList.remove('hide');$('bEnrolar').onclick=enrolar}
+  else if(sinCara){c.innerHTML=`<h3>Primero registra tu cara</h3><p>Te pediremos tu ubicación y mirar a la cámara unos segundos. Tu encargado la aprueba y listo.</p>
+    <p style="font-size:14px;line-height:1.5">${esc(P.empresa?.nombre||'Tu empresa')} guardará una representación numérica de tu cara (dato biométrico, sensible), una foto de evidencia y tu ubicación cuando checas, solo para registrar tu asistencia. Puedes pedir acceso, corrección, cancelación u oposición, y retirar tu consentimiento cuando quieras. Si no aceptas, tu empresa debe ofrecerte otra forma de checar. <a href="privacidad.html" target="_blank">Aviso de privacidad completo</a></p>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" id="cOk" style="width:24px;height:24px;flex:0 0 auto;margin:2px 0 0"> <span>Leí el aviso y doy mi consentimiento expreso para el uso de mis datos biométricos para registrar mi asistencia.</span></label>
+    <button id="bEnrolar" disabled>Registrar mi cara</button>`;c.classList.remove('hide');$('cOk').onchange=()=>{$('bEnrolar').disabled=!$('cOk').checked};$('bEnrolar').onclick=enrolar}
   else if(P.enrolar&&!P.pendiente){c.classList.add('hide')}
   else c.classList.add('hide');
   const q=ls.get('ck_campo_cola')||[];$('pend').classList.toggle('hide',!q.length);$('pend').textContent=`${q.length} registro(s) guardado(s) sin internet. Se enviarán solos al tener señal.`}
@@ -217,11 +220,11 @@ async function capturarCara(id){
     if(D.length>=5&&parpadeo){parar();return{descs:D,foto}}
     say(D.length<2?'Mira de frente a la cámara':D.length<4?'Gira tantito la cara a un lado y regresa':parpadeo?'Un momento…':'Ahora parpadea','rec')}
   return null}
-async function enrolar(){if(!P)return;const id=Date.now();armed=id;vista('vCheck');$('p3').textContent='3 · Enviar a tu encargado';paso(1);say('Buscando tu ubicación…');
+async function enrolar(){if(!P)return;if(!$('cOk')||!$('cOk').checked)return say('Para continuar, marca que aceptas el aviso de privacidad.','bad');const id=Date.now();armed=id;vista('vCheck');$('p3').textContent='3 · Enviar a tu encargado';paso(1);say('Buscando tu ubicación…');
   try{prepararModelos().catch(()=>{});const c=await ubicacion();if(armed!==id)return;
     paso(2);const cara=await capturarCara(id);if(!cara||armed!==id)return;
     paso(3);say('Enviando…','ok');
-    await api({accion:'enrolar',descs:cara.descs,foto:cara.foto,lat:c.latitude,lng:c.longitude,precision:c.accuracy});armed=null;
+    await api({accion:'enrolar',acepto:true,descs:cara.descs,foto:cara.foto,lat:c.latitude,lng:c.longitude,precision:c.accuracy});armed=null;
     P.pendiente=new Date().toISOString();ls.set('ck_campo_perfil',P);
     resultado('wait','Cara enviada','','Tu encargado debe aprobarla. Te avisará cuando ya puedas checar.',8000)}
   catch(e){parar();if(armed===id)resultado('err','No se envió','',e.status?e.message:(e.message&&/cámara|camera|Permission|NotAllowed/i.test(e.message+e.name)?'Permite el uso de la cámara e intenta otra vez.':e.message||'Sin internet. Intenta cuando tengas señal.'))}

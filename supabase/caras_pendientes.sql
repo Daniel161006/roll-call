@@ -11,3 +11,6 @@ create table if not exists public.caras_pendientes (
 alter table public.caras_pendientes enable row level security;
 create policy "ver caras pendientes de mi empresa" on public.caras_pendientes for select to authenticated using (privado.es_miembro(empresa_id));
 create policy "borrar caras pendientes de mi empresa" on public.caras_pendientes for delete to authenticated using (privado.es_miembro(empresa_id));
+
+-- Consentimiento del trabajador al registrar su cara desde el celular
+alter table public.caras_pendientes add column if not exists consentimiento jsonb;

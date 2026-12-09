@@ -193,7 +193,7 @@ input[type=range]{width:100%;accent-color:var(--c1);height:44px}
     <label>¿Cuántos trabajadores tienes?<input id="rN" type="number" min="1" max="10000" value="10" inputmode="numeric"></label>
     <label>Tu correo<input id="rMail" type="email" required autocomplete="email"></label>
     <label>Crea una contraseña (mínimo 8 caracteres)<input id="rPass" type="password" required minlength="8" autocomplete="new-password"></label>
-    <label class="chk"><input type="checkbox" id="rAcepto"> <span>Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a> y los términos del servicio.</span></label>
+    <label class="chk"><input type="checkbox" id="rAcepto"> <span>Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a> y los <a href="terminos.html" target="_blank">términos y condiciones</a>.</span></label>
     <p id="rMsg" role="status"></p>
     <button class="btn pri" type="submit" id="rBtn" style="width:100%">Crear mi cuenta gratis</button>
   </form>
@@ -201,7 +201,7 @@ input[type=range]{width:100%;accent-color:var(--c1);height:44px}
 
 <footer style="border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:15px"><div class="w" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between">
   <span>© <span id="anio"></span> <span class="nombreMarca">Rolmo</span>. Hecho en México.</span>
-  <span><a href="privacidad.html">Aviso de privacidad</a> · <a href="app.html">Entrar</a><span id="waTxt"></span></span>
+  <span><a href="privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="app.html">Entrar</a><span id="waTxt"></span></span>
 </div></footer>
 <a id="waBtn" class="btn pri hide" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;background:#25D366;z-index:6;box-shadow:0 10px 24px #0004">WhatsApp</a>
 
@@ -272,7 +272,7 @@ const EN={
 '¿Ya tienes cuenta?':'Already have an account?','Entra aquí':'Log in here',
 'Nombre de tu negocio':'Your business name','Ej. Taller Hernández':'E.g. Hernández Auto Shop','Tu correo':'Your email',
 'Crea una contraseña (mínimo 8 caracteres)':'Create a password (at least 8 characters)',
-'Acepto el':'I accept the','aviso de privacidad':'privacy notice','y los términos del servicio.':'and the terms of service.',
+'Acepto el':'I accept the','aviso de privacidad':'privacy notice','y los':'and the','términos y condiciones':'terms and conditions','Términos y condiciones':'Terms and conditions',
 'Crear mi cuenta gratis':'Create my free account','. Hecho en México.':'. Made in Mexico.','Aviso de privacidad':'Privacy notice'
 };
 if(CONFIG.whatsapp){const w=$('waBtn');w.classList.remove('hide');w.style.display='inline-flex';
@@ -293,10 +293,10 @@ $('fReg').onsubmit=async ev=>{ev.preventDefault();const m=$('rMsg'),b=$('rBtn');
   if(!emp)return m.textContent=T('Escribe el nombre de tu negocio.','Enter your business name.');
   if(!/^\S+@\S+\.\S+$/.test(mail))return m.textContent=T('Revisa tu correo.','Check your email address.');
   if(pw.length<8)return m.textContent=T('La contraseña debe tener al menos 8 caracteres.','The password must be at least 8 characters.');
-  if(!$('rAcepto').checked)return m.textContent=T('Para continuar acepta el aviso de privacidad.','To continue, accept the privacy notice.');
+  if(!$('rAcepto').checked)return m.textContent=T('Para continuar acepta el aviso de privacidad y los términos y condiciones.','To continue, accept the privacy notice and the terms and conditions.');
   b.disabled=true;m.style.color='#4b5563';m.textContent=T('Creando tu cuenta…','Creating your account…');
   try{const app=location.href.replace(/[^/]*([?#].*)?$/,'')+'app.html';
-    const {data,error}=await sb.auth.signUp({email:mail,password:pw,options:{data:{empresa:emp,empleados:n,idioma:I18N.lang},emailRedirectTo:app}});
+    const {data,error}=await sb.auth.signUp({email:mail,password:pw,options:{data:{empresa:emp,empleados:n,idioma:I18N.lang,terminos:'v1-2026-12-09'},emailRedirectTo:app}});
     if(error){m.style.color='#b91c1c';m.textContent=/registered|exists/i.test(error.message)?T('Ese correo ya tiene cuenta. Entra desde «Entrar».','That email already has an account. Use «Log in».'):/rate|limit/i.test(error.message)?T('Hay muchos registros en este momento. Intenta en unos minutos o escríbenos.','There are many sign-ups right now. Try again in a few minutes or message us.'):T('No se pudo crear la cuenta: ','Could not create the account: ')+error.message;b.disabled=false;return}
     if(data.session){m.style.color='#15803d';m.textContent=T('¡Listo! Ahora agrega tu tarjeta para empezar…','Done! Now add your card to get started…');location.href=app;return}
     const safe=mail.replace(/[<>&"]/g,'');m.style.color='#15803d';m.innerHTML=T(`¡Cuenta creada! Te enviamos un correo a <b>${safe}</b>. Ábrelo y toca el enlace para confirmar; después <a href="app.html">entra aquí</a> y agrega tu tarjeta para empezar tus 14 días gratis.`,`Account created! We sent an email to <b>${safe}</b>. Open it and tap the link to confirm; then <a href="app.html">log in here</a> and add your card to start your 14 free days.`)}

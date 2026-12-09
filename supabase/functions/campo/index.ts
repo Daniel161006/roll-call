@@ -55,13 +55,14 @@ Deno.serve(async (req) => {
     // Registrar su cara desde el celular: queda pendiente hasta que el encargado la apruebe viendo la foto y la ubicación
     if (body.accion === 'enrolar') {
       if (!puedeEnrolar) return json({ error: 'Tu encargado no activó el registro de cara desde el celular.' }, 403);
+      if (body.acepto !== true) return json({ error: 'Para registrar tu cara debes aceptar el aviso de privacidad.' }, 400);
       const descs = Array.isArray(body.descs) ? body.descs : [];
       if (descs.length < 3 || descs.length > 8 || !descs.every(esDesc)) return json({ error: 'No se pudo leer bien tu cara. Intenta otra vez con buena luz.' }, 400);
       const foto = typeof body.foto === 'string' && body.foto.startsWith('data:image/jpeg') && body.foto.length < 80000 ? body.foto : null;
       if (!foto) return json({ error: 'Falta la foto. Intenta otra vez.' }, 400);
       const lat = +body.lat, lng = +body.lng, prec = +body.precision || 0;
       if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: 'No se recibió tu ubicación. Activa el GPS.' }, 400);
-      const { error } = await db.from('caras_pendientes').upsert({ empresa_id: acc.empresa_id, empleado_id: acc.empleado_id, descs, foto, lat, lng, precision_m: prec, creado: new Date().toISOString() }, { onConflict: 'empresa_id,empleado_id' });
+      const { error } = await db.from('caras_pendientes').upsert({ empresa_id: acc.empresa_id, empleado_id: acc.empleado_id, descs, foto, lat, lng, precision_m: prec, creado: new Date().toISOString(), consentimiento: { v: '1', ts: Date.now() } }, { onConflict: 'empresa_id,empleado_id' });
       if (error) return json({ error: 'No se pudo guardar: ' + error.message }, 500);
       return json({ ok: true });
     }
