@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolmo · Lista de prueba</title>
+<style>
+:root{--blue:#2F6FED;--ink:#111827;--mu:#6b7280;--line:#e5e7eb;--pale:#f3f4f6;--ok:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:28px;margin:6px 0 4px}h2{font-size:20px;margin:28px 0 10px}
+.muted{color:var(--mu);font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item{display:flex;gap:12px;align-items:flex-start}
+.item input[type=checkbox]{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--ok)}
+.item b{display:block}
+.card.hecho{border-color:#86efac;background:#f0fdf4}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;resize:vertical;min-height:44px;background:#fff}
+textarea:focus,input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px}
+.barra div{max-width:760px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.prog{flex:1 1 100%;font-weight:700;font-size:15px}.barra button{flex:1 1 140px}
+.prog span+span{display:block;height:8px;background:var(--pale);border-radius:9px;margin-top:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer;background:var(--pale);color:var(--ink)}
+button.pri{background:#25D366;color:#fff}
+@media print{.barra{display:none}body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+  <p class="muted" style="margin:0">Rolmo · Checador de asistencia</p>
+  <h1>Lista de prueba</h1>
+  <p class="muted">Gracias por probar Rolmo. Palomea lo que ya hiciste y escribe tus comentarios en cada punto: qué funcionó, qué no, o qué no entendiste. Se guarda solo en este celular o computadora. Al final, toca <b>«Enviar por WhatsApp»</b>.</p>
+  <div class="card"><label><b>Nombre de tu negocio</b><input type="text" id="negocio" placeholder="Ej. Ferretería López"></label>
+  <label><b>Tu nombre</b><input type="text" id="persona" placeholder="Quién llena esta lista"></label></div>
+  <div id="lista"></div>
+</main>
+<div class="barra"><div>
+  <div class="prog"><span id="progTxt">0 de 0 listos</span><span><i id="progBar"></i></span></div>
+  <button id="bImp">Imprimir / PDF</button>
+  <button class="pri" id="bWa">Enviar por WhatsApp</button>
+</div></div>
+<script>
+const WA='523141640508';
+const SECC=[
+ ['El dueño o encargado (día 1)',[
+  ['c1','Creé mi cuenta, confirmé mi correo y agregué mi tarjeta'],
+  ['c2','Seguí los «Primeros pasos»: nombre del negocio, contraseña, empleados y caras'],
+  ['c3','Dejé una tablet o computadora fija en la entrada como checador'],
+  ['c4','Mandé su enlace a los trabajadores de campo y aprobé sus caras','Si no tienes gente de campo, déjalo sin palomear y escribe «no aplica».']]],
+ ['Los trabajadores (todos los días, 1 a 2 semanas)',[
+  ['c5','Checan entrada y salida en la tablet sin problema','¿Los reconoce rápido? ¿Falla con gorra, lentes o cubrebocas?'],
+  ['c6','Los de campo instalaron la app y checan desde su celular','¿Pide bien la ubicación? ¿Funciona sin señal?']]],
+ ['El encargado (al final de cada semana)',[
+  ['c7','Revisé Reportes y cuadran las horas, retardos y horas extra'],
+  ['c8','Descargué el reporte en Excel o PDF'],
+  ['c9','Corregí una checada olvidada (registro manual) y cambié un horario']]],
+ ['Tus opiniones',[
+  ['p1','¿Dónde te atoraste o qué no entendiste?',null,true],
+  ['p2','¿Cuántas veces no reconoció a alguien? (más o menos)',null,true],
+  ['p3','¿Qué le falta para que lo uses de verdad?',null,true],
+  ['p4','¿Lo pagarías a este precio? ¿Por qué?',null,true],
+  ['p5','¿Lo recomendarías a otro negocio?',null,true]]]];
+const KEY='rolmo_prueba';let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}prog()};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('lista').innerHTML=SECC.map(([t,its])=>`<h2>${t}</h2>`+its.map(([id,txt,tip,abierta])=>abierta
+  ?`<div class="card"><b>${txt}</b><textarea data-c="${id}" rows="2" placeholder="Escribe aquí…"></textarea></div>`
+  :`<div class="card" id="k_${id}"><label class="item"><input type="checkbox" data-k="${id}"><span><b>${txt}</b>${tip?`<span class="muted">${tip}</span>`:''}</span></label><textarea data-c="${id}" rows="1" placeholder="Comentarios (opcional)"></textarea></div>`).join('')).join('');
+document.querySelectorAll('[data-k]').forEach(x=>{x.checked=!!D['k_'+x.dataset.k];x.onchange=()=>{D['k_'+x.dataset.k]=x.checked;save()}});
+document.querySelectorAll('[data-c]').forEach(x=>{x.value=D['c_'+x.dataset.c]||'';x.oninput=()=>{D['c_'+x.dataset.c]=x.value;save()}});
+['negocio','persona'].forEach(id=>{const x=document.getElementById(id);x.value=D[id]||'';x.oninput=()=>{D[id]=x.value;save()}});
+function prog(){const k=[...document.querySelectorAll('[data-k]')],n=k.filter(x=>x.checked).length;
+  k.forEach(x=>document.getElementById('k_'+x.dataset.k).classList.toggle('hecho',x.checked));
+  document.getElementById('progTxt').textContent=`${n} de ${k.length} listos`;document.getElementById('progBar').style.width=(100*n/k.length)+'%'}
+prog();
+function resumen(){let t=`*Prueba de Rolmo*\nNegocio: ${D.negocio||'-'}\nLlenó: ${D.persona||'-'}\n`;
+  SECC.forEach(([s,its])=>{t+=`\n*${s}*\n`;its.forEach(([id,txt,,ab])=>{const c=(D['c_'+id]||'').trim();
+    t+=ab?`• ${txt}\n  ${c||'-'}\n`:`${D['k_'+id]?'✅':'⬜'} ${txt}${c?`\n  ${c}`:''}\n`})});return t}
+document.getElementById('bWa').onclick=()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(resumen()),'_blank');
+document.getElementById('bImp').onclick=()=>window.print();
+</script>
+</body>
+</html>
