@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest-campo.webmanifest">
 <link rel="icon" href="icono.svg">
 <title>Rolmo · Checar en campo</title>
+<script src="errores.js"></script>
 <style>
 :root{--c1:#2F6FED;--bg:#0F1419;--pn:#1a2028;--pl:#ffffff1a;--mu:#9aa3b2;--ok:#16a34a;--bad:#dc2626;--warn:#b45309}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +25,7 @@ a{color:#93c5fd}
 </style>
 </head>
 <body>
-<header><img id="logo" class="hide" alt=""><div><b id="hEmp">Checar en campo</b><small id="hNom"></small></div></header>
+<header><img id="logo" class="hide" alt=""><div><b id="hEmp">Rolmo</b><small id="hNom"></small></div></header>
 <main>
 
 <style>
@@ -122,7 +123,7 @@ $('rOk').onclick=()=>$('res').classList.add('hide');
 async function api(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({token:TOKEN,...body})});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||('Error '+r.status)),{status:r.status});return j}
 
-function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar en campo';$('hNom').textContent=P.empleado.nom;
+function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Rolmo';$('hNom').textContent=P.empleado.nom;
   if(P.empresa?.logo){$('logo').src=P.empresa.logo;$('logo').classList.remove('hide')}
   if(P.empresa?.c1)document.documentElement.style.setProperty('--c1',P.empresa.c1);
   $('saludo').textContent='Hola, '+P.empleado.nom.split(' ')[0];
@@ -145,7 +146,8 @@ function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar 
   const q=ls.get('ck_campo_cola')||[];$('pend').classList.toggle('hide',!q.length);$('pend').textContent=`${q.length} registro(s) guardado(s) sin internet. Se enviarán solos al tener señal.`}
 
 async function cargar(){
-  if(!TOKEN){$('cargaTxt').innerHTML='Pega aquí el link que te mandó tu encargado (solo la primera vez):<br><input id="tokIn" style="width:100%;margin:10px 0;font-size:16px;padding:10px" placeholder="https://…/campo.html#t=…"><button id="tokOk">Continuar</button>';
+  if(!TOKEN){$('cargaTxt').innerHTML='Pega aquí el link que te mandó tu encargado (solo la primera vez):<br><input id="tokIn" style="width:100%;margin:10px 0;font-size:16px;padding:10px" placeholder="https://…/campo.html#t=…"><div style="display:flex;gap:8px"><button id="tokPegar" style="flex:1;background:#3A4452;color:#fff">Pegar</button><button id="tokOk" style="flex:1;background:var(--c1);color:#fff">Continuar</button></div>';
+    $('tokPegar').onclick=async()=>{try{$('tokIn').value=await navigator.clipboard.readText();$('tokOk').click()}catch(e){$('tokIn').focus()}};
     $('tokOk').onclick=()=>{const v=$('tokIn').value.trim(),mm=v.match(/t=([A-Za-z0-9_-]{20,})/)||v.match(/^([A-Za-z0-9_-]{20,})$/);if(!mm)return alert('Ese link no parece correcto. Cópialo completo del mensaje.');ls.set('ck_campo_t',mm[1]);location.reload()};return}
   try{P=await api({accion:'perfil'});ls.set('ck_campo_perfil',P)}
   catch(e){if(e.status===401||e.status===403){ls.set('ck_campo_perfil',null);P=null;$('cargaTxt').textContent=e.message;return}
@@ -162,7 +164,8 @@ function pasosUI(){const el=$('pasos');if(!P||P.modo==='consulta'){el.classList.
   el.innerHTML=S.map((x,i)=>`<div class="${x[1]?'hecho':i===cur?'ahora':''}"><i>${x[1]?'✓':i+1}</i>${x[0]}</div>`).join('')}
 function instUI(){if(esApp){$('instalar').classList.add('hide');return}
   if(instEv){$('bInstalar').classList.remove('hide');$('instTxt').textContent='Así solo la abres desde tu pantalla de inicio y checas, sin buscar el link.'}
-  else if(esIOS)$('instTxt').innerHTML='En Safari toca el botón <b>Compartir</b> (el cuadro con flecha) y luego <b>«Agregar a inicio»</b>. La primera vez que la abras, pega tu link.';
+  else if(esIOS){$('instTxt').innerHTML='1) Toca <b>«Copiar mi link»</b>. 2) En Safari toca <b>Compartir</b> (el cuadro con flecha) y luego <b>«Agregar a inicio»</b>. 3) Abre la app y toca <b>«Pegar»</b>.';
+    const b=$('bInstalar');b.classList.remove('hide');b.textContent='Copiar mi link';b.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+'#t='+TOKEN);b.textContent='Link copiado ✓'}catch(e){prompt('Copia tu link:',location.origin+location.pathname+'#t='+TOKEN)}}}
   else $('instTxt').innerHTML='En el menú de Chrome (los 3 puntitos) toca <b>«Agregar a la pantalla de inicio»</b> o <b>«Instalar app»</b>.'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
 $('bInstalar').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('bInstalar').classList.add('hide')};

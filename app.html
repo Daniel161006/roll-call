@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono.svg">
 <title>Rolmo · Checador de asistencia</title>
+<script src="errores.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +59,7 @@ td.n{text-align:right;white-space:nowrap}
 </head>
 <body>
 <div class="top">
-  <div class="brand"><img id="logoTop" class="hide" alt="Logo"><h1 id="nameTop">Checador de asistencia</h1></div>
+  <div class="brand"><img id="logoTop" class="hide" alt="Logo"><h1 id="nameTop">Rolmo</h1><span id="porRolmo" class="hide" style="font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap;align-self:center">con Rolmo</span></div>
   <span class="nube" id="nube" title="Estado de la nube"></span>
   <button id="tabK" class="on">Checador</button>
   <button id="tabA">Administración</button>
@@ -153,7 +154,7 @@ td.n{text-align:right;white-space:nowrap}
         <div class="go hide" id="goBox"><span class="q" id="goQ">¿Qué vas a registrar?</span><div class="gobtns"><button id="btnIn">Entrada<small>Voy llegando</small></button><button id="btnOut" class="out">Salida<small>Ya me voy</small></button></div><button class="mine" id="btnMine">Consultar mis horas</button></div>
         <button class="cancel hide" id="btnCancel">✕ Cancelar</button>
         <div class="start" id="startBox">
-          <img id="logoStart" class="hide" alt="Logo"><h2 id="nameStart">Checador de asistencia</h2>
+          <img id="logoStart" class="hide" alt="Logo"><h2 id="nameStart">Rolmo</h2>
           <p id="loadMsg" style="color:var(--mu);margin:0">Toca para encender la cámara</p>
           <button class="pri" id="btnStart">Iniciar checador</button>
         </div>
@@ -208,6 +209,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
     <button data-s="ayu">Ayuda</button>
     <button id="btnLock" style="margin-left:auto">Cerrar sesión</button>
   </div>
+  <div class="warnbar" id="betaBar" style="background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe"><span>Rolmo está en <b>versión de prueba</b>. Si algo falla o no se entiende, avísanos y lo arreglamos rápido.</span><button id="betaRep">Reportar un problema</button></div>
   <div id="guia" class="guia hide"></div>
   <div class="warnbar hide" id="bakWarn"><span id="bakTxt">No has descargado un respaldo en más de 7 días.</span><button id="bakNow">Descargar respaldo ahora</button></div>
 
@@ -217,7 +219,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <input id="empQ" placeholder="Buscar empleado…">
       <button class="pri" id="btnNewEmp" style="flex:0 0 auto">+ Nuevo empleado</button>
     </div>
-    <div class="scroll"><table><thead><tr><th>Foto</th><th>No.</th><th>Nombre</th><th>Puesto</th><th>Horario</th><th>Cara</th><th class="fpcol">Huella</th><th>Consentimiento</th><th></th></tr></thead><tbody id="empTb"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Foto</th><th class="cNum">No.</th><th>Nombre</th><th class="cPue">Puesto</th><th>Horario</th><th>Cara</th><th class="fpcol">Huella</th><th>Consentimiento</th><th></th></tr></thead><tbody id="empTb"></tbody></table></div>
   </div>
 
   <div id="sHor" class="hide">
@@ -251,7 +253,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
 
   <div id="sAyu" class="hide">
     <div class="card ayuda">
-      <div class="row" style="align-items:center"><h3>Guía rápida</h3><button id="gVer" style="flex:0 0 auto">Ver primeros pasos</button></div>
+      <div class="row" style="align-items:center"><h3>Guía rápida</h3><button id="gVer" style="flex:0 0 auto">Ver primeros pasos</button><button id="ayRep" class="pri" style="flex:0 0 auto">Reportar un problema</button></div>
       <details open><summary>¿Cómo checan los trabajadores?</summary><p>Ponen la cara en el óvalo y parpadean (o voltean la cabeza y regresan). El sistema sabe solo si es entrada o salida. Sale una pantalla de color con su nombre y la hora. Si está activada la huella, también pueden poner el dedo en el lector.</p></details>
       <details><summary>No reconoce a alguien</summary><p>Que se quite la gorra o los lentes oscuros, baje el cubrebocas un momento y mire de frente con buena luz. Si sigue fallando, entra a Empleados → Editar → <b>Registrar cara</b> otra vez, y agrega <b>variantes</b> si usa cubrebocas, lentes o gorra. Mientras tanto, regístrale la checada con <b>+ Registro manual</b> en Reportes.</p></details>
       <details><summary>Alguien olvidó checar o se equivocó</summary><p>En Reportes puedes <b>Editar</b> o <b>Anular</b> un registro, o agregar uno manual. Siempre pide el motivo y guarda el historial: por ley los registros no se borran.</p></details>
@@ -500,7 +502,7 @@ const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v
 function applyTheme(){const r=document.documentElement.style,T=THEMES[cfg.tema]||THEMES.neutro;['c1','c2','c3','c4'].forEach(k=>r.setProperty('--'+k,cfg[k]));
   r.setProperty('--camo',T.camo?'var(--camo-img)':'none');r.setProperty('--fd',T.fd);r.setProperty('--tint',T.tint);r.setProperty('--mu0',T.mu);r.setProperty('--hi',T.hi);
   r.setProperty('--on1',lum(cfg.c1)>.4?'#141414':'#ffffff');r.setProperty('--on3',lum(cfg.c3)>.4?'#141414':'#ffffff');
-  const nm=cfg.name||'Checador de asistencia';$('nameTop').textContent=nm;$('nameStart').textContent=nm;document.title='Rolmo · '+nm;
+  const nm=cfg.name||'Rolmo';$('nameTop').textContent=nm;$('nameStart').textContent=nm;$('porRolmo').classList.toggle('hide',!cfg.name);document.title=cfg.name?nm+' · Rolmo':'Rolmo · Checador de asistencia';
   for(const id of ['logoTop','logoStart']){const i=$(id);if(cfg.logo){i.src=cfg.logo;i.classList.remove('hide')}else i.classList.add('hide')}}
 let models=false,stream=null,busy=false,admin=false,running=false,gen=0,lastLoop=0;
 let toastT=null;
@@ -799,9 +801,10 @@ function renderEmp(){renderGuia();const q=$('empQ').value.toLowerCase();
   const np=Object.keys(PEND).filter(id=>emps.some(e=>e.id===id&&e.act));$('pendBar').classList.toggle('hide',!np.length);
   if(np.length)$('pendBar').innerHTML=`<span>${np.length===1?'Hay 1 cara registrada desde el celular':'Hay '+np.length+' caras registradas desde el celular'} esperando tu aprobación: ${np.map(id=>esc(emps.find(e=>e.id===id).nom)).join(', ')}.</span><button data-ed="${esc(np[0])}">Revisar</button>`;
   $('empTb').innerHTML=emps.filter(e=>(e.nom+' '+e.num+' '+e.pue).toLowerCase().includes(q)).sort((a,b)=>a.nom.localeCompare(b.nom)).map(e=>`<tr>
-  <td>${e.foto?`<img class="thumb" src="${esc(e.foto)}" alt="">`:''}</td><td>${esc(e.num)}</td><td><b>${esc(e.nom)}</b>${e.act?'':' <span class="tag t-al">inactivo</span>'}</td><td>${esc(e.pue)}</td>
+  <td>${e.foto?`<img class="thumb" src="${esc(e.foto)}" alt="">`:''}</td><td class="cNum">${esc(e.num)}</td><td><b>${esc(e.nom)}</b>${e.act?'':' <span class="tag t-al">inactivo</span>'}</td><td class="cPue">${esc(e.pue)}</td>
   <td class="n">${esc(e.hin)}–${esc(e.hout)}</td><td>${PEND[e.id]?'<span class="tag t-late">Por aprobar</span> ':''}${e.desc?`<span class="tag t-in">Sí${e.desc.length>8?' + variantes':''}</span>`:PEND[e.id]?'':e.campo&&e.campo.enrolar?'<span class="tag t-al">Desde su celular</span>':'<span class="tag t-al">Falta</span>'}</td><td class="fpcol">${e.fp?'<span class="tag t-in">Sí</span>':'—'}</td><td>${e.con?'Sí':'<span class="tag t-late">Pendiente</span>'}</td>
-  <td><button data-ed="${esc(e.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="9" class="muted">Agrega a tu primer empleado.</td></tr>';fpCols()}
+  <td><button data-ed="${esc(e.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="9" class="muted">Agrega a tu primer empleado.</td></tr>';fpCols();
+  document.querySelectorAll('.cNum').forEach(x=>x.classList.toggle('hide',!emps.some(e=>e.num)));document.querySelectorAll('.cPue').forEach(x=>x.classList.toggle('hide',!emps.some(e=>e.pue)))}
 $('empQ').oninput=renderEmp;
 const fpCols=()=>document.querySelectorAll('.fpcol').forEach(x=>x.classList.toggle('hide',!fpOn()));
 $('empTb').onclick=ev=>{const id=ev.target.dataset.ed;if(id)openEmp(emps.find(e=>e.id===id))};
@@ -1044,6 +1047,9 @@ async function diag(){const out=[];const ok=(b,t,f)=>out.push(`<li><span class="
   if(fpOn()){const sinFp=act.filter(e=>!e.fp);ok(!sinFp.length,'Todos tienen su huella registrada.',`Sin huella registrada: ${sinFp.map(e=>e.nom).join(', ')}`)}
   if(cfg.sbU){const p=recs.filter(r=>!r.sync).length;ok(p===0,'Todo está subido a la nube.',`${p} registro(s) pendientes de subir a la nube.`)}
   $('diagOut').innerHTML=out.join('')}
+const reportar=()=>window.Rolmo&&Rolmo.reportar('Negocio: '+(cfg.name||(typeof EMP!=='undefined'&&EMP&&EMP.nombre)||'-'));
+$('betaRep').onclick=reportar;$('ayRep').onclick=reportar;
+addEventListener('rolmo-error',()=>{if($('vA').classList.contains('hide'))return;clearTimeout(reportar.t);reportar.t=setTimeout(()=>msg('Algo no salió bien en el sistema. ¿Nos avisas para revisarlo? Se manda la información del error, sin datos de tus empleados.',[['Ahora no'],['Avisar a soporte',reportar,'pri']]),800)});
 $('gVer').onclick=()=>{cfg.guiaOff=false;saveCfg().catch(()=>{});irA('emp');renderGuia();if($('guia').classList.contains('hide'))toast('Ya completaste todos los pasos ✓')};
 $('wLater').onclick=()=>{$('mWelcome').classList.add('hide')};
 $('wGo').onclick=()=>{$('mWelcome').classList.add('hide');cfg.setup=true;saveCfg().catch(()=>{});admin=true;lastAct=Date.now();show('a');renderEmp();renderRep();fillCfg();bakCheck();
