@@ -55,7 +55,7 @@ main{max-width:520px;margin:0 auto;padding:18px}
   <h2 class="sec">Mi horario</h2>
   <ul class="hor" id="horario"></ul>
   <p class="muted" style="margin-top:-6px"><span style="color:#fbbf24">●</span> Horario distinto al normal</p>
-  <p class="muted" id="instalar">Tip: en el menú de Chrome toca «Agregar a la pantalla de inicio» para tenerlo como app.</p>
+  <div id="instalar" class="aviso" style="margin-top:14px"><h3>Instálala como app</h3><p id="instTxt">Así solo la abres desde tu pantalla de inicio y checas, sin buscar el link.</p><button id="bInstalar" class="hide">Instalar app</button></div>
 </section>
 
 <style>
@@ -136,11 +136,22 @@ function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar 
   const q=ls.get('ck_campo_cola')||[];$('pend').classList.toggle('hide',!q.length);$('pend').textContent=`${q.length} registro(s) guardado(s) sin internet. Se enviarán solos al tener señal.`}
 
 async function cargar(){
-  if(!TOKEN){$('cargaTxt').textContent='Este celular no tiene un enlace de acceso. Pídele a tu encargado tu enlace personal.';return}
+  if(!TOKEN){$('cargaTxt').innerHTML='Pega aquí el link que te mandó tu encargado (solo la primera vez):<br><input id="tokIn" style="width:100%;margin:10px 0;font-size:16px;padding:10px" placeholder="https://…/campo.html#t=…"><button id="tokOk">Continuar</button>';
+    $('tokOk').onclick=()=>{const v=$('tokIn').value.trim(),mm=v.match(/t=([A-Za-z0-9_-]{20,})/)||v.match(/^([A-Za-z0-9_-]{20,})$/);if(!mm)return alert('Ese link no parece correcto. Cópialo completo del mensaje.');ls.set('ck_campo_t',mm[1]);location.reload()};return}
   try{P=await api({accion:'perfil'});ls.set('ck_campo_perfil',P)}
   catch(e){if(e.status===401||e.status===403){ls.set('ck_campo_perfil',null);P=null;$('cargaTxt').textContent=e.message;return}
     if(!P){$('cargaTxt').textContent='Sin internet. Conéctate una vez para preparar tu celular.';return}}
-  pintar();vista('vInicio');enviarCola()}
+  pintar();vista('vInicio');enviarCola();
+  if(esApp&&!cargar.auto&&P.modo!=='consulta'&&P.cara!==false){cargar.auto=true;checar(sigTipo())}}
+const esApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let instEv=null;const esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function instUI(){if(esApp){$('instalar').classList.add('hide');return}
+  if(instEv){$('bInstalar').classList.remove('hide');$('instTxt').textContent='Así solo la abres desde tu pantalla de inicio y checas, sin buscar el link.'}
+  else if(esIOS)$('instTxt').innerHTML='En Safari toca el botón <b>Compartir</b> (el cuadro con flecha) y luego <b>«Agregar a inicio»</b>. La primera vez que la abras, pega tu link.';
+  else $('instTxt').innerHTML='En el menú de Chrome (los 3 puntitos) toca <b>«Agregar a la pantalla de inicio»</b> o <b>«Instalar app»</b>.'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
+$('bInstalar').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('bInstalar').classList.add('hide')};
+instUI();
 
 /* --- Reconocimiento de cara (el mismo motor que la tablet) --- */
 async function prepararModelos(){if(models)return;
