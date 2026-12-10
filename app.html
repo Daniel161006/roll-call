@@ -305,7 +305,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <div class="row" style="align-items:center"><div><b id="ctEstado"></b><div class="muted" id="ctCobro"></div></div><button class="pri" id="ctPagar" style="flex:0 0 auto">Pagar con Mercado Pago</button></div>
       <p style="margin:6px 0 0"><button id="ctCancel" class="dan hide" style="flex:0 0 auto">Cancelar mi suscripción</button></p>
       <p class="muted" id="ctSync"></p>
-      <p class="muted" style="font-size:14px"><a href="terminos.html" target="_blank">Términos y condiciones</a> · <a href="privacidad.html" target="_blank">Aviso de privacidad</a> · <a href="#" id="ctAviso">Imprimir aviso y formato de consentimiento para tus trabajadores</a></p>
+      <p class="muted" style="font-size:14px">¿Dudas o algún problema? <a href="https://wa.me/523141640508" target="_blank" rel="noopener">WhatsApp 314 164 0508</a> · <a href="mailto:rperalta.daniel16@gmail.com">rperalta.daniel16@gmail.com</a><br><a href="terminos.html" target="_blank">Términos y condiciones</a> · <a href="privacidad.html" target="_blank">Aviso de privacidad</a> · <a href="#" id="ctAviso">Imprimir aviso y formato de consentimiento para tus trabajadores</a></p>
       <div class="row"><button id="ctSyncNow" style="flex:0 0 auto">Sincronizar ahora</button><button id="ctPass" style="flex:0 0 auto">Cambiar contraseña</button><button id="ctSalir" class="dan" style="flex:0 0 auto">Cerrar sesión de la cuenta</button></div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -1088,10 +1088,10 @@ function estadoNube(){const n=$('nube');if(!n)return;if(!sb||!EMP){n.textContent
 let cobroT=null;function cobroSoon(){if(!EMP||EMP.estado!=='activa'||!EMP.mp_preapproval_id)return;clearTimeout(cobroT);
   cobroT=setTimeout(()=>sb.functions.invoke('suscribir',{body:{accion:'actualizar'}}).catch(()=>{}),15000)}
 async function renderCuenta(){if(!sb||!EMP){$('cuentaCard').classList.add('hide');return}
-  const n=Math.max(1,emps.filter(e=>e.act).length),monto=99+12*n,f=d=>new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+  const n=Math.max(1,emps.filter(e=>e.act).length),monto=Math.round((99+12*n)*116)/100,f=d=>new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
   $('ctEmpresa').textContent=`${EMP.nombre}`;
   const est={activa:'Suscripción activa ✓',pausada:'Suscripción pausada: revisa tu método de pago',cancelada:'Suscripción cancelada'}[EMP.estado]||(new Date(EMP.prueba_hasta)>new Date()?`Prueba gratis hasta el ${f(EMP.prueba_hasta)}`:'Tu prueba gratis terminó');
-  $('ctEstado').textContent=est;$('ctCobro').textContent=`Pagas $${monto.toLocaleString('es-MX')} al mes: $99 + $12 × ${n} empleado${n===1?'':'s'} activo${n===1?'':'s'}.`;
+  $('ctEstado').textContent=est;$('ctCobro').textContent=`Pagas $${monto.toLocaleString('es-MX',{minimumFractionDigits:2})} al mes, IVA incluido: ($99 + $12 × ${n} empleado${n===1?'':'s'} activo${n===1?'':'s'}) + IVA.`;
   $('ctCancel').classList.toggle('hide',!EMP.mp_preapproval_id||EMP.estado==='cancelada');$('ctPagar').textContent=EMP.estado==='activa'?'Ver mi suscripción':sinTarjeta()?'Agregar mi tarjeta':'Pagar con Mercado Pago';
   $('ctSync').textContent=lastSyncOk?`Última sincronización: ${new Date(lastSyncOk).toLocaleTimeString('es-MX')}`:(navigator.onLine?'Sincronizando…':'Sin internet: todo se guarda en este equipo y se sube después.')}
 async function abrirPago(){toast('Abriendo Mercado Pago…',8000);
@@ -1106,11 +1106,11 @@ $('ctCancel').onclick=async()=>{if(!confirm('¿Cancelar tu suscripción? Ya no s
 /* --- Tarjeta obligatoria al empezar: 14 días gratis y el cobro corre solo --- */
 const sinTarjeta=()=>!!(sb&&EMP&&!['activa','pausada','cancelada'].includes(EMP.estado));
 function gateTarjeta(){const m=$('mTarjeta');if(!sinTarjeta()){m.classList.add('hide');return}
-  const n=Math.max(1,emps.filter(e=>e.act).length),monto=99+12*n,$$=x=>x.toLocaleString('es-MX'),dias=Math.min(14,Math.max(0,Math.ceil((new Date(EMP.prueba_hasta)-Date.now())/864e5)));
+  const n=Math.max(1,emps.filter(e=>e.act).length),monto=Math.round((99+12*n)*116)/100,$$=x=>x.toLocaleString('es-MX',{minimumFractionDigits:2}),dias=Math.min(14,Math.max(0,Math.ceil((new Date(EMP.prueba_hasta)-Date.now())/864e5)));
   const f=d=>new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long'});
   if(dias>0){$('tjTit').textContent=`Empieza tus ${dias} días gratis`;
     $('tjTxt').textContent=`Agrega tu tarjeta para empezar. Hoy no se te cobra nada.`;
-    $('tjLista').innerHTML=`<li>Tienes <b>${dias} días gratis</b>, hasta el ${f(EMP.prueba_hasta)}.</li><li>Si <b>cancelas antes</b>, no pagas nada.</li><li>Si no cancelas, el ${f(new Date(EMP.prueba_hasta).getTime()+864e5)} se cobra tu primer mes: $${$$(monto)} ($99 + $12 × ${n} empleado${n===1?'':'s'} activo${n===1?'':'s'}).</li><li>Cancelas cuando quieras desde Ajustes → Tu cuenta.</li>`}
+    $('tjLista').innerHTML=`<li>Tienes <b>${dias} días gratis</b>, hasta el ${f(EMP.prueba_hasta)}.</li><li>Si <b>cancelas antes</b>, no pagas nada.</li><li>Si no cancelas, el ${f(new Date(EMP.prueba_hasta).getTime()+864e5)} se cobra tu primer mes: $${$$(monto)} ($99 + $12 × ${n} empleado${n===1?'':'s'} activo${n===1?'':'s'}, más IVA).</li><li>Cancelas cuando quieras desde Ajustes → Tu cuenta.</li>`}
   else{$('tjTit').textContent='Activa tu suscripción';$('tjTxt').textContent=`Tu prueba gratis terminó. Para seguir usando Rolmo, agrega tu tarjeta: $${$$(monto)} al mes.`;$('tjLista').innerHTML=''}
   $('tjMsg').textContent='';m.classList.remove('hide')}
 $('tjOk').onclick=()=>abrirPago();

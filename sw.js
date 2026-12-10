@@ -1,5 +1,5 @@
 // Guarda la app en el equipo para que abra y funcione aunque no haya internet.
-const V='rolmo-v10';
+const V='rolmo-v11';
 const BASE=['./','index.html','app.html','campo.html','privacidad.html','terminos.html','i18n.js','icono.svg','icono-192.png','icono-512.png','manifest.webmanifest','manifest-campo.webmanifest',
   'lib/face-api.js','lib/supabase.js',
   'modelos/tiny_face_detector_model-weights_manifest.json','modelos/tiny_face_detector_model.bin',

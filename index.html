@@ -114,14 +114,14 @@ input[type=range]{width:100%;accent-color:var(--c1);height:44px}
 </style>
 <section class="band precio" id="precio"><div class="w">
   <h2>Un precio justo, que crece contigo</h2>
-  <p class="sub">$99 al mes más $12 por cada trabajador. Pagas solo por los trabajadores activos.</p>
+  <p class="sub">$99 al mes más $12 por cada trabajador, más IVA. Pagas solo por los trabajadores activos.</p>
   <div class="calc">
     <div class="box">
       <label for="nEmp">¿Cuántos trabajadores tienes? <span id="nTxt">10</span></label>
       <input type="range" id="nEmp" min="1" max="150" value="10">
       <p class="num">Tu precio al mes</p>
       <div class="total" id="tot">$219</div>
-      <p class="num" id="det">$99 + $12 × 10 trabajadores, más IVA</p>
+      <p class="num" id="det">$99 + $12 × 10 trabajadores = $219 + IVA</p>
       <div class="vs" id="vs"></div>
     </div>
     <div class="box">
@@ -202,6 +202,7 @@ input[type=range]{width:100%;accent-color:var(--c1);height:44px}
 <footer style="border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:15px"><div class="w" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between">
   <span>© <span id="anio"></span> <span class="nombreMarca">Rolmo</span>. Hecho en México.</span>
   <span><a href="privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="app.html">Entrar</a><span id="waTxt"></span></span>
+  <span>Contacto: <a href="https://wa.me/523141640508" target="_blank" rel="noopener">WhatsApp 314 164 0508</a> · <a href="mailto:rperalta.daniel16@gmail.com">rperalta.daniel16@gmail.com</a></span>
 </div></footer>
 <a id="waBtn" class="btn pri hide" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;background:#25D366;z-index:6;box-shadow:0 10px 24px #0004">WhatsApp</a>
 
@@ -240,7 +241,7 @@ const EN={
 'Huella digital opcional':'Optional fingerprint',
 'Si prefieres huella, conecta un lector y actívalo. Si no, con la cara es suficiente.':'If you prefer fingerprints, plug in a reader and turn it on. If not, the face is enough.',
 'Un precio justo, que crece contigo':'A fair price that grows with you',
-'$99 al mes más $12 por cada trabajador. Pagas solo por los trabajadores activos.':'$99 MXN a month plus $12 MXN per worker. You only pay for active workers.',
+'$99 al mes más $12 por cada trabajador, más IVA. Pagas solo por los trabajadores activos.':'$99 MXN a month plus $12 MXN per worker, plus VAT. You only pay for active workers.',
 '¿Cuántos trabajadores tienes?':'How many workers do you have?','Tu precio al mes':'Your monthly price',
 'Todo incluido, sin costos escondidos':'Everything included, no hidden fees',
 'Equipos y sucursales ilimitados':'Unlimited devices and branches',
@@ -281,8 +282,9 @@ if(CONFIG.whatsapp){const w=$('waBtn');w.classList.remove('hide');w.style.displa
 else $('waBtn').style.display='none';
 // Calculadora de precio (precio de referencia de otros sistemas: desde $75 por usuario al mes)
 const fmt=n=>'$'+n.toLocaleString('es-MX');
-function calc(){const n=+$('nEmp').value,t=CONFIG.base+CONFIG.porEmpleado*n;$('nTxt').textContent=n;$('tot').textContent=fmt(t);
-  $('det').textContent=T(`${fmt(CONFIG.base)} + ${fmt(CONFIG.porEmpleado)} × ${n} trabajador${n===1?'':'es'}, más IVA`,`${fmt(CONFIG.base)} + ${fmt(CONFIG.porEmpleado)} × ${n} worker${n===1?'':'s'}, plus VAT (MXN)`);
+const fmt2=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const n=+$('nEmp').value,sub=CONFIG.base+CONFIG.porEmpleado*n,t=Math.round(sub*116)/100;$('nTxt').textContent=n;$('tot').textContent=fmt2(t);
+  $('det').textContent=T(`${fmt(CONFIG.base)} + ${fmt(CONFIG.porEmpleado)} × ${n} trabajador${n===1?'':'es'} = ${fmt(sub)} + IVA (16%). Total con IVA incluido.`,`${fmt(CONFIG.base)} + ${fmt(CONFIG.porEmpleado)} × ${n} worker${n===1?'':'s'} = ${fmt(sub)} + 16% VAT. Total including VAT (MXN).`);
   $('vs').textContent=T(`Otros sistemas cobran desde $75 por trabajador: unos ${fmt(75*n)} al mes por ${n} trabajador${n===1?'':'es'}.`,`Other systems charge from $75 per worker: about ${fmt(75*n)} a month for ${n} worker${n===1?'':'s'}.`)}
 $('nEmp').oninput=calc;I18N.onChange(calc);
 I18N.start(EN);
