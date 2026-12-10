@@ -31,7 +31,7 @@ button.pri{background:#25D366;color:#fff}
 <main>
   <p class="muted" style="margin:0">Rolmo · Checador de asistencia</p>
   <h1>Lista de prueba</h1>
-  <p class="muted">Gracias por probar Rolmo. Palomea lo que ya hiciste y escribe tus comentarios en cada punto: qué funcionó, qué no, o qué no entendiste. Se guarda solo en este celular o computadora. Al final, toca <b>«Enviar por WhatsApp»</b>.</p>
+  <p class="muted">Gracias por probar Rolmo. Palomea cada punto cuando lo pruebes y funcione bien. Si algo falla, escribe qué pasó: qué hiciste, qué esperabas y qué salió (si puedes, manda captura por WhatsApp). Se guarda solo en este celular o computadora. Al final, toca <b>«Enviar por WhatsApp»</b>.</p>
   <div class="card"><label><b>Nombre de tu negocio</b><input type="text" id="negocio" placeholder="Ej. Ferretería López"></label>
   <label><b>Tu nombre</b><input type="text" id="persona" placeholder="Quién llena esta lista"></label></div>
   <div id="lista"></div>
@@ -45,29 +45,27 @@ button.pri{background:#25D366;color:#fff}
 const WA='523141640508';
 const SECC=[
  ['El dueño o encargado (día 1)',[
-  ['c1','Creé mi cuenta, confirmé mi correo y agregué mi tarjeta'],
-  ['c2','Seguí los «Primeros pasos»: nombre del negocio, contraseña, empleados y caras'],
-  ['c3','Dejé una tablet o computadora fija en la entrada como checador'],
-  ['c4','Mandé su enlace a los trabajadores de campo y aprobé sus caras','Si no tienes gente de campo, déjalo sin palomear y escribe «no aplica».']]],
+  ['c1','Crear cuenta, confirmar el correo y agregar la tarjeta'],
+  ['c2','«Primeros pasos»: nombre del negocio, contraseña, empleados y caras'],
+  ['c3','Tablet o computadora fija en la entrada funcionando como checador'],
+  ['c4','Enlace para trabajadores de campo y aprobación de sus caras','Si no tienes gente de campo, déjalo sin palomear y escribe «no aplica».']]],
  ['Los trabajadores (todos los días, 1 a 2 semanas)',[
-  ['c5','Checan entrada y salida en la tablet sin problema','¿Los reconoce rápido? ¿Falla con gorra, lentes o cubrebocas?'],
-  ['c6','Los de campo instalaron la app y checan desde su celular','¿Pide bien la ubicación? ¿Funciona sin señal?']]],
+  ['c5','Checar entrada y salida en la tablet','¿Los reconoce rápido? ¿Falla con gorra, lentes o cubrebocas?'],
+  ['c6','Instalar la app y checar desde el celular (campo)','¿Pide bien la ubicación? ¿Funciona sin señal?']]],
  ['El encargado (al final de cada semana)',[
-  ['c7','Revisé Reportes y cuadran las horas, retardos y horas extra'],
-  ['c8','Descargué el reporte en Excel o PDF'],
-  ['c9','Corregí una checada olvidada (registro manual) y cambié un horario']]],
- ['Tus opiniones',[
+  ['c7','Reportes: cuadran las horas, retardos y horas extra'],
+  ['c8','Descargar el reporte en Excel o PDF'],
+  ['c9','Corregir una checada olvidada (registro manual) y cambiar un horario']]],
+ ['Otros fallos',[
   ['p1','¿Dónde te atoraste o qué no entendiste?',null,true],
   ['p2','¿Cuántas veces no reconoció a alguien? (más o menos)',null,true],
-  ['p3','¿Qué le falta para que lo uses de verdad?',null,true],
-  ['p4','¿Lo pagarías a este precio? ¿Por qué?',null,true],
-  ['p5','¿Lo recomendarías a otro negocio?',null,true]]]];
+  ['p3','Cualquier otro error, mensaje raro o cosa que no funcionó (con fecha y hora si puedes)',null,true]]]];
 const KEY='rolmo_prueba';let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}prog()};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('lista').innerHTML=SECC.map(([t,its])=>`<h2>${t}</h2>`+its.map(([id,txt,tip,abierta])=>abierta
   ?`<div class="card"><b>${txt}</b><textarea data-c="${id}" rows="2" placeholder="Escribe aquí…"></textarea></div>`
-  :`<div class="card" id="k_${id}"><label class="item"><input type="checkbox" data-k="${id}"><span><b>${txt}</b>${tip?`<span class="muted">${tip}</span>`:''}</span></label><textarea data-c="${id}" rows="1" placeholder="Comentarios (opcional)"></textarea></div>`).join('')).join('');
+  :`<div class="card" id="k_${id}"><label class="item"><input type="checkbox" data-k="${id}"><span><b>${txt}</b>${tip?`<span class="muted">${tip}</span>`:''}</span></label><textarea data-c="${id}" rows="1" placeholder="¿Qué falló? (déjalo vacío si todo bien)"></textarea></div>`).join('')).join('');
 document.querySelectorAll('[data-k]').forEach(x=>{x.checked=!!D['k_'+x.dataset.k];x.onchange=()=>{D['k_'+x.dataset.k]=x.checked;save()}});
 document.querySelectorAll('[data-c]').forEach(x=>{x.value=D['c_'+x.dataset.c]||'';x.oninput=()=>{D['c_'+x.dataset.c]=x.value;save()}});
 ['negocio','persona'].forEach(id=>{const x=document.getElementById(id);x.value=D[id]||'';x.oninput=()=>{D[id]=x.value;save()}});
@@ -77,7 +75,7 @@ function prog(){const k=[...document.querySelectorAll('[data-k]')],n=k.filter(x=
 prog();
 function resumen(){let t=`*Prueba de Rolmo*\nNegocio: ${D.negocio||'-'}\nLlenó: ${D.persona||'-'}\n`;
   SECC.forEach(([s,its])=>{t+=`\n*${s}*\n`;its.forEach(([id,txt,,ab])=>{const c=(D['c_'+id]||'').trim();
-    t+=ab?`• ${txt}\n  ${c||'-'}\n`:`${D['k_'+id]?'✅':'⬜'} ${txt}${c?`\n  ${c}`:''}\n`})});return t}
+    t+=ab?`• ${txt}\n  ${c||'-'}\n`:`${D['k_'+id]?'✅':'⬜'} ${txt}${c?`\n  ❗ ${c}`:''}\n`})});return t}
 document.getElementById('bWa').onclick=()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(resumen()),'_blank');
 document.getElementById('bImp').onclick=()=>window.print();
 </script>
