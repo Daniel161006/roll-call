@@ -20,6 +20,7 @@ header img{height:36px;max-width:90px;object-fit:contain}
 header b{display:block;font-size:16px}header small{color:var(--mu)}
 main{max-width:520px;margin:0 auto;padding:18px}
 .muted{color:var(--mu);font-size:15px}
+a{color:#93c5fd}
 </style>
 </head>
 <body>
@@ -38,13 +39,21 @@ main{max-width:520px;margin:0 auto;padding:18px}
 .hor{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
 .hor li{display:flex;justify-content:space-between;gap:10px;background:var(--pn);border-radius:12px;padding:10px 14px}
 .hor li.hoy{outline:2px solid var(--c1)}.hor li .d{}.hor li .x{font-weight:700;font-variant-numeric:tabular-nums}.hor li.des .x{color:var(--mu);font-weight:600}.hor li.cambio .x::after{content:" ●";color:#fbbf24;font-size:12px}
+.pasos{display:flex;margin:6px 0 16px}
+.pasos div{flex:1;text-align:center;position:relative;font-size:12px;color:var(--mu)}
+.pasos div::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:3px;background:#3A4452}.pasos div:first-child::before{display:none}
+.pasos i{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--bg);border:3px solid #3A4452;font-style:normal;font-weight:800}
+.pasos .hecho i{background:var(--ok);border-color:var(--ok);color:#fff}.pasos .hecho::before,.pasos .ahora::before{background:var(--ok)}
+.pasos .ahora i{border-color:var(--c1);color:#fff}.pasos .ahora{color:#fff;font-weight:700}
 .pend{background:#b4530933;color:#fde68a;border-radius:12px;padding:10px 14px;margin-top:6px}
 </style>
 <section id="vCarga"><p class="muted" id="cargaTxt">Cargando…</p></section>
 
 <section id="vInicio" class="hide">
   <h1 id="saludo">Hola</h1>
+  <div class="pasos hide" id="pasos"></div>
   <div class="ult" id="ult">Aún no tienes registros.</div>
+  <div id="instalar" class="aviso" style="margin-top:14px"><h3>Instálala como app</h3><p id="instTxt">Así solo la abres desde tu pantalla de inicio y checas, sin buscar el link.</p><button id="bInstalar" class="hide">Instalar app</button></div>
   <div id="cardCara" class="aviso hide"></div>
   <div id="botones">
   <button class="big in" id="bIn">Checar<small></small></button>
@@ -55,7 +64,7 @@ main{max-width:520px;margin:0 auto;padding:18px}
   <h2 class="sec">Mi horario</h2>
   <ul class="hor" id="horario"></ul>
   <p class="muted" style="margin-top:-6px"><span style="color:#fbbf24">●</span> Horario distinto al normal</p>
-  <div id="instalar" class="aviso" style="margin-top:14px"><h3>Instálala como app</h3><p id="instTxt">Así solo la abres desde tu pantalla de inicio y checas, sin buscar el link.</p><button id="bInstalar" class="hide">Instalar app</button></div>
+
 </section>
 
 <style>
@@ -117,7 +126,7 @@ function pintar(){if(!P)return;$('hEmp').textContent=P.empresa?.nombre||'Checar 
   if(P.empresa?.logo){$('logo').src=P.empresa.logo;$('logo').classList.remove('hide')}
   if(P.empresa?.c1)document.documentElement.style.setProperty('--c1',P.empresa.c1);
   $('saludo').textContent='Hola, '+P.empleado.nom.split(' ')[0];
-  botonesTipo();const u=P.ultimo;$('ult').textContent=u?`Tu último registro: ${u.tipo} a las ${hm(u.ts)} del ${new Date(u.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}`:'Aún no tienes registros.';
+  botonesTipo();pasosUI();$('ult').classList.toggle('hide',P.cara===false&&!P.ultimo);const u=P.ultimo;$('ult').textContent=u?`Tu último registro: ${u.tipo} a las ${hm(u.ts)} del ${new Date(u.ts).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}`:'Aún no tienes registros.';
   $('zonaTxt').textContent=P.modo==='zona'?`Solo puedes checar en: ${(P.zonas||[]).map(z=>z.nombre).join(', ')||'(tu encargado aún no registra lugares)'}`:'Se guardará tu ubicación al checar.';
   const hoy=P.horario&&P.horario[0]&&P.horario[0].f;
   $('horario').innerHTML=(P.horario||[]).map(h=>{const [y,mo,d]=h.f.split('-').map(Number),dt=new Date(y,mo-1,d);
@@ -145,6 +154,12 @@ async function cargar(){
   if(esApp&&!cargar.auto&&P.modo!=='consulta'&&P.cara!==false){cargar.auto=true;checar(sigTipo())}}
 const esApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let instEv=null;const esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function pasosUI(){const el=$('pasos');if(!P||P.modo==='consulta'){el.classList.add('hide');return}
+  const cara=P.cara!==false,pend=!cara&&!!P.pendiente,listo=cara;
+  const S=[['Instala la app',esApp],['Registra tu cara',cara||pend],['Tu jefe la aprueba',cara],['¡A checar!',listo&&esApp]];
+  if(S.every(x=>x[1])){el.classList.add('hide');return}
+  const cur=S.findIndex(x=>!x[1]);el.classList.remove('hide');
+  el.innerHTML=S.map((x,i)=>`<div class="${x[1]?'hecho':i===cur?'ahora':''}"><i>${x[1]?'✓':i+1}</i>${x[0]}</div>`).join('')}
 function instUI(){if(esApp){$('instalar').classList.add('hide');return}
   if(instEv){$('bInstalar').classList.remove('hide');$('instTxt').textContent='Así solo la abres desde tu pantalla de inicio y checas, sin buscar el link.'}
   else if(esIOS)$('instTxt').innerHTML='En Safari toca el botón <b>Compartir</b> (el cuadro con flecha) y luego <b>«Agregar a inicio»</b>. La primera vez que la abras, pega tu link.';

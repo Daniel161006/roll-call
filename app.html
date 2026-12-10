@@ -181,6 +181,19 @@ td.n{text-align:right;white-space:nowrap}
 <style>
 .sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .sub button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+details.mas>summary,details.avz>summary{cursor:pointer;font-weight:700;color:var(--mu);padding:10px 0}
+details.avz>summary{font-size:18px;padding:16px 0 10px}
+.epasos{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.epasos span{flex:1 1 140px;padding:8px 10px;border-radius:10px;background:#fff;font-weight:700;font-size:14px;color:var(--mu);border:2px solid transparent}
+.epasos span.ahora{border-color:var(--blue);color:var(--ink)}.epasos span.hecho{color:#15803d}.epasos span.hecho::before{content:"✓ "}
+.guia{background:var(--pale);border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.guia .gtop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}.guia .gtop b{font-size:18px}
+.glinea{display:flex;align-items:flex-start;gap:0;margin-bottom:14px}
+.gp{flex:1;text-align:center;position:relative;font-size:13px;color:var(--mu);cursor:pointer;background:none;border:0;padding:0;min-height:0}
+.gp::before{content:"";position:absolute;top:16px;left:-50%;width:100%;height:3px;background:#d0d5dd;z-index:0}.gp:first-child::before{display:none}
+.gp i{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:#fff;border:3px solid #d0d5dd;font-style:normal;font-weight:800;color:var(--mu)}
+.gp.hecho i{background:#16a34a;border-color:#16a34a;color:#fff}.gp.hecho::before,.gp.ahora::before{background:#16a34a}
+.gp.ahora i{border-color:var(--blue);color:var(--blue)}.gp.ahora{color:var(--ink);font-weight:700}
+.gahora{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:12px;padding:12px 14px}.gahora p{margin:0;flex:1 1 220px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--pale);border-radius:12px;padding:12px 14px}
 .kpi b{display:block;font-family:var(--fd),Inter,system-ui,sans-serif;font-size:30px;color:var(--blue)}
@@ -195,6 +208,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
     <button data-s="ayu">Ayuda</button>
     <button id="btnLock" style="margin-left:auto">Cerrar sesión</button>
   </div>
+  <div id="guia" class="guia hide"></div>
   <div class="warnbar hide" id="bakWarn"><span id="bakTxt">No has descargado un respaldo en más de 7 días.</span><button id="bakNow">Descargar respaldo ahora</button></div>
 
   <div id="sEmp">
@@ -237,8 +251,8 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
 
   <div id="sAyu" class="hide">
     <div class="card ayuda">
-      <h3>Guía rápida</h3>
-      <details open><summary>¿Cómo checan los trabajadores?</summary><p>Tocan <b>Entrada</b> o <b>Salida</b>, ponen la cara en el óvalo y parpadean (o voltean la cabeza y regresan). Sale una pantalla de color con su nombre y la hora. Si está activada la huella, también pueden poner el dedo en el lector.</p></details>
+      <div class="row" style="align-items:center"><h3>Guía rápida</h3><button id="gVer" style="flex:0 0 auto">Ver primeros pasos</button></div>
+      <details open><summary>¿Cómo checan los trabajadores?</summary><p>Ponen la cara en el óvalo y parpadean (o voltean la cabeza y regresan). El sistema sabe solo si es entrada o salida. Sale una pantalla de color con su nombre y la hora. Si está activada la huella, también pueden poner el dedo en el lector.</p></details>
       <details><summary>No reconoce a alguien</summary><p>Que se quite la gorra o los lentes oscuros, baje el cubrebocas un momento y mire de frente con buena luz. Si sigue fallando, entra a Empleados → Editar → <b>Registrar cara</b> otra vez, y agrega <b>variantes</b> si usa cubrebocas, lentes o gorra. Mientras tanto, regístrale la checada con <b>+ Registro manual</b> en Reportes.</p></details>
       <details><summary>Alguien olvidó checar o se equivocó</summary><p>En Reportes puedes <b>Editar</b> o <b>Anular</b> un registro, o agregar uno manual. Siempre pide el motivo y guarda el historial: por ley los registros no se borran.</p></details>
       <details><summary>Se fue la luz, el internet o se reinició el equipo</summary><p>No pasa nada: todo se guarda en el equipo y no necesita internet. Al volver a abrir el archivo, el checador arranca solo. Si la cámara se desconecta, se reconecta sola.</p></details>
@@ -249,10 +263,28 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
     </div>
   </div>
   <div id="sCfg" class="hide">
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="margin-bottom:12px">Lo básico</h3>
+      <label>Nombre de tu negocio<input id="cName" placeholder="Ej. Ferretería López"></label>
+      <label>Logo (opcional)<input type="file" id="cLogo" accept="image/*" style="padding-top:9px"></label>
+      <div class="row" style="align-items:center;margin-bottom:12px"><img id="cLogoPrev" alt="" style="max-height:60px;max-width:160px;object-fit:contain;flex:0 0 auto;background:var(--c2);padding:6px;border-radius:8px" class="hide"><button id="cLogoDel" class="dan hide" style="flex:0 0 auto">Quitar logo</button></div>
+      <label>Contraseña de administrador (de 4 a 8 números)<input id="cAdm" inputmode="numeric" maxlength="8"></label>
+      <p class="muted" style="margin:-6px 0 12px">Es la que pides para entrar a este panel desde el checador. Cámbiala si sigue siendo 1234.</p>
+      <button class="pri" id="cBasicSave">Guardar</button>
+    </div>
+    <div class="card" style="margin-bottom:14px" id="cuentaCard">
+      <h3 style="margin-bottom:6px">Tu cuenta</h3>
+      <p class="muted" id="ctEmpresa"></p>
+      <div class="row" style="align-items:center"><div><b id="ctEstado"></b><div class="muted" id="ctCobro"></div></div><button class="pri" id="ctPagar" style="flex:0 0 auto">Pagar con Mercado Pago</button></div>
+      <p style="margin:6px 0 0"><button id="ctCancel" class="dan hide" style="flex:0 0 auto">Cancelar mi suscripción</button></p>
+      <p class="muted" id="ctSync"></p>
+      <p class="muted" style="font-size:14px">¿Dudas o algún problema? <a href="https://wa.me/523141640508" target="_blank" rel="noopener">WhatsApp 314 164 0508</a> · <a href="mailto:rperalta.daniel16@gmail.com">rperalta.daniel16@gmail.com</a><br><a href="terminos.html" target="_blank">Términos y condiciones</a> · <a href="privacidad.html" target="_blank">Aviso de privacidad</a> · <a href="#" id="ctAviso">Imprimir aviso y formato de consentimiento para tus trabajadores</a></p>
+      <div class="row"><button id="ctSyncNow" style="flex:0 0 auto">Sincronizar ahora</button><button id="ctPass" style="flex:0 0 auto">Cambiar contraseña</button><button id="ctSalir" class="dan" style="flex:0 0 auto">Cerrar sesión de la cuenta</button></div>
+    </div>
+    <details class="avz" id="cAvz"><summary>Opciones avanzadas (no necesitas moverles)</summary>
     <div class="row" style="align-items:start">
       <div class="card">
         <h3 style="margin-bottom:12px">General</h3>
-        <label>Contraseña de administrador (solo números)<input id="cAdm" inputmode="numeric" maxlength="8"></label>
         <label>Jornada máxima semanal (horas)<input id="cJor" type="number" min="1" max="72"></label>
         <p class="muted" style="margin:-6px 0 12px">Por ley baja cada año: 46 h en 2027, 44 en 2028, 42 en 2029 y 40 en 2030. Si lo dejas vacío se ajusta solo.</p>
         <label>Minutos de tolerancia antes de marcar retardo<input id="cTol" type="number" min="0"></label>
@@ -265,9 +297,6 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <div class="card">
         <h3 style="margin-bottom:12px">Imagen de la empresa</h3>
         <label>Estilo<select id="cTema"><option value="neutro">Neutro (para cualquier empresa)</option><option value="militar">Militar / camuflaje</option></select></label>
-        <label>Nombre que aparece arriba<input id="cName" placeholder="Ej. Ferretería López"></label>
-        <label>Logo (PNG con fondo transparente se ve mejor)<input type="file" id="cLogo" accept="image/*" style="padding-top:9px"></label>
-        <div class="row" style="align-items:center;margin-bottom:12px"><img id="cLogoPrev" alt="" style="max-height:60px;max-width:160px;object-fit:contain;flex:0 0 auto;background:var(--c2);padding:6px;border-radius:8px" class="hide"><button id="cLogoDel" class="dan hide" style="flex:0 0 auto">Quitar logo</button></div>
         <div class="row">
           <label>Color principal<input type="color" id="cC1" style="padding:4px"></label>
           <label>Fondo<input type="color" id="cC2" style="padding:4px"></label>
@@ -299,15 +328,6 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <ul id="diagOut" class="diag"><li class="muted">Toca «Revisar ahora» para comprobar cámara, reconocimiento, espacio, respaldos y empleados.</li></ul>
       <label style="margin-top:10px">Borrar las fotos de evidencia después de (días)<input id="cFotoDias" type="number" min="7" style="max-width:200px"></label>
     </div>
-    <div class="card" style="margin-top:14px" id="cuentaCard">
-      <h3 style="margin-bottom:6px">Tu cuenta</h3>
-      <p class="muted" id="ctEmpresa"></p>
-      <div class="row" style="align-items:center"><div><b id="ctEstado"></b><div class="muted" id="ctCobro"></div></div><button class="pri" id="ctPagar" style="flex:0 0 auto">Pagar con Mercado Pago</button></div>
-      <p style="margin:6px 0 0"><button id="ctCancel" class="dan hide" style="flex:0 0 auto">Cancelar mi suscripción</button></p>
-      <p class="muted" id="ctSync"></p>
-      <p class="muted" style="font-size:14px">¿Dudas o algún problema? <a href="https://wa.me/523141640508" target="_blank" rel="noopener">WhatsApp 314 164 0508</a> · <a href="mailto:rperalta.daniel16@gmail.com">rperalta.daniel16@gmail.com</a><br><a href="terminos.html" target="_blank">Términos y condiciones</a> · <a href="privacidad.html" target="_blank">Aviso de privacidad</a> · <a href="#" id="ctAviso">Imprimir aviso y formato de consentimiento para tus trabajadores</a></p>
-      <div class="row"><button id="ctSyncNow" style="flex:0 0 auto">Sincronizar ahora</button><button id="ctPass" style="flex:0 0 auto">Cambiar contraseña</button><button id="ctSalir" class="dan" style="flex:0 0 auto">Cerrar sesión de la cuenta</button></div>
-    </div>
     <div class="card" style="margin-top:14px">
       <h3 style="margin-bottom:6px">Lugares de trabajo (para checar en campo)</h3>
       <p class="muted">Los trabajadores de campo checan desde su celular con su cara y su ubicación. Si a un trabajador le pones «Solo en los lugares de trabajo», el sistema no le deja checar fuera de estos lugares.</p>
@@ -317,6 +337,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <div class="row"><button id="zAqui" style="flex:0 0 auto">Usar mi ubicación actual</button><button class="pri" id="zAdd" style="flex:0 0 auto">Agregar lugar</button></div>
       <p class="muted">Tip: en Google Maps deja presionado el lugar, copia las coordenadas (por ejemplo «20.6736, -103.344») y pégalas en Latitud.</p>
     </div>
+    </details>
   </div>
 </section>
 
@@ -332,32 +353,39 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
 <div class="modal hide" id="mEmp"><div class="card">
   <h2 style="font-size:24px;margin-bottom:14px" id="empTitle">Empleado</h2>
   <div id="ePend" class="hide"></div>
-  <label>Número de empleado<input id="eNum"></label>
-  <label>Nombre completo<input id="eNom"></label>
-  <label>Puesto<input id="ePue"></label>
+  <label>Nombre completo<input id="eNom" placeholder="Ej. Juan Pérez"></label>
   <div class="row"><label>Hora de entrada<input id="eIn" type="time" value="09:00"></label><label>Hora de salida<input id="eOut" type="time" value="18:00"></label></div>
-  <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input id="eCon" type="checkbox" style="width:22px;min-height:22px;margin:0"> Ya dio su consentimiento para usar su cara (firmó el formato impreso o aceptó en pantalla)</label>
-  <div id="eConRow" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><button id="eConPant" type="button">Que el trabajador acepte en pantalla</button><span id="eConInfo" class="muted" style="font-size:14px"></span></div>
   <div class="card" style="background:var(--pale);border:0;margin-bottom:12px">
+    <div class="epasos"><span id="ePaso1">1 · Acepta el aviso</span><span id="ePaso2">2 · Registra su cara</span></div>
+    <div id="eConRow" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><span id="eConInfo" class="muted" style="font-size:14px"></span></div>
     <div class="cam" style="aspect-ratio:4/3;margin-bottom:10px"><video id="eVid" autoplay muted playsinline></video></div>
     <p id="eFaceMsg" style="margin:0 0 10px;font-weight:600">Sin cara registrada.</p>
     <div class="row"><button id="btnFace" class="pri">Registrar cara</button><button id="btnFaceVar" class="hide">+ Variantes (cubrebocas, lentes, gorra)</button></div>
-    <p class="muted" style="margin:8px 0 0">Te pediremos mirar de frente, sonreír y girar un poco la cara, para reconocerte en cualquier situación.</p>
+    <p class="muted" style="margin:8px 0 0">Primero el trabajador acepta el aviso de privacidad en pantalla; luego mira de frente, sonríe y gira un poco la cara.</p>
   </div>
   <div class="card fpOnly hide" style="background:var(--pale);border:0;margin-bottom:12px">
     <p id="eFpMsg" style="margin:0 0 10px;font-weight:600">Sin huella registrada.</p>
     <button id="btnFp" class="pri">Registrar huella</button>
   </div>
   <div class="card" style="background:var(--pale);border:0;margin-bottom:12px">
-    <label style="display:flex;gap:10px;align-items:center;color:var(--ink);margin:0"><input id="eCampo" type="checkbox" style="width:22px;min-height:22px;margin:0"> Enlace para su celular: ve su horario y, si trabaja en campo, checa desde ahí</label>
+    <label style="display:flex;gap:10px;align-items:center;color:var(--ink);margin:0"><input id="eCampo" type="checkbox" style="width:22px;min-height:22px;margin:0"> Trabaja fuera: checa desde su celular</label>
     <div id="eCampoOpts" class="hide" style="margin-top:12px">
-      <label>¿Qué puede hacer con su celular?<select id="eCampoModo"><option value="consulta">Solo ver su horario (checa en la tablet)</option><option value="libre">Checar en cualquier lugar (se guarda su ubicación)</option><option value="zona">Checar solo en los lugares de trabajo registrados</option></select></label>
-      <label id="eEnrolarL" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input id="eEnrolar" type="checkbox" style="width:22px;min-height:22px;margin:2px 0 0"> <span>Puede registrar su cara desde el celular. Tú la apruebas viendo su foto y desde dónde la registró.</span></label>
+      <p class="muted" style="margin:0 0 10px">Crea su enlace y mándaselo por WhatsApp. Él instala la app, registra su cara y tú la apruebas.</p>
       <button id="eLink" class="pri">Crear enlace para su celular</button>
       <div id="eLinkOut" style="margin-top:10px"></div>
+      <details class="mas" style="margin-top:10px"><summary>Opciones del celular</summary>
+        <label>¿Qué puede hacer con su celular?<select id="eCampoModo"><option value="consulta">Solo ver su horario (checa en la tablet)</option><option value="libre">Checar en cualquier lugar (se guarda su ubicación)</option><option value="zona">Checar solo en los lugares de trabajo registrados</option></select></label>
+        <label id="eEnrolarL" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input id="eEnrolar" type="checkbox" style="width:22px;min-height:22px;margin:2px 0 0"> <span>Puede registrar su cara desde el celular. Tú la apruebas viendo su foto y desde dónde la registró.</span></label>
+      </details>
     </div>
   </div>
-  <button id="ePrint" style="margin-bottom:12px">Imprimir aviso y formato de consentimiento</button>
+  <details class="mas" style="margin-bottom:12px"><summary>Más opciones</summary>
+    <label>Número de empleado (opcional)<input id="eNum"></label>
+    <label>Puesto (opcional)<input id="ePue"></label>
+    <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input id="eCon" type="checkbox" style="width:22px;min-height:22px;margin:0"> Ya firmó el formato impreso de consentimiento</label>
+    <button id="eConPant" type="button" style="margin-bottom:10px">Que acepte el aviso en pantalla</button>
+    <button id="ePrint" style="margin-bottom:6px">Imprimir aviso y formato de consentimiento</button>
+  </details>
   <div class="row"><button id="eDel" class="dan">Dar de baja</button><button id="eCancel">Cancelar</button><button class="pri" id="eSave">Guardar</button></div>
 </div></div>
 
@@ -389,11 +417,13 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
 </div></div>
 <div class="modal hide" id="mWelcome"><div class="card">
   <h2 style="font-size:26px;margin-bottom:8px">Bienvenido a tu checador</h2>
-  <p>Vamos a dejarlo listo en 3 pasos:</p>
+  <p>Lo dejamos listo en 5 pasos cortos. Arriba del panel verás una línea que te dice qué sigue:</p>
   <ol style="line-height:1.8;margin:0 0 14px;padding-left:22px">
-    <li>Escribe el nombre de tu empresa y, si quieres, sube tu logo.</li>
-    <li>Cambia la contraseña de administrador (la inicial es <b>1234</b>).</li>
-    <li>Da de alta a tus empleados y registra su cara. Imprime su formato de consentimiento para que lo firmen.</li>
+    <li>Nombre de tu negocio.</li>
+    <li>Tu contraseña del panel.</li>
+    <li>Tus empleados (nombre y horario).</li>
+    <li>Su cara (con su aceptación del aviso de privacidad).</li>
+    <li>Una checada de prueba.</li>
   </ol>
   <p class="muted">Usa Chrome o Edge en una computadora o tablet con Windows, con la cámara frente a la entrada.</p>
   <div class="row"><button id="wLater">Después</button><button class="pri" id="wGo">Empezar ahora</button></div>
@@ -419,6 +449,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
   <p class="muted" style="font-size:14px"><a href="privacidad.html" target="_blank">Aviso de privacidad completo</a></p>
   <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);margin:10px 0"><input id="cnOk" type="checkbox" style="width:24px;min-height:24px;margin:2px 0 0"> <span id="cnLbl"></span></label>
   <div class="row"><button id="cnCancel">Cancelar</button><button class="pri" id="cnAcepto" disabled>Acepto</button></div>
+  <p style="margin:10px 0 0;text-align:center"><a href="#" id="cnPapel">Ya firmó el formato en papel</a></p>
 </div></div>
 <div class="modal hide" id="mTarjeta" style="z-index:60;background:#0d1020e6"><div class="card">
   <h2 id="tjTit" style="font-size:26px;margin-bottom:10px">Empieza tus 14 días gratis</h2>
@@ -748,7 +779,23 @@ document.querySelectorAll('.sub [data-s]').forEach(b=>b.onclick=()=>{if(b.datase
 
 /* ---------- Empleados ---------- */
 let editing=null,tmpDesc=null,tmpFoto=null,tmpFp=null,tmpCon=null;
-function renderEmp(){const q=$('empQ').value.toLowerCase();
+function irA(t){document.querySelector('.sub [data-s='+t+']').click()}
+function renderGuia(){const g=$('guia');if(!g)return;
+  const P=[
+    {t:'Tu negocio',ok:!!(cfg.name||'').trim(),d:'Escribe el nombre de tu negocio (y tu logo, si quieres).',b:'Escribir nombre',f:()=>{irA('cfg');setTimeout(()=>$('cName').focus(),80)}},
+    {t:'Contraseña',ok:String(cfg.adm)!=='1234',d:'Cambia la contraseña del panel (la inicial es 1234) para que nadie más entre.',b:'Cambiar contraseña',f:()=>{irA('cfg');setTimeout(()=>{$('cAdm').focus();$('cAdm').select()},80)}},
+    {t:'Empleados',ok:emps.some(e=>e.act),d:'Da de alta a tu primer empleado: solo su nombre y su horario.',b:'Agregar empleado',f:()=>{irA('emp');openEmp(null)}},
+    {t:'Caras',ok:emps.some(e=>e.act&&e.desc),d:'Que el empleado acepte el aviso en pantalla y registra su cara. Si trabaja fuera, mándale su enlace para que la registre desde su celular.',b:'Registrar cara',f:()=>{irA('emp');openEmp(emps.find(e=>e.act&&!e.desc)||emps.find(e=>e.act))}},
+    {t:'Primera checada',ok:recs.length>0,d:'Ve al checador y haz una prueba: pon tu cara o la de tu empleado.',b:'Ir al checador',f:()=>$('tabK').click()}];
+  const n=P.filter(p=>p.ok).length,cur=P.findIndex(p=>!p.ok);
+  if(cur<0||cfg.guiaOff){g.classList.add('hide');return}
+  g.classList.remove('hide');
+  g.innerHTML=`<div class="gtop"><b>Primeros pasos · ${n} de ${P.length}</b><button id="gOcultar" style="flex:0 0 auto;min-height:36px;font-size:14px">Ocultar</button></div>
+  <div class="glinea">${P.map((p,i)=>`<button class="gp ${p.ok?'hecho':i===cur?'ahora':''}" data-g="${i}"><i>${p.ok?'✓':i+1}</i>${p.t}</button>`).join('')}</div>
+  <div class="gahora"><p><b>Paso ${cur+1}:</b> ${P[cur].d}</p><button class="pri" id="gHacer" style="flex:0 0 auto">${P[cur].b}</button></div>`;
+  $('gHacer').onclick=P[cur].f;g.querySelectorAll('.gp').forEach(b=>b.onclick=()=>P[+b.dataset.g].f());
+  $('gOcultar').onclick=()=>{cfg.guiaOff=true;saveCfg().catch(()=>{});g.classList.add('hide');toast('Puedes volver a verla en Ayuda')}}
+function renderEmp(){renderGuia();const q=$('empQ').value.toLowerCase();
   const np=Object.keys(PEND).filter(id=>emps.some(e=>e.id===id&&e.act));$('pendBar').classList.toggle('hide',!np.length);
   if(np.length)$('pendBar').innerHTML=`<span>${np.length===1?'Hay 1 cara registrada desde el celular':'Hay '+np.length+' caras registradas desde el celular'} esperando tu aprobación: ${np.map(id=>esc(emps.find(e=>e.id===id).nom)).join(', ')}.</span><button data-ed="${esc(np[0])}">Revisar</button>`;
   $('empTb').innerHTML=emps.filter(e=>(e.nom+' '+e.num+' '+e.pue).toLowerCase().includes(q)).sort((a,b)=>a.nom.localeCompare(b.nom)).map(e=>`<tr>
@@ -766,7 +813,7 @@ async function openEmp(e){editing=e;$('eCampo').checked=!!e?.campo?.on;$('eCampo
   $('eNum').value=e?.num||'';$('eNom').value=e?.nom||'';$('ePue').value=e?.pue||'';
   $('eIn').value=e?.hin||'09:00';$('eOut').value=e?.hout||'18:00';$('eCon').checked=!!e?.con;conInfoUI();
   $('eDel').classList.toggle('hide',!e);
-  $('eFaceMsg').textContent=tmpDesc?'Cara registrada ✓ (puedes volver a registrarla)':'Sin cara registrada.';
+  $('eFaceMsg').textContent=tmpDesc?'Cara registrada ✓ (puedes volver a registrarla)':'Sin cara registrada.';ePasosUI();
   $('mEmp').classList.remove('hide');
   try{await startCam();$('eVid').srcObject=stream;await loadModels()}catch(err){$('eFaceMsg').textContent='No se pudo abrir la cámara.'}}
 function imprimirConsent(nom0){const nom=nom0||'______________________________',emp=cfg.name||'______________________________',hoy=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
@@ -785,16 +832,20 @@ function imprimirConsent(nom0){const nom=nom0||'______________________________',
 <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close()}
 $('ePrint').onclick=()=>imprimirConsent($('eNom').value.trim());
 $('eCancel').onclick=()=>$('mEmp').classList.add('hide');
-function conInfoUI(){const i=tmpCon;$('eConInfo').textContent=i?`Aceptó ${i.via==='pantalla'?'en pantalla':i.via==='celular'?'desde su celular':'por escrito'} el ${new Date(i.ts).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}.`:''}
+function ePasosUI(){const c=$('eCon').checked,f=!!tmpDesc;$('ePaso1').className=c?'hecho':'ahora';$('ePaso2').className=f?'hecho':c?'ahora':'';$('btnFace').textContent=c?(f?'Volver a registrar cara':'Registrar cara'):'Empezar: aceptar aviso y registrar cara'}
+function conInfoUI(){ePasosUI();const i=tmpCon;$('eConInfo').textContent=i?`Aceptó ${i.via==='pantalla'?'en pantalla':i.via==='celular'?'desde su celular':'por escrito'} el ${new Date(i.ts).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}.`:''}
 $('eCon').onchange=()=>{if($('eCon').checked&&!tmpCon)tmpCon={ts:Date.now(),via:'firma impresa',v:'1'};if(!$('eCon').checked)tmpCon=null;conInfoUI()};
-$('eConPant').onclick=()=>{const nom=$('eNom').value.trim();if(!nom)return msg('Primero escribe el nombre del trabajador.');
+$('eConPant').onclick=()=>{const nom=$('eNom').value.trim();if(!nom){caraTrasAviso=false;return msg('Primero escribe el nombre del trabajador.')}
   const emp=cfg.name||EMP?.nombre||'La empresa';
   $('cnTxt').textContent=`${emp} usará un sistema electrónico para registrar tus entradas y salidas. Para eso guardará una representación numérica de tu cara${fpOn()?' y de tu huella digital':''} (datos biométricos, que son datos sensibles), una foto de evidencia en cada registro, tu nombre, horario y horas, y tu ubicación si checas desde tu celular. Solo se usan para registrar tu asistencia y cumplir la ley laboral. Puedes pedir acceso, corrección, cancelación u oposición, y retirar este consentimiento cuando quieras. Si no aceptas, la empresa debe ofrecerte otra forma de registrar tu asistencia.`;
   $('cnLbl').textContent=`Yo, ${nom}, leí el aviso de privacidad y doy mi consentimiento expreso para el uso de mis datos biométricos para registrar mi asistencia.`;
   $('cnOk').checked=false;$('cnAcepto').disabled=true;$('mConsent').classList.remove('hide')};
 $('cnOk').onchange=()=>{$('cnAcepto').disabled=!$('cnOk').checked};
-$('cnCancel').onclick=()=>$('mConsent').classList.add('hide');
-$('cnAcepto').onclick=()=>{tmpCon={ts:Date.now(),via:'pantalla',v:'1'};$('eCon').checked=true;conInfoUI();$('mConsent').classList.add('hide');toast('Consentimiento guardado ✓')};
+$('cnCancel').onclick=()=>{caraTrasAviso=false;$('mConsent').classList.add('hide')};
+$('cnAcepto').onclick=()=>{tmpCon={ts:Date.now(),via:'pantalla',v:'1'};$('eCon').checked=true;conInfoUI();$('mConsent').classList.add('hide');toast('Consentimiento guardado ✓');if(caraTrasAviso){caraTrasAviso=false;setTimeout(()=>$('btnFace').click(),300)}};
+$('cnPapel').onclick=ev=>{ev.preventDefault();tmpCon={ts:Date.now(),via:'firma impresa',v:'1'};$('eCon').checked=true;conInfoUI();$('mConsent').classList.add('hide');if(caraTrasAviso){caraTrasAviso=false;setTimeout(()=>$('btnFace').click(),300)}};
+let caraTrasAviso=false;
+$('btnFace').addEventListener('click',ev=>{if(!$('eCon').checked){ev.stopImmediatePropagation();caraTrasAviso=true;$('eConPant').click()}},true);
 async function capturar(n,pasos,base){const v=$('eVid'),got=[];let foto=null,tries=0;
   while(got.length<n&&tries<n*12){tries++;if(!v.videoWidth){await new Promise(r=>setTimeout(r,300));continue}const p=pasos[Math.min(pasos.length-1,Math.floor(got.length*pasos.length/n))];
     $('eFaceMsg').textContent=`${p}… ${got.length}/${n}`;
@@ -811,7 +862,7 @@ $('btnFace').onclick=async()=>{
   if(r.got.length<6){$('eFaceMsg').textContent='No se vio bien la cara. Busca buena luz e intenta otra vez.';return}
   const dup=best(r.got[0],editing?.id);
   if(dup.e||dup.amb){$('eFaceMsg').textContent=dup.e?`Esta cara se parece a ${dup.e.nom}. No se guardó.`:'Esta cara se parece a otro empleado ya registrado. No se guardó.';return}
-  tmpDesc=r.got;tmpFoto=r.foto;if(editing)editing.recent=[];$('eFaceMsg').textContent='Cara registrada ✓ Si a veces usa cubrebocas, lentes o gorra, agrega variantes.';$('btnFaceVar').classList.remove('hide');beep()};
+  tmpDesc=r.got;tmpFoto=r.foto;if(editing)editing.recent=[];ePasosUI();$('eFaceMsg').textContent='Cara registrada ✓ Si a veces usa cubrebocas, lentes o gorra, agrega variantes.';$('btnFaceVar').classList.remove('hide');beep()};
 $('btnFaceVar').onclick=async()=>{if(!tmpDesc)return;$('btnFaceVar').disabled=true;let r;
   try{r=await capturar(4,['Ponte el cubrebocas, lentes o gorra que usas y mira de frente','Ahora gira un poco la cara'],tmpDesc)}catch(e){r={got:[]}}
   $('btnFaceVar').disabled=false;
@@ -826,7 +877,7 @@ $('btnFp').onclick=async()=>{const b=$('btnFp');b.disabled=true;
     if(dup){$('eFpMsg').textContent=`Esta huella se parece a la de ${dup.e.nom}. No se guardó.`;return}
     tmpFp=[a.TemplateBase64,c.TemplateBase64];$('eFpMsg').textContent='Huella registrada ✓';beep()}
   catch(e){$('eFpMsg').textContent=e.message}finally{b.disabled=false}};
-$('eSave').onclick=async()=>{
+async function saveEmp(cerrar=true){
   const nom=$('eNom').value.trim();
   if(!nom)return msg('Falta el nombre.');
   const porCel=$('eCampo').checked&&$('eEnrolar').checked&&$('eCampoModo').value!=='consulta';
@@ -835,7 +886,8 @@ $('eSave').onclick=async()=>{
   if(!tmpDesc&&!(fpOn()&&tmpFp)&&!porCel)return msg(fpOn()?'Falta registrar la cara o la huella. Sin ellas no podrá checar.':'Falta registrar la cara. Sin ella no podrá checar.');
   const e={...(editing||{id:uid(),act:true,alta:Date.now()}),num:$('eNum').value.trim(),nom,pue:$('ePue').value.trim(),pin:undefined,hin:$('eIn').value,hout:$('eOut').value,con:$('eCon').checked,conInfo:$('eCon').checked?(tmpCon||editing?.conInfo||{ts:Date.now(),via:'firma impresa',v:'1'}):undefined,desc:tmpDesc,foto:tmpFoto,fp:tmpFp,campo:{on:$('eCampo').checked,modo:$('eCampoModo').value,enrolar:$('eEnrolar').checked},_dirty:true};
   try{await put('emp',e);if(!cfg.setup){cfg.setup=true;saveCfg().catch(()=>{})}}catch(err){return msg('No se pudo guardar el empleado: '+(err&&err.message||err))}
-  emps=emps.filter(x=>x.id!==e.id).concat(e);buildIdx();editing=e;sync();$('mEmp').classList.add('hide');renderEmp();fillEmpSel()};
+  emps=emps.filter(x=>x.id!==e.id).concat(e);buildIdx();editing=e;sync();if(cerrar)$('mEmp').classList.add('hide');renderEmp();fillEmpSel();return true}
+$('eSave').onclick=()=>saveEmp(true);
 $('eDel').onclick=()=>msg(`¿Dar de baja a ${editing.nom}? Sus registros se conservan.`,[['Cancelar'],['Dar de baja',async()=>{editing.act=false;editing.desc=null;editing.recent=[];editing._dirty=true;await put('emp',editing);buildIdx();sync();$('mEmp').classList.add('hide');renderEmp()},'pri']]);
 
 /* ---------- Reportes ---------- */
@@ -953,7 +1005,7 @@ $('mSave').onclick=async()=>{const nota=$('mNota').value.trim();if(!nota)return 
 function fillBrand(){$('cTema').value=cfg.tema||'neutro';$('cName').value=cfg.name||'';['c1','c2','c3','c4'].forEach(k=>$('c'+k.toUpperCase()).value=cfg[k]);
   $('cLogoPrev').classList.toggle('hide',!cfg.logo);$('cLogoDel').classList.toggle('hide',!cfg.logo);if(cfg.logo)$('cLogoPrev').src=cfg.logo}
 ['c1','c2','c3','c4'].forEach(k=>$('c'+k.toUpperCase()).oninput=ev=>{cfg[k]=ev.target.value;applyTheme();saveSoon()});
-$('cName').oninput=()=>{cfg.name=$('cName').value.trim();applyTheme();saveSoon()};
+$('cName').oninput=()=>{cfg.name=$('cName').value.trim();applyTheme();saveSoon();clearTimeout(renderGuia.t);renderGuia.t=setTimeout(renderGuia,800)};
 $('cFotoDias').onchange=()=>{cfg.fotoDias=Math.max(7,+$('cFotoDias').value||90);$('cFotoDias').value=cfg.fotoDias;saveSoon()};
 $('cLogo').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');
   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cfg.logo=c.toDataURL('image/png');applyTheme();fillBrand();saveSoon();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);ev.target.value=''};
@@ -969,6 +1021,7 @@ $('fpTest').onclick=async()=>{readFp();$('fpMsg').textContent='Pon un dedo en el
 function fillCfg(){fillBrand();fillFp();$('cJor').value=cfg.jornada||'';$('cJor').placeholder=String(jornadaLegal(new Date().getFullYear()));$('cFotoDias').value=cfg.fotoDias||90;$('cAdm').value=cfg.adm;$('cTol').value=cfg.tol;$('cCool').value=cfg.cool;$('cModo').value=cfg.modoCheck||'auto';$('cThr').value=String(cfg.thr)}
 async function saveCfg(){await put('cfg',{k:'main',v:cfg});if(typeof pushCfgSoon==='function')pushCfgSoon()}
 let saveT=null;function saveSoon(){clearTimeout(saveT);saveT=setTimeout(()=>saveCfg().then(()=>toast('Cambios guardados ✓',1800)).catch(()=>toast('No se pudieron guardar los cambios')),700)}
+$('cBasicSave').onclick=async()=>{const a=$('cAdm').value.trim();if(!/^\d{4,8}$/.test(a))return msg('La contraseña de administrador debe tener de 4 a 8 números.');cfg.adm=a;await saveCfg();renderGuia();msg('Guardado ✓')};
 $('btnSaveCfg').onclick=async()=>{const a=$('cAdm').value.trim();if(!/^\d{4,8}$/.test(a))return msg('La contraseña de administrador debe tener de 4 a 8 números.');
   cfg.adm=a;cfg.jornada=+$('cJor').value||0;cfg.tol=Math.max(0,+$('cTol').value||0);cfg.cool=Math.max(10,+$('cCool').value||60);cfg.modoCheck=$('cModo').value;cfg.thr=+$('cThr').value;await saveCfg();msg('Ajustes guardados.')};
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,fecha:new Date().toISOString(),emps,recs,cfg})],{type:'application/json'}));a.download=`respaldo_checador_${dKey(new Date())}.json`;document.body.appendChild(a);a.click();a.remove();
@@ -991,9 +1044,10 @@ async function diag(){const out=[];const ok=(b,t,f)=>out.push(`<li><span class="
   if(fpOn()){const sinFp=act.filter(e=>!e.fp);ok(!sinFp.length,'Todos tienen su huella registrada.',`Sin huella registrada: ${sinFp.map(e=>e.nom).join(', ')}`)}
   if(cfg.sbU){const p=recs.filter(r=>!r.sync).length;ok(p===0,'Todo está subido a la nube.',`${p} registro(s) pendientes de subir a la nube.`)}
   $('diagOut').innerHTML=out.join('')}
+$('gVer').onclick=()=>{cfg.guiaOff=false;saveCfg().catch(()=>{});irA('emp');renderGuia();if($('guia').classList.contains('hide'))toast('Ya completaste todos los pasos ✓')};
 $('wLater').onclick=()=>{$('mWelcome').classList.add('hide')};
 $('wGo').onclick=()=>{$('mWelcome').classList.add('hide');cfg.setup=true;saveCfg().catch(()=>{});admin=true;lastAct=Date.now();show('a');renderEmp();renderRep();fillCfg();bakCheck();
-  document.querySelector('.sub [data-s=cfg]').click();setTimeout(()=>$('cName').focus(),100)};
+  renderGuia();document.querySelector('.sub [data-s=cfg]').click();setTimeout(()=>$('cName').focus(),100)};
 $('btnDiag').onclick=()=>diag().catch(e=>toast('No se pudo revisar: '+e.message));
 let lastAct=Date.now();['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{lastAct=Date.now()},true));
 // La administración se cierra sola tras 3 minutos sin uso, para que nadie la deje abierta frente a los empleados
@@ -1134,9 +1188,9 @@ $('zAdd').onclick=()=>{const nombre=$('zNom').value.trim(),lat=parseFloat($('zLa
   cfg.zonas=(cfg.zonas||[]).concat([{nombre,lat,lng,radio}]);saveCfg();renderZonas();$('zNom').value='';$('zLat').value='';$('zLng').value='';toast('Lugar agregado ✓')};
 /* --- Enlace personal para checar desde el celular (campo) --- */
 function campoUI(){$('eCampoOpts').classList.toggle('hide',!$('eCampo').checked);$('eEnrolarL').classList.toggle('hide',$('eCampoModo').value==='consulta')}
-$('eCampo').onchange=campoUI;$('eCampoModo').onchange=campoUI;
+$('eCampo').onchange=()=>{if($('eCampo').checked&&!editing?.campo){$('eCampoModo').value='libre';$('eEnrolar').checked=true}campoUI()};$('eCampoModo').onchange=campoUI;
 $('eLink').onclick=async()=>{const out=$('eLinkOut');
-  if(!editing){out.textContent='Primero guarda al empleado y vuelve a abrirlo.';return}
+  if(!editing){out.textContent='Guardando…';if(!await saveEmp(false)){out.textContent='';return}}
   const modo=$('eCampoModo').value,enr=$('eEnrolar').checked&&modo!=='consulta';
   if(modo!=='consulta'&&!editing.desc&&!tmpDesc&&!enr){out.textContent='Primero registra su cara aquí, o marca «Puede registrar su cara desde el celular».';return}
   if(!sb||!EMP||!navigator.onLine){out.textContent='Necesitas internet para crear el enlace.';return}
