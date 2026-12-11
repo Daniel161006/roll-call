@@ -70,6 +70,7 @@ td.n{text-align:right;white-space:nowrap}
 #vK{background-color:var(--c2);--pn:color-mix(in srgb,var(--c2) 90%,var(--tint));--pl:color-mix(in srgb,var(--tint) 12%,transparent);--mu:var(--mu0);background:linear-gradient(color-mix(in srgb,var(--c2) 93%,transparent),color-mix(in srgb,var(--c2) 93%,transparent)),var(--camo);background-size:auto,420px;color:#fff;min-height:calc(100vh - 64px);padding:clamp(20px,2.6vw,32px) clamp(14px,2.5vw,28px)}
 .kiosk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:clamp(14px,2vw,28px);max-width:1400px;margin:0 auto}
 .cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;border:3px solid var(--pl);transition:border-color .2s}
+#vK.camoff .cam::after{content:'Cámara apagada · se enciende al tocar «Checar»';position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#ffffff80;font:600 14px Inter,sans-serif;z-index:1;pointer-events:none}#vK.camoff #vid{opacity:0}
 #vK[data-s=rec] .cam{border-color:var(--c1)}#vK[data-s=ok] .cam{border-color:#22a35a}#vK[data-s=bad] .cam{border-color:var(--c4)}
 .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -558,6 +559,14 @@ async function startCam(){if(stream)return stream;
   const tr=stream.getVideoTracks()[0];if(tr)tr.onended=()=>camLost('Se desconectó la cámara.');
   $('vid').srcObject=stream;if(!$('mEmp').classList.contains('hide'))$('eVid').srcObject=stream;return stream}
 let camRetry=null;
+/* La cámara solo está encendida mientras alguien checa (o se registra una cara). En espera se apaga y el foquito también. */
+let camApagarEn=0,camPidiendo=false;
+const camNecesaria=()=>(armed&&!$('vK').classList.contains('hide'))||!$('mEmp').classList.contains('hide');
+function apagarCam(){const s=stream;stream=null;try{s&&s.getTracks().forEach(t=>t.stop())}catch(e){}$('vid').srcObject=null;$('eVid').srcObject=null;$('vK').classList.add('camoff')}
+async function encenderCam(){if(stream||camPidiendo)return;camPidiendo=true;try{await startCam();$('vK').classList.remove('camoff')}catch(e){if(armed)disarm('No se pudo encender la cámara. '+camError(e))}camPidiendo=false}
+setInterval(()=>{if(!running&&$('mEmp').classList.contains('hide'))return;
+  if(camNecesaria()){camApagarEn=0;encenderCam()}
+  else if(stream){if(!camApagarEn)camApagarEn=Date.now()+2500;else if(Date.now()>camApagarEn){camApagarEn=0;apagarCam()}}},300);
 function camLost(why){if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(e){}}stream=null;$('vid').srcObject=null;
   if(!running)return;$('startBox').classList.remove('hide');$('loadMsg').textContent=(why||'Se perdió la cámara.')+' Reintentando…';
   clearTimeout(camRetry);camRetry=setTimeout(async()=>{try{await startCam();$('startBox').classList.add('hide');toast('La cámara volvió a funcionar.')}catch(e){camLost(camError(e))}},4000)}
@@ -649,7 +658,7 @@ let cand=null,unk=0,armed=false,armedAt=0,idleMsg='';
 let armTipo='entrada';
 let armId=0,fpWarned=0;
 const modoAuto=()=>(cfg.modoCheck||'auto')==='auto';
-function arm(t){if((armed&&armTipo!=='auto')||busy||!$('startBox').classList.contains('hide'))return;const au=t==='auto';armTipo=t;armed=true;armedAt=Date.now();if(!au)idleMsg='';cand=null;unk=0;armId++;if(fpOn())fpLoop(armId,gen);
+function arm(t){if((armed&&armTipo!=='auto')||busy||!$('startBox').classList.contains('hide'))return;const au=t==='auto';armTipo=t;armed=true;encenderCam();armedAt=Date.now();if(!au)idleMsg='';cand=null;unk=0;armId++;if(fpOn())fpLoop(armId,gen);
   $('btnAuto').classList.add('hide');$('btnIn').classList.remove('hide');$('btnOut').classList.remove('hide');const g=$('goBox');g.classList.toggle('auto',au);g.classList.toggle('hide',!au);$('goQ').textContent=au?'Solo pon tu cara. Si quieres elegir:':'¿Qué vas a registrar?';$('btnMine').textContent=au?'Mis horas':'Consultar mis horas';$('btnCancel').classList.remove('hide');beep(520)}
 function disarm(m){armed=false;cand=null;$('btnCancel').classList.add('hide');if(m){idleMsg=m;setTimeout(()=>{idleMsg=''},4000)}}
 async function fpLoop(id,g){
@@ -691,8 +700,9 @@ async function loop(g){if(g!==gen)return;lastLoop=Date.now();
   try{await loopStep(g)}catch(err){console.error(err);busy=false;cand=null;try{disarm()}catch(e){}setStatus('Algo falló, reintentando…','warn');setTimeout(()=>loop(g),1000)}}
 async function loopStep(g){const next=ms=>setTimeout(()=>loop(g),ms);
   const v=$('vid');
-  if(busy||$('vK').classList.contains('hide')||!v.videoWidth||!$('okBox').classList.contains('hide')){next(300);return}
+  if(busy||$('vK').classList.contains('hide')||!$('okBox').classList.contains('hide')){next(300);return}
   if(!armed){const au=modoAuto();$('btnAuto').classList.toggle('hide',!au);$('btnIn').classList.toggle('hide',au);$('btnOut').classList.toggle('hide',au);$('goBox').classList.remove('auto');$('goQ').textContent=au?'Toca «Checar» y pon tu cara':'¿Qué vas a registrar?';$('btnMine').textContent='Consultar mis horas';$('goBox').classList.remove('hide');setStatus(idleMsg||(modoAuto()?'Toca «Checar» para registrar tu entrada o salida':'Elige Entrada o Salida'),idleMsg?'warn':'idle');step(0);next(250);return}
+  if(!v.videoWidth){setStatus('Encendiendo la cámara…','idle');step(1);next(150);return}
   if(Date.now()-armedAt>20000){disarm(armTipo==='auto'?'Se acabó el tiempo. Toca «Checar» otra vez':'Se acabó el tiempo. Vuelve a elegir Entrada o Salida');next(50);return}
   const TT=armTipo==='entrada'?'ENTRADA':armTipo==='salida'?'SALIDA':armTipo==='auto'?'Bienvenido':'CONSULTA';
   const fpTxt=fpOn()?' o tu dedo en el lector':'';$('step1').textContent='1 · Pon tu cara en el óvalo'+(fpOn()?' o tu dedo':'');
@@ -1132,7 +1142,7 @@ $('btnBak').onclick=backup;$('bakNow').onclick=backup;
 function bakCheck(){const need=(recs.length||emps.length)&&(!cfg.lastBak||Date.now()-cfg.lastBak>7*864e5);
   $('bakWarn').classList.toggle('hide',!need);if(need)$('bakTxt').textContent=cfg.lastBak?`Tu último respaldo fue el ${new Date(cfg.lastBak).toLocaleDateString('es-MX')}. Descarga uno nuevo para no perder información.`:'Aún no has descargado ningún respaldo. Hazlo para no perder información si algo le pasa a este equipo.'}
 async function diag(){const out=[];const ok=(b,t,f)=>out.push(`<li><span class="tag ${b?'t-in':'t-al'}">${b?'Bien':'Revisar'}</span> ${esc(b?t:f)}</li>`);
-  const tr=stream&&stream.getVideoTracks()[0];ok(!!(tr&&tr.readyState==='live'),'La cámara está funcionando.','La cámara no está encendida: ve al Checador y toca «Iniciar checador».');
+  const tr=stream&&stream.getVideoTracks()[0];ok(!!(tr&&tr.readyState==='live')||running,'La cámara funciona (se enciende solo cuando alguien checa).','El checador no está iniciado: ve al Checador y toca «Iniciar checador».');
   ok(models,'El reconocimiento de cara está listo.','El reconocimiento de cara aún no se ha cargado.');
   let pers=false;try{pers=await navigator.storage.persisted()}catch(e){}
   ok(pers,'El navegador tiene prohibido borrar estos datos.','El navegador podría borrar los datos si se queda sin espacio. Descarga respaldos seguido.');
