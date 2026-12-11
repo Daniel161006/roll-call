@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
       if (!tieneCara) return json({ error: 'Primero registra tu cara y espera a que tu encargado la apruebe.' }, 403);
       const lat = +body.lat, lng = +body.lng, prec = +body.precision || 0;
       if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: 'No se recibió tu ubicación. Activa el GPS.' }, 400);
-      const vig = em?.estado === 'activa' || (['prueba', 'pausada'].includes(em?.estado) && new Date(em!.prueba_hasta).getTime() + 7 * 864e5 > Date.now());
+      const vig = ['activa', 'cortesia'].includes(em?.estado) || (['prueba', 'pausada'].includes(em?.estado) && new Date(em!.prueba_hasta).getTime() + 7 * 864e5 > Date.now());
       if (!vig) return json({ error: 'La suscripción de la empresa está vencida. Avisa a tu encargado.' }, 402);
       if (!(+body.dist < thr)) return json({ error: 'No se confirmó tu cara. Intenta otra vez con buena luz.' }, 403);
       // Si el celular no tenía señal, se usa la hora real en que checó (máximo 72 h antes) y se marca para revisar
