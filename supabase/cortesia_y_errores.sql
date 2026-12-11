@@ -17,3 +17,9 @@ alter table public.errores enable row level security;
 revoke all on public.errores from anon, authenticated;
 grant insert (empresa_id, pagina, mensaje, detalle, equipo) on public.errores to anon, authenticated;
 create policy "reportar errores" on public.errores for insert to anon, authenticated with check (true);
+
+-- Las cuentas de cortesía también pueden subir registros
+do $f$ declare d text; begin
+  select pg_get_functiondef('privado.empresa_vigente'::regproc) into d;
+  execute replace(d, 'e.estado = ''activa''', 'e.estado in (''activa'',''cortesia'')');
+end $f$;
