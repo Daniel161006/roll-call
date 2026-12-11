@@ -151,7 +151,7 @@ td.n{text-align:right;white-space:nowrap}
           <rect class="mask" width="400" height="300" mask="url(#hole)"/>
           <ellipse cx="200" cy="145" rx="88" ry="112"/>
         </svg>
-        <div class="go hide" id="goBox"><span class="q" id="goQ">¿Qué vas a registrar?</span><div class="gobtns"><button id="btnIn">Entrada<small>Voy llegando</small></button><button id="btnOut" class="out">Salida<small>Ya me voy</small></button></div><button class="mine" id="btnMine">Consultar mis horas</button></div>
+        <div class="go hide" id="goBox"><span class="q" id="goQ">¿Qué vas a registrar?</span><div class="gobtns"><button id="btnAuto" class="hide">Checar<small>Toca y pon tu cara</small></button><button id="btnIn">Entrada<small>Voy llegando</small></button><button id="btnOut" class="out">Salida<small>Ya me voy</small></button></div><button class="mine" id="btnMine">Consultar mis horas</button></div>
         <button class="cancel hide" id="btnCancel">✕ Cancelar</button>
         <div class="start" id="startBox">
           <img id="logoStart" class="hide" alt="Logo"><h2 id="nameStart">Rolmo</h2>
@@ -254,7 +254,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
   <div id="sAyu" class="hide">
     <div class="card ayuda">
       <div class="row" style="align-items:center"><h3>Guía rápida</h3><button id="gVer" style="flex:0 0 auto">Ver primeros pasos</button><button id="ayRep" class="pri" style="flex:0 0 auto">Reportar un problema</button></div>
-      <details open><summary>¿Cómo checan los trabajadores?</summary><p>Ponen la cara en el óvalo y parpadean (o voltean la cabeza y regresan). El sistema sabe solo si es entrada o salida. Sale una pantalla de color con su nombre y la hora. Si está activada la huella, también pueden poner el dedo en el lector.</p></details>
+      <details open><summary>¿Cómo checan los trabajadores?</summary><p>Tocan <b>«Checar»</b> (o la barra espaciadora), ponen la cara en el óvalo y parpadean (o voltean la cabeza y regresan). El sistema sabe solo si es entrada o salida. Si nadie toca «Checar», no se registra nada. Sale una pantalla de color con su nombre y la hora. Si está activada la huella, también pueden poner el dedo en el lector.</p></details>
       <details><summary>No reconoce a alguien</summary><p>Que se quite la gorra o los lentes oscuros, baje el cubrebocas un momento y mire de frente con buena luz. Si sigue fallando, entra a Empleados → Editar → <b>Registrar cara</b> otra vez, y agrega <b>variantes</b> si usa cubrebocas, lentes o gorra. Mientras tanto, regístrale la checada con <b>+ Registro manual</b> en Reportes.</p></details>
       <details><summary>Alguien olvidó checar o se equivocó</summary><p>En Reportes puedes <b>Editar</b> o <b>Anular</b> un registro, o agregar uno manual. Siempre pide el motivo y guarda el historial: por ley los registros no se borran.</p></details>
       <details><summary>Se fue la luz, el internet o se reinició el equipo</summary><p>No pasa nada: todo se guarda en el equipo y no necesita internet. Al volver a abrir el archivo, el checador arranca solo. Si la cámara se desconecta, se reconecta sola.</p></details>
@@ -290,7 +290,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
         <label>Jornada máxima semanal (horas)<input id="cJor" type="number" min="1" max="72"></label>
         <p class="muted" style="margin:-6px 0 12px">Por ley baja cada año: 46 h en 2027, 44 en 2028, 42 en 2029 y 40 en 2030. Si lo dejas vacío se ajusta solo.</p>
         <label>Minutos de tolerancia antes de marcar retardo<input id="cTol" type="number" min="0"></label>
-        <label>Cómo checan los trabajadores<select id="cModo"><option value="auto">Automático: solo ponen su cara (recomendado)</option><option value="elegir">Eligen «Entrada» o «Salida» antes</option></select></label>
+        <label>Cómo checan los trabajadores<select id="cModo"><option value="auto">Automático: tocan «Checar» y ponen su cara; el sistema sabe si es entrada o salida (recomendado)</option><option value="elegir">Eligen «Entrada» o «Salida» antes</option></select></label>
         <label>Segundos mínimos entre dos checadas de la misma persona<input id="cCool" type="number" min="10"></label>
         <label>Qué tan estricto es el reconocimiento de cara
           <select id="cThr"><option value="0.45">Muy estricto</option><option value="0.5">Normal (recomendado)</option><option value="0.55">Flexible</option></select></label>
@@ -633,7 +633,7 @@ let armTipo='entrada';
 let armId=0,fpWarned=0;
 const modoAuto=()=>(cfg.modoCheck||'auto')==='auto';
 function arm(t){if((armed&&armTipo!=='auto')||busy||!$('startBox').classList.contains('hide'))return;const au=t==='auto';armTipo=t;armed=true;armedAt=Date.now();if(!au)idleMsg='';cand=null;unk=0;armId++;if(fpOn())fpLoop(armId,gen);
-  const g=$('goBox');g.classList.toggle('auto',au);g.classList.toggle('hide',!au);$('goQ').textContent=au?'Solo pon tu cara. Si quieres elegir:':'¿Qué vas a registrar?';$('btnMine').textContent=au?'Mis horas':'Consultar mis horas';$('btnCancel').classList.toggle('hide',au);if(!au)beep(520)}
+  $('btnAuto').classList.add('hide');$('btnIn').classList.remove('hide');$('btnOut').classList.remove('hide');const g=$('goBox');g.classList.toggle('auto',au);g.classList.toggle('hide',!au);$('goQ').textContent=au?'Solo pon tu cara. Si quieres elegir:':'¿Qué vas a registrar?';$('btnMine').textContent=au?'Mis horas':'Consultar mis horas';$('btnCancel').classList.remove('hide');beep(520)}
 function disarm(m){armed=false;cand=null;$('btnCancel').classList.add('hide');if(m){idleMsg=m;setTimeout(()=>{idleMsg=''},4000)}}
 async function fpLoop(id,g){
   while(armed&&armId===id){let cap;
@@ -667,15 +667,16 @@ function misHoras(e,foto){const hoy=dKey(new Date()),lun=lunes(hoy),dias=[0,1,2,
   clearTimeout(misT);misT=setTimeout(()=>b.classList.add('hide'),25000)}
 let misT=null;$('okBox').onclick=()=>{$('okBox').classList.add('hide')};
 $('btnMine').onclick=()=>arm('consulta');
+$('btnAuto').onclick=()=>arm('auto');
+document.addEventListener('keydown',ev=>{if((ev.key===' '||ev.key==='Enter')&&!armed&&modoAuto()&&!$('vK').classList.contains('hide')&&$('startBox').classList.contains('hide')&&!document.querySelector('.modal:not(.hide)')&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName||'')){ev.preventDefault();arm('auto')}});
 $('btnIn').onclick=()=>arm('entrada');$('btnOut').onclick=()=>arm('salida');$('btnCancel').onclick=()=>disarm();
 async function loop(g){if(g!==gen)return;lastLoop=Date.now();
   try{await loopStep(g)}catch(err){console.error(err);busy=false;cand=null;try{disarm()}catch(e){}setStatus('Algo falló, reintentando…','warn');setTimeout(()=>loop(g),1000)}}
 async function loopStep(g){const next=ms=>setTimeout(()=>loop(g),ms);
   const v=$('vid');
   if(busy||$('vK').classList.contains('hide')||!v.videoWidth||!$('okBox').classList.contains('hide')){next(300);return}
-  if(!armed&&modoAuto())arm('auto');
-  if(!armed){$('goBox').classList.remove('auto');$('goQ').textContent='¿Qué vas a registrar?';$('btnMine').textContent='Consultar mis horas';$('goBox').classList.remove('hide');setStatus(idleMsg||'Elige Entrada o Salida',idleMsg?'warn':'idle');step(0);next(250);return}
-  if(armTipo!=='auto'&&Date.now()-armedAt>20000){disarm('Se acabó el tiempo. Vuelve a elegir Entrada o Salida');next(50);return}
+  if(!armed){const au=modoAuto();$('btnAuto').classList.toggle('hide',!au);$('btnIn').classList.toggle('hide',au);$('btnOut').classList.toggle('hide',au);$('goBox').classList.remove('auto');$('goQ').textContent=au?'Toca «Checar» y pon tu cara':'¿Qué vas a registrar?';$('btnMine').textContent='Consultar mis horas';$('goBox').classList.remove('hide');setStatus(idleMsg||(modoAuto()?'Toca «Checar» para registrar tu entrada o salida':'Elige Entrada o Salida'),idleMsg?'warn':'idle');step(0);next(250);return}
+  if(Date.now()-armedAt>20000){disarm(armTipo==='auto'?'Se acabó el tiempo. Toca «Checar» otra vez':'Se acabó el tiempo. Vuelve a elegir Entrada o Salida');next(50);return}
   const TT=armTipo==='entrada'?'ENTRADA':armTipo==='salida'?'SALIDA':armTipo==='auto'?'Bienvenido':'CONSULTA';
   const fpTxt=fpOn()?' o tu dedo en el lector':'';$('step1').textContent='1 · Pon tu cara en el óvalo'+(fpOn()?' o tu dedo':'');
   if(!emps.some(e=>e.act&&e.desc)){setStatus(fpOn()&&emps.some(e=>e.act&&e.fp)?`${TT} · Pon tu dedo en el lector`:'Aún no hay caras registradas. Entra a Administración.',fpOn()?'idle':'warn');step(1);next(400);return}
