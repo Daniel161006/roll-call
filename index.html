@@ -89,7 +89,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <section class="band" id="video" style="background:var(--pale)"><div class="w" style="max-width:960px">
   <h2>Mira cómo funciona</h2>
   <p class="sub">Un minuto para ver Rolmo en acción: checar con la cara, el celular para la gente de campo y los reportes.</p>
-  <video controls preload="none" playsinline poster="media/rolmo-demo.jpg" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#0b1220;box-shadow:0 20px 50px #0f172a33;margin-top:14px">
+  <video id="demoVid" controls preload="none" playsinline poster="media/rolmo-demo.jpg" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#0b1220;box-shadow:0 20px 50px #0f172a33;margin-top:14px">
     <source src="media/rolmo-demo.mp4" type="video/mp4">
   </video>
 </div></section>
@@ -224,7 +224,7 @@ const SB_URL='https://czldxhrtwtyoexavgdgm.supabase.co',SB_KEY='sb_publishable_s
 const $=id=>document.getElementById(id);
 document.querySelectorAll('.nombreMarca').forEach(x=>x.textContent=CONFIG.marca);$('anio').textContent=new Date().getFullYear();
 const T=(es,en)=>I18N.t(es,en);
-const EN={'▶ Ver video (1 min)':'▶ Watch video (1 min)','Mira cómo funciona':'See how it works','Un minuto para ver Rolmo en acción: checar con la cara, el celular para la gente de campo y los reportes.':'One minute to see Rolmo in action: clocking in with your face, the phone for field staff, and the reports (video in Spanish).',
+const EN={'▶ Ver video (1 min)':'▶ Watch video (1 min)','Mira cómo funciona':'See how it works','Un minuto para ver Rolmo en acción: checar con la cara, el celular para la gente de campo y los reportes.':'One minute to see Rolmo in action: clocking in with your face, the phone for field staff, and the reports.',
 'Precio':'Pricing','Preguntas':'FAQ','Entrar':'Log in',
 'Rolmo · Checador de asistencia con reconocimiento facial · Cumple con el registro 2027':'Rolmo · Face recognition time clock · Ready for Mexico\'s 2027 time-record rule',
 'Rolmo: checador de asistencia con reconocimiento facial para negocios en México. Cumple con el registro electrónico de jornada 2027. Desde $99 al mes. Prueba 14 días gratis.':'Rolmo: face recognition time clock for businesses in Mexico. Ready for the 2027 electronic work-hours record. From $99 MXN a month. 14-day free trial.',
@@ -296,6 +296,9 @@ function calc(){const n=+$('nEmp').value,sub=CONFIG.base+CONFIG.porEmpleado*n,t=
   $('vs').textContent=T(`Otros sistemas cobran desde $75 por trabajador: unos ${fmt(75*n)} al mes por ${n} trabajador${n===1?'':'es'}.`,`Other systems charge from $75 per worker: about ${fmt(75*n)} a month for ${n} worker${n===1?'':'s'}.`)}
 $('nEmp').oninput=calc;I18N.onChange(calc);
 I18N.start(EN);
+function videoIdioma(){const v=document.getElementById('demoVid');if(!v)return;const en=I18N.lang==='en',src=en?'media/rolmo-demo-en.mp4':'media/rolmo-demo.mp4';
+  if(v.querySelector('source').getAttribute('src')===src)return;v.pause();v.poster=en?'media/rolmo-demo-en.jpg':'media/rolmo-demo.jpg';v.querySelector('source').setAttribute('src',src);v.load()}
+videoIdioma();I18N.onChange(videoIdioma);
 // Registro
 const sb=window.supabase.createClient(SB_URL,SB_KEY);
 $('fReg').onsubmit=async ev=>{ev.preventDefault();const m=$('rMsg'),b=$('rBtn');m.style.color='#b91c1c';
