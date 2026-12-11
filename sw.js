@@ -1,5 +1,5 @@
 // Guarda la app en el equipo para que abra y funcione aunque no haya internet.
-const V='rolmo-v22';
+const V='rolmo-v23';
 const BASE=['./','index.html','app.html','campo.html','privacidad.html','terminos.html','i18n.js','errores.js','icono.svg','icono-192.png','icono-512.png','manifest.webmanifest','manifest-campo.webmanifest',
   'lib/face-api.js','lib/supabase.js',
   'modelos/tiny_face_detector_model-weights_manifest.json','modelos/tiny_face_detector_model.bin',
@@ -12,4 +12,4 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
   const pesado=/\/(lib|modelos)\//.test(u.pathname);
   if(pesado){e.respondWith(caches.match(r).then(c=>c||fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(x=>x.put(r,cp));return res})));return}
   // Páginas: primero internet (para recibir mejoras), si no hay, la copia guardada
-  e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(x=>x.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(c=>c||caches.match('app.html'))))});
+  e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{const cp=res.clone();caches.open(V).then(x=>x.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(c=>c||caches.match('app.html'))))});
