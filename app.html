@@ -241,6 +241,15 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
       <label>Empleado<select id="rEmp"></select></label>
       <button id="btnManual" style="flex:0 0 auto;margin-bottom:12px">+ Registro manual</button>
     </div>
+    <div class="card" id="inspCard" style="background:var(--pale);border:0;margin-bottom:16px">
+      <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="flex:1 1 280px"><h3 style="font-size:19px;margin:0 0 4px">Inspección de la STPS</h3><p class="muted" style="margin:0;font-size:14px">Si te visita un inspector, entrégale el reporte oficial de las fechas de arriba o dale un acceso de solo lectura que vence en 7 días.</p></div>
+        <button id="inspPdf" style="flex:0 0 auto">Reporte para inspección (PDF)</button>
+        <button id="inspXls" style="flex:0 0 auto">Reporte para inspección (Excel)</button>
+        <button id="inspLink" class="pri" style="flex:0 0 auto">Dar acceso a un inspector</button>
+      </div>
+      <div id="inspLista" style="margin-top:10px"></div>
+    </div>
     <div class="kpis" id="kpis"></div>
     <div class="row" style="margin-bottom:8px"><h3 style="font-size:20px">Resumen por día</h3><span class="dl" style="flex:0 0 auto"><span class="muted">Descargar:</span><button data-dl="Sum" data-f="xlsx">Excel</button><button data-dl="Sum" data-f="pdf">PDF</button><button data-dl="Sum" data-f="csv">CSV</button></span></div>
     <div class="scroll" style="margin-bottom:26px"><table><thead><tr><th>Fecha</th><th>Empleado</th><th>Entrada</th><th>Salida</th><th class="n">Horas</th><th>Notas</th></tr></thead><tbody id="sumTb"></tbody></table></div>
@@ -459,6 +468,14 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
   <ul id="tjLista" style="margin:12px 0 4px 18px;font-size:15px;line-height:1.6;color:var(--muted)"></ul>
   <p id="tjMsg" class="muted" style="margin-top:8px"></p>
   <div class="row"><button id="tjSalir">Cerrar sesión</button><button id="tjYa">Ya agregué mi tarjeta</button><button class="pri" id="tjOk">Agregar mi tarjeta</button></div>
+</div></div>
+<div class="modal hide" id="mInsp" style="z-index:55"><div class="card" style="max-width:560px">
+  <h2 style="font-size:22px;margin-bottom:6px">Acceso para un inspector</h2>
+  <p class="muted" style="margin:0 0 12px">Crea un enlace de <b>solo lectura</b> con la asistencia de tus trabajadores. No incluye caras, huellas ni fotos. Vence solo en <b>7 días</b> y lo puedes cancelar cuando quieras.</p>
+  <label>Nombre del inspector (opcional)<input id="inNom" placeholder="Ej. Lic. Pérez, STPS"></label>
+  <div class="row"><label>Desde<input type="date" id="inDesde"></label><label>Hasta<input type="date" id="inHasta"></label></div>
+  <div id="inOut"></div>
+  <div class="row" style="margin-top:6px"><button id="inCerrar">Cerrar</button><button class="pri" id="inCrear">Crear enlace</button></div>
 </div></div>
 <div class="modal hide" id="mMapa" style="z-index:55"><div class="card" style="max-width:760px">
   <div class="row" style="align-items:center;margin-bottom:10px"><h3 id="mapaTit" style="margin:0">Ubicación</h3><button id="mapaX" style="flex:0 0 auto">Cerrar</button></div>
@@ -801,7 +818,7 @@ $('tabK').onclick=()=>show('k');
 $('tabA').onclick=()=>admin?show('a'):openPin(()=>{admin=true;lastAct=Date.now();show('a');renderEmp();renderRep();fillCfg();bakCheck();renderCuenta();renderZonas()});
 $('btnLock').onclick=()=>{admin=false;show('k')};
 document.querySelectorAll('.sub [data-s]').forEach(b=>b.onclick=()=>{if(b.dataset.s==='rep'&&!vigente()){msg('Tu suscripción venció. Los registros se siguen guardando en este equipo, pero para ver reportes paga tu suscripción en Ajustes → Tu cuenta.');return}document.querySelectorAll('.sub [data-s]').forEach(x=>x.classList.toggle('on',x===b));
-  ['emp','hor','rep','cfg','ayu'].forEach(s=>$('s'+s[0].toUpperCase()+s.slice(1)).classList.toggle('hide',s!==b.dataset.s));if(b.dataset.s==='hor')renderHor();if(b.dataset.s==='emp')renderEmp()});
+  ['emp','hor','rep','cfg','ayu'].forEach(s=>$('s'+s[0].toUpperCase()+s.slice(1)).classList.toggle('hide',s!==b.dataset.s));if(b.dataset.s==='hor')renderHor();if(b.dataset.s==='emp')renderEmp();if(b.dataset.s==='rep')inspListar()});
 
 /* ---------- Empleados ---------- */
 let editing=null,tmpDesc=null,tmpFoto=null,tmpFp=null,tmpCon=null;
@@ -826,6 +843,43 @@ function verMapa(ll,tit){const [la,ln]=ll.split(',').map(Number);if(!isFinite(la
   $('mapaF').src='https://maps.google.com/maps?q='+la+','+ln+'&z=17&output=embed';$('mapaAbrir').href='https://maps.google.com/?q='+la+','+ln;$('mMapa').classList.remove('hide')}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-mapa]');if(!a)return;ev.preventDefault();verMapa(a.dataset.mapa,a.dataset.mt)});
 $('mapaX').onclick=()=>{$('mMapa').classList.add('hide');$('mapaF').src='about:blank'};
+/* ---------- Inspección de la STPS ---------- */
+function filasInspeccion(){const sel=$('rEmp').value;$('rEmp').value='';
+  try{return{sum:REPS.Sum().rows,week:REPS.Week().rows,recX:REPS.Rec('xlsx').rows,recP:REPS.Rec('pdf').rows,n:filt().length,anul:filt().filter(r=>r.anulado).length}}finally{$('rEmp').value=sel}}
+async function datosInspeccion(){const F=filasInspeccion(),v=await verificarSellos(),empresa=cfg.name||(EMP&&EMP.nombre)||'',per=`${$('rFrom').value} a ${$('rTo').value}`;
+  const huella=await sha(JSON.stringify(F.recX));
+  const selloTxt=v.total?(v.malos||v.huecos?`ATENCIÓN: ${v.malos} registro(s) con sello alterado y ${v.huecos} hueco(s) en la secuencia, de ${v.total} revisados`:`Correctos: ${v.total} de ${v.total} registros revisados sin alteraciones`):'Sin registros sellados';
+  const emps_=emps.slice().sort((a,b)=>a.nom.localeCompare(b.nom)).map(e=>[e.num||'',e.nom,e.pue||'',`${e.hin||''}–${e.hout||''}`,e.act?'Sí':'No',e.con?(e.conInfo?`Sí (${e.conInfo.via}, ${new Date(e.conInfo.ts).toLocaleDateString('es-MX')})`:'Sí'):'No']);
+  const portada=[['Dato','Valor'],['Empresa',empresa],['Periodo',per],['Generado',new Date().toLocaleString('es-MX')],['Registros en el periodo',F.n],['Registros anulados (con motivo)',F.anul],['Trabajadores',emps.filter(e=>e.act).length],['Verificación de sellos',selloTxt],['Huella del reporte (SHA-256)',huella],
+    ['Nota','Registro electrónico de la jornada (art. 132, fr. XXXIV LFT). Los registros no se borran: solo se anulan con motivo y quedan en este reporte. Cada registro lleva un sello que permite detectar alteraciones.']];
+  return{F,empresa,per,huella,selloTxt,portada,empleados:[['No.','Nombre','Puesto','Horario','Activo','Consentimiento biométrico'],...emps_]}}
+$('inspXls').onclick=async()=>{const D=await datosInspeccion();
+  bajar(xlsxLibro([{hoja:'Portada',rows:D.portada},{hoja:'Registros',rows:D.F.recX},{hoja:'Resumen por día',rows:D.F.sum},{hoja:'Horas por semana',rows:D.F.week},{hoja:'Trabajadores',rows:D.empleados}]),`inspeccion_${$('rFrom').value}_${$('rTo').value}.xlsx`)};
+$('inspPdf').onclick=async()=>{const D=await datosInspeccion();const w=window.open('','_blank');if(!w)return msg('Tu navegador bloqueó la ventana. Permite ventanas emergentes para este sitio e intenta otra vez.');
+  const tabla=(t,rows)=>`<h2>${esc(t)}</h2><table><thead><tr>${rows[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${rows[0].length}">Sin datos.</td></tr>`}</tbody></table>`;
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte para inspección · ${esc(D.empresa)} · ${esc(D.per)}</title><style>
+  body{font:11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;margin:22px}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:22px 0 6px;break-after:avoid}p{margin:0 0 10px;color:#444}
+  table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd3df;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e8eef9}tr:nth-child(even) td{background:#f8f9fb}
+  thead{display:table-header-group}tr{break-inside:avoid}@page{size:landscape;margin:11mm}.port td:first-child{font-weight:700;width:240px}.firma{margin-top:40px;display:flex;gap:60px}.firma div{flex:1;border-top:1px solid #333;padding-top:6px;text-align:center}</style></head><body>
+  <h1>Reporte de registro electrónico de jornada</h1><p>${esc(D.empresa)} · Periodo: ${esc(D.per)} · Generado con Rolmo</p>
+  <table class="port"><tbody>${D.portada.slice(1).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+  ${tabla('Horas por semana y horas extra',D.F.week)}${tabla('Resumen por día',D.F.sum)}${tabla('Todos los registros (incluye anulados)',D.F.recP)}${tabla('Trabajadores',D.empleados)}
+  <div class="firma"><div>Nombre y firma del patrón o representante</div><div>Nombre y firma de quien recibe</div></div>
+  <script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()};
+async function inspListar(){const el=$('inspLista');if(!sb){el.innerHTML='';return}
+  try{const {data}=await sb.from('accesos_inspector').select('id,nombre,desde,hasta,vence,revocado,usos,ultimo_uso').order('creado',{ascending:false}).limit(10);
+    const act=(data||[]).filter(a=>!a.revocado&&new Date(a.vence)>new Date());
+    el.innerHTML=act.length?'<p class="muted" style="margin:0 0 6px;font-size:14px">Accesos activos:</p>'+act.map(a=>`<div class="row" style="align-items:center;gap:8px;margin-bottom:6px;font-size:14px"><span style="flex:1 1 auto">${esc(a.nombre||'Inspector')} · ${a.desde} a ${a.hasta} · vence ${new Date(a.vence).toLocaleDateString('es-MX',{day:'numeric',month:'short'})} · ${a.usos?`lo abrió ${a.usos} ${a.usos===1?'vez':'veces'}`:'sin abrir'}</span><button data-revoca="${a.id}" class="dan" style="flex:0 0 auto;min-height:36px">Cancelar acceso</button></div>`).join(''):''}catch(e){el.innerHTML=''}}
+$('inspLink').onclick=()=>{if(!sb)return msg('Para dar acceso a un inspector necesitas tener tu cuenta conectada a la nube.');
+  $('inDesde').value=$('rFrom').value;$('inHasta').value=$('rTo').value;$('inNom').value='';$('inOut').innerHTML='';$('inCrear').classList.remove('hide');$('mInsp').classList.remove('hide')};
+$('inCerrar').onclick=()=>{$('mInsp').classList.add('hide');inspListar()};
+$('inCrear').onclick=async()=>{const d=$('inDesde').value,h=$('inHasta').value;if(!d||!h||h<d)return msg('Revisa las fechas.');
+  $('inCrear').disabled=true;try{await sync().catch(()=>{});const {data,error}=await sb.rpc('inspector_crear',{p_desde:d,p_hasta:h,p_nombre:$('inNom').value.trim()||null});if(error)throw error;
+    const url=location.origin+location.pathname.replace(/[^/]*$/,'')+'inspector.html#t='+data;
+    $('inOut').innerHTML=`<div class="card" style="background:var(--pale);border:0;margin:6px 0 10px"><b>Enlace creado ✓</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Cópialo y dáselo al inspector. Por seguridad, solo se muestra esta vez.</p><input id="inUrl" readonly value="${esc(url)}" style="font-size:13px"><div class="row" style="margin-top:8px"><button id="inCopiar">Copiar enlace</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent('Acceso de solo lectura al registro de asistencia de '+(cfg.name||'la empresa')+' (vence en 7 días): '+url)}" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#25D366;color:#fff;font-weight:700;text-decoration:none">Mandar por WhatsApp</a></div></div>`;
+    $('inCopiar').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Enlace copiado ✓')}catch(e){$('inUrl').select()}};$('inCrear').classList.add('hide');inspListar()}
+  catch(e){msg('No se pudo crear el enlace: '+(e.message||e))}$('inCrear').disabled=false};
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-revoca]');if(!b)return;b.disabled=true;try{const {error}=await sb.rpc('inspector_revocar',{p_id:b.dataset.revoca});if(error)throw error;toast('Acceso cancelado ✓')}catch(e){msg('No se pudo cancelar: '+(e.message||e))}inspListar()});
 function renderEmp(){renderGuia();const q=$('empQ').value.toLowerCase();
   const np=Object.keys(PEND).filter(id=>emps.some(e=>e.id===id&&e.act));$('pendBar').classList.toggle('hide',!np.length);
   if(np.length)$('pendBar').innerHTML=`<span>${np.length===1?'Hay 1 cara registrada desde el celular':'Hay '+np.length+' caras registradas desde el celular'} esperando tu aprobación: ${np.map(id=>esc(emps.find(e=>e.id===id).nom)).join(', ')}.</span><button data-ed="${esc(np[0])}">Revisar</button>`;
@@ -987,6 +1041,23 @@ function xlsx(rows,hoja){const x=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&a
     ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
     ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF9"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
     ['xl/worksheets/sheet1.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${NS}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${anchos.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${data}</sheetData><autoFilter ref="A1:${col(rows[0].length-1)}${rows.length}"/></worksheet>`]])}
+
+/* Libro de Excel con varias hojas: S=[{hoja,rows}] */
+function xlsxLibro(S){const x=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+  const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+  const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const hoja=rows=>{const anchos=rows[0].map((_,i)=>Math.min(60,Math.max(8,...rows.map(r=>String(r[i]??'').length+2))));
+    const data=rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=col(ci)+(ri+1),st=ri===0?' s="1"':'';
+      return typeof v==='number'&&isFinite(v)?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${x(v)}</t></is></c>`}).join('')}</row>`).join('');
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet ${NS}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${anchos.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${data}</sheetData><autoFilter ref="A1:${col(rows[0].length-1)}${rows.length}"/></worksheet>`};
+  return zip([
+    ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${S.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${NS}><sheets>${S.map((s,i)=>`<sheet name="${x(String(s.hoja).slice(0,31))}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${S.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${S.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF9"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ...S.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,hoja(s.rows)])])}
+
 // PDF: abre una hoja limpia con la tabla y el cuadro de imprimir (ahí se elige «Guardar como PDF»)
 function imprimirTabla(titulo,head,rows,pie){const w=window.open('','_blank');if(!w)return msg('Tu navegador bloqueó la ventana. Permite ventanas emergentes para este sitio e intenta otra vez.');
   const empresa=cfg.name||(EMP&&EMP.nombre)||'';

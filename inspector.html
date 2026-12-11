@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Rolmo · Consulta para inspección</title>
+<script src="errores.js"></script>
+<style>
+:root{--blue:#2F6FED;--ink:#111827;--mu:#6b7280;--line:#e5e7eb;--pale:#f3f4f6;--ok:#15803d;--bad:#b91c1c;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#0f172a;color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:20px}header span{color:#94a3b8;font-size:14px}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.aviso{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.err{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font-size:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+h2{font-size:18px;margin:0 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#f8fafc;position:sticky;top:0}td.n,th.n{text-align:right}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:4px}
+.t-late{background:#fef3c7;color:var(--warn)}.t-an{background:#fee2e2;color:var(--bad)}.t-ok{background:#dcfce7;color:var(--ok)}
+.fil{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+select,input{font:inherit;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px;background:#fff}
+.hide{display:none!important}
+@media print{header,.tabs,.fil,.noprint{display:none!important}.scroll{max-height:none;overflow:visible;border:0}body{background:#fff}.card{border:0;padding:0}section{display:block!important;break-before:page}th{position:static}}
+</style>
+</head>
+<body>
+<header><div><b id="hEmp">Consulta para inspección</b><br><span id="hPer">Cargando…</span></div><span>Registro electrónico de jornada · <b style="font-size:14px">Rolmo</b></span></header>
+<main>
+  <div class="aviso" id="msg">Cargando información…</div>
+  <div id="todo" class="hide">
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="tabs noprint"><button data-t="sem" class="on">Horas por semana</button><button data-t="dia">Resumen por día</button><button data-t="reg">Todos los registros</button><button data-t="tra">Trabajadores</button>
+        <span style="flex:1"></span><button id="bCsv">Descargar (CSV)</button><button id="bPrint">Imprimir / PDF</button></div>
+      <div class="fil"><label>Trabajador <select id="fEmp"><option value="">Todos</option></select></label></div>
+      <section id="t_sem"><h2>Horas por semana y horas extra</h2><div class="scroll"><table><thead><tr><th>Semana (lunes)</th><th>Trabajador</th><th class="n">Días</th><th class="n">Horas</th><th class="n">Jornada máxima</th><th class="n">Horas extra</th></tr></thead><tbody id="bSem"></tbody></table></div></section>
+      <section id="t_dia" class="hide"><h2>Resumen por día</h2><div class="scroll"><table><thead><tr><th>Fecha</th><th>Trabajador</th><th>Entrada</th><th>Salida</th><th class="n">Horas</th><th>Notas</th></tr></thead><tbody id="bDia"></tbody></table></div></section>
+      <section id="t_reg" class="hide"><h2>Todos los registros (incluye anulados)</h2><div class="scroll"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Trabajador</th><th>Tipo</th><th>Método</th><th>Notas</th><th>Ubicación</th><th>Sello</th></tr></thead><tbody id="bReg"></tbody></table></div></section>
+      <section id="t_tra" class="hide"><h2>Trabajadores</h2><div class="scroll"><table><thead><tr><th>No.</th><th>Nombre</th><th>Puesto</th><th>Horario</th><th>Activo</th><th>Consentimiento biométrico</th></tr></thead><tbody id="bTra"></tbody></table></div></section>
+    </div>
+    <p style="color:var(--mu);font-size:13px">Acceso de solo lectura otorgado por la empresa. No incluye datos biométricos ni fotografías. Los registros no se pueden borrar: los anulados aparecen con su motivo. Cada registro lleva un sello (SHA-256) que permite detectar alteraciones.</p>
+  </div>
+</main>
+<script>
+const SB='https://czldxhrtwtyoexavgdgm.supabase.co',PK='sb_publishable_sjYFPcAT1MtbJic8QUeCvA_yANMJzeI';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),hm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const jornadaLegal=y=>y<=2026?48:y===2027?46:y===2028?44:y===2029?42:40;
+const lunes=f=>{const d=new Date(f+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let D=null,TAB='sem',filas={};
+const token=(location.hash.match(/t=([A-Za-z0-9]+)/)||[])[1];
+history.replaceState(null,'',location.pathname);
+async function cargar(){
+  if(!token){$('msg').className='aviso err';$('msg').textContent='Falta el código de acceso. Pide a la empresa el enlace completo.';return}
+  try{const r=await fetch(SB+'/rest/v1/rpc/inspector_ver',{method:'POST',headers:{apikey:PK,Authorization:'Bearer '+PK,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})});
+    const j=await r.json();if(!r.ok)throw new Error(j.message||'No se pudo abrir');D=j}
+  catch(e){$('msg').className='aviso err';$('msg').textContent=e.message||'No se pudo abrir la información.';$('hPer').textContent='';return}
+  $('hEmp').textContent=D.empresa||'Empresa';$('hPer').textContent=`Periodo: ${D.desde} a ${D.hasta}`;
+  $('msg').innerHTML=`Acceso de <b>solo lectura</b> otorgado por la empresa. Vence el ${new Date(D.vence).toLocaleString('es-MX',{dateStyle:'long',timeStyle:'short'})} · Consultado el ${new Date(D.generado).toLocaleString('es-MX')}`;
+  const E={};for(const e of D.empleados)E[e.id]=e;
+  for(const r of D.registros){r.nom=r.nom||E[r.empId]?.nom||'';r.anul=!!(r.anulado||r.anulado_db)}
+  $('fEmp').innerHTML+=D.empleados.map(e=>`<option value="${esc(e.id)}">${esc(e.nom)}</option>`).join('');
+  // Sellos
+  let total=0,malos=0,huecos=0;const G={};
+  for(const r of D.registros){if(!r.h)continue;total++;if(r.prev==='campo'){if(await sha(JSON.stringify([r.id,r.orig,'campo']))!==r.h){malos++;r.mal=1}continue}(G[r.dev||'local']??=[]).push(r)}
+  for(const L of Object.values(G)){L.sort((a,b)=>a.seq-b.seq);let p=null;for(const r of L){if(await sha(JSON.stringify([r.id,r.seq,r.orig,r.prev]))!==r.h){malos++;r.mal=1}if(p&&r.seq===p.seq+1&&r.prev!==p.h)huecos++;p=r}}
+  D.sellos={total,malos,huecos};
+  $('todo').classList.remove('hide');pintar()}
+function resumen(list){const by={};for(const r of list.filter(r=>!r.anul))(by[r.empId+'|'+r.fecha]??=[]).push(r);
+  return Object.values(by).map(L=>{L.sort((a,b)=>a.ts-b.ts);let h=0,ini=null;for(const r of L){if(r.tipo==='entrada')ini=r.ts;else if(r.tipo==='salida'&&ini){h+=(r.ts-ini)/36e5;ini=null}}
+    const ent=L.find(r=>r.tipo==='entrada'),sal=[...L].reverse().find(r=>r.tipo==='salida'),notas=[];if(ent?.retardo)notas.push('Retardo');if(ini)notas.push('Sin salida');
+    return{fecha:L[0].fecha,emp:L[0].empId,nom:L[0].nom,ent:ent?hm(ent.ts):'',sal:sal?hm(sal.ts):'',h,notas}}).sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.nom.localeCompare(b.nom))}
+function semanas(S){const g={};for(const s of S){const k=lunes(s.fecha)+'|'+s.emp;const w=g[k]??={sem:lunes(s.fecha),nom:s.nom,dias:new Set(),h:0};w.dias.add(s.fecha);w.h+=s.h}
+  return Object.values(g).map(w=>{const max=jornadaLegal(+w.sem.slice(0,4));return{...w,dias:w.dias.size,max,extra:Math.max(0,w.h-max)}}).sort((a,b)=>a.sem<b.sem?-1:a.sem>b.sem?1:a.nom.localeCompare(b.nom))}
+function pintar(){const id=$('fEmp').value,R=D.registros.filter(r=>!id||r.empId===id),S=resumen(R),W=semanas(S);
+  const ret=R.filter(r=>!r.anul&&r.retardo).length,hrs=S.reduce((a,s)=>a+s.h,0),ext=W.reduce((a,w)=>a+w.extra,0),s=D.sellos;
+  $('kpis').innerHTML=[[R.filter(r=>!r.anul).length,'Registros válidos'],[R.filter(r=>r.anul).length,'Registros anulados (con motivo)'],[hrs.toFixed(1),'Horas trabajadas'],[ret,'Retardos'],[ext.toFixed(1),'Horas extra'],
+    [s.malos||s.huecos?`⚠ ${s.malos+s.huecos}`:'✓ '+s.total,s.malos||s.huecos?'Sellos con problema':'Sellos verificados sin alteraciones']].map(([v,t])=>`<div class="kpi"><b>${v}</b>${t}</div>`).join('');
+  filas.sem=[['Semana (lunes)','Trabajador','Días','Horas','Jornada máxima','Horas extra'],...W.map(w=>[w.sem,w.nom,w.dias,w.h.toFixed(2),w.max,w.extra.toFixed(2)])];
+  filas.dia=[['Fecha','Trabajador','Entrada','Salida','Horas','Notas'],...S.map(s=>[s.fecha,s.nom,s.ent,s.sal,s.h.toFixed(2),s.notas.join(' / ')])];
+  filas.reg=[['Fecha','Hora','Trabajador','Tipo','Método','Notas','Ubicación','Sello'],...R.map(r=>[r.fecha,hm(r.ts),r.nom,r.tipo,r.metodo||'',[r.anul?'ANULADO'+(r.anulado?.motivo?': '+r.anulado.motivo:''):'',r.retardo?'Retardo':'',r.alerta,r.nota,...(r.edits||[]).map(x=>x.txt)].filter(Boolean).join(' · '),r.lat!=null?`${(+r.lat).toFixed(5)}, ${(+r.lng).toFixed(5)}`:'',r.h?(r.mal?'ALTERADO':'Correcto'):'—'])];
+  filas.tra=[['No.','Nombre','Puesto','Horario','Activo','Consentimiento biométrico'],...D.empleados.map(e=>[e.num||'',e.nom,e.pue||'',(e.hin||'')+'–'+(e.hout||''),e.activo?'Sí':'No',e.con?(e.conInfo?`Sí (${e.conInfo.via}, ${new Date(e.conInfo.ts).toLocaleDateString('es-MX')})`:'Sí'):'No'])];
+  $('bSem').innerHTML=W.map(w=>`<tr><td>${w.sem}</td><td>${esc(w.nom)}</td><td class="n">${w.dias}</td><td class="n">${w.h.toFixed(2)}</td><td class="n">${w.max}</td><td class="n">${w.extra>0?`<span class="tag t-late">${w.extra.toFixed(2)}</span>`:'0'}</td></tr>`).join('')||'<tr><td colspan="6">Sin datos.</td></tr>';
+  $('bDia').innerHTML=S.map(s=>`<tr><td>${s.fecha}</td><td>${esc(s.nom)}</td><td>${s.ent}</td><td>${s.sal}</td><td class="n">${s.h.toFixed(2)}</td><td>${s.notas.map(n=>`<span class="tag ${n==='Retardo'?'t-late':'t-an'}">${n}</span>`).join('')}</td></tr>`).join('')||'<tr><td colspan="6">Sin datos.</td></tr>';
+  $('bReg').innerHTML=filas.reg.slice(1).map((f,i)=>`<tr${R[i].anul?' style="opacity:.6"':''}>${f.map((c,j)=>`<td>${j===7?`<span class="tag ${c==='ALTERADO'?'t-an':'t-ok'}">${esc(c)}</span>`:esc(c)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="8">Sin datos.</td></tr>';
+  $('bTra').innerHTML=filas.tra.slice(1).map(f=>`<tr>${f.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));['sem','dia','reg','tra'].forEach(t=>$('t_'+t).classList.toggle('hide',t!==TAB))});
+$('fEmp').onchange=pintar;
+$('bPrint').onclick=()=>{document.querySelectorAll('section').forEach(x=>x.classList.remove('hide'));print();['sem','dia','reg','tra'].forEach(t=>$('t_'+t).classList.toggle('hide',t!==TAB))};
+$('bCsv').onclick=()=>{const rows=filas[TAB],s='﻿'+rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n'),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download=`${(D.empresa||'empresa').replace(/[^\wáéíóúñ]+/gi,'_')}_${TAB}_${D.desde}_${D.hasta}.csv`;document.body.appendChild(a);a.click();a.remove()};
+cargar();
+</script>
+</body>
+</html>
