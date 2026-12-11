@@ -68,7 +68,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
     <span class="pill">Desde el 1 de enero de 2027 el registro de jornada es obligatorio</span>
     <h1>El checador de asistencia fácil, confiable y barato para tu negocio</h1>
     <p class="lead">Tus trabajadores checan con su cara en una tablet o computadora. Nadie puede checar por otro, funciona aunque se vaya el internet y te da las horas trabajadas y horas extra listas para la nómina.</p>
-    <div class="ctas"><a class="btn pri" href="#registro">Prueba 14 días gratis</a><a class="btn sec" href="#como">¿Cómo funciona?</a></div>
+    <div class="ctas"><a class="btn pri" href="#registro">Prueba 14 días gratis</a><a class="btn sec" href="#video">▶ Ver video (1 min)</a></div>
     <p class="fine">Pones tu tarjeta, pero no pagas nada los primeros 14 días. Cancela antes y no se te cobra.</p>
   </div>
   <div class="tab" aria-hidden="true"><div class="scr">
@@ -86,6 +86,13 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .feat .ic{width:44px;height:44px;border-radius:12px;background:var(--pale);display:grid;place-items:center;margin-bottom:12px}
 .feat h3{font-size:19px;margin-bottom:6px}.feat p{margin:0;color:var(--mut)}
 </style>
+<section class="band" id="video" style="background:var(--pale)"><div class="w" style="max-width:960px">
+  <h2>Mira cómo funciona</h2>
+  <p class="sub">Un minuto para ver Rolmo en acción: checar con la cara, el celular para la gente de campo y los reportes.</p>
+  <video controls preload="none" playsinline poster="media/rolmo-demo.jpg" style="width:100%;aspect-ratio:16/9;border-radius:16px;background:#0b1220;box-shadow:0 20px 50px #0f172a33;margin-top:14px">
+    <source src="media/rolmo-demo.mp4" type="video/mp4">
+  </video>
+</div></section>
 <section class="band" id="beneficios"><div class="w">
   <h2>Todo lo que necesitas para controlar la asistencia</h2>
   <p class="sub">Pensado para negocios mexicanos: tiendas, restaurantes, talleres, obras, consultorios y oficinas.</p>
@@ -217,7 +224,7 @@ const SB_URL='https://czldxhrtwtyoexavgdgm.supabase.co',SB_KEY='sb_publishable_s
 const $=id=>document.getElementById(id);
 document.querySelectorAll('.nombreMarca').forEach(x=>x.textContent=CONFIG.marca);$('anio').textContent=new Date().getFullYear();
 const T=(es,en)=>I18N.t(es,en);
-const EN={
+const EN={'▶ Ver video (1 min)':'▶ Watch video (1 min)','Mira cómo funciona':'See how it works','Un minuto para ver Rolmo en acción: checar con la cara, el celular para la gente de campo y los reportes.':'One minute to see Rolmo in action: clocking in with your face, the phone for field staff, and the reports (video in Spanish).',
 'Precio':'Pricing','Preguntas':'FAQ','Entrar':'Log in',
 'Rolmo · Checador de asistencia con reconocimiento facial · Cumple con el registro 2027':'Rolmo · Face recognition time clock · Ready for Mexico\'s 2027 time-record rule',
 'Rolmo: checador de asistencia con reconocimiento facial para negocios en México. Cumple con el registro electrónico de jornada 2027. Desde $99 al mes. Prueba 14 días gratis.':'Rolmo: face recognition time clock for businesses in Mexico. Ready for the 2027 electronic work-hours record. From $99 MXN a month. 14-day free trial.',
