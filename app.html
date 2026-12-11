@@ -559,9 +559,20 @@ function camError(e){
   if(n==='NotFoundError'||n==='OverconstrainedError')return 'No se encontró ninguna cámara conectada.';
   if(n==='NotReadableError')return 'Otra aplicación está usando la cámara (Zoom, Teams, etc.). Ciérrala e intenta de nuevo.';
   return 'No se pudo abrir la cámara: '+(e&&e.message||'error desconocido');}
+/* Si cierran o rechazan el aviso de la cámara: se puede volver a pedir sin recargar, y si la permiten desde el candado arranca sola */
+let permVig=false;
+async function sinPermiso(e){let st='';try{st=(await navigator.permissions.query({name:'camera'})).state}catch(_){}
+  if(e&&e.name==='NotAllowedError'){
+    $('loadMsg').innerHTML=st==='denied'
+      ?'La cámara está bloqueada para esta página. Haz clic en el <b>candado</b> (o el ícono de cámara) junto a la dirección, elige <b>«Permitir»</b> y el checador arrancará solo.'
+      :'No se dio permiso para usar la cámara. Toca <b>«Intentar de nuevo»</b> y elige <b>«Permitir»</b> (de preferencia «Siempre en este sitio»).';
+    $('btnStart').textContent='Intentar de nuevo';
+    if(!permVig){permVig=true;try{const p=await navigator.permissions.query({name:'camera'});p.onchange=()=>{if(p.state==='granted'&&!$('startBox').classList.contains('hide'))$('btnStart').click()}}catch(_){}}
+  }else{$('loadMsg').textContent=camError(e);$('btnStart').textContent='Intentar de nuevo'}}
 $('btnStart').onclick=async()=>{
   $('loadMsg').textContent='Abriendo cámara…';
-  try{await startCam()}catch(e){console.error(e);$('loadMsg').textContent=camError(e);return}
+  $('btnStart').textContent='Iniciar checador';
+  try{await startCam()}catch(e){console.error(e);await sinPermiso(e);return}
   if(typeof faceapi==='undefined'){$('loadMsg').textContent='El reconocimiento de cara no cargó. Prueba con Chrome actualizado.';return}
   try{await loadModels()}catch(e){console.error(e);$('loadMsg').textContent='No se pudo iniciar el reconocimiento de cara ('+(e&&e.message||e)+'). Prueba con Chrome actualizado.';return}
   $('startBox').classList.add('hide');keepAwake();if(!running){running=true;gen++;loop(gen)}};
@@ -771,6 +782,13 @@ $('keys').onclick=ev=>{const k=ev.target.dataset.k;if(!k)return;if(k==='⌫')pin
 function openPin(cb){pin='';pinCb=cb;$('pinShow').textContent='';$('pinSub').textContent=cfg.adm==='1234'?'Contraseña inicial: 1234 (cámbiala en Ajustes).':'';$('mPin').classList.remove('hide')}
 $('pinCancel').onclick=()=>$('mPin').classList.add('hide');
 $('pinOk').onclick=()=>pinOk();
+document.addEventListener('keydown',ev=>{if($('mPin').classList.contains('hide'))return;
+  if(/^[0-9]$/.test(ev.key)){ev.preventDefault();if(pin.length<8)pin+=ev.key}
+  else if(ev.key==='Backspace'){ev.preventDefault();pin=pin.slice(0,-1)}
+  else if(ev.key==='Enter'){ev.preventDefault();return pinOk()}
+  else if(ev.key==='Escape'){ev.preventDefault();return $('pinCancel').click()}
+  else return;
+  $('pinShow').textContent='•'.repeat(pin.length)});
 function pinOk(){
   if(Date.now()<lockUntil){$('pinSub').textContent='Demasiados intentos. Espera 30 segundos.';return}
   if(pin===String(cfg.adm)){fails=0;$('mPin').classList.add('hide');pinCb&&pinCb();return}
