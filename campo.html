@@ -71,8 +71,8 @@ a{color:#93c5fd}
 <style>
 .paso{display:flex;gap:10px;align-items:center;background:var(--pn);border-radius:12px;padding:10px 14px;margin-bottom:8px;color:var(--mu)}
 .paso.on{color:#fff;outline:2px solid var(--c1)}.paso.ok{color:#bbf7d0}
-.cam{position:relative;aspect-ratio:3/4;background:#000;border-radius:18px;overflow:hidden;margin:10px 0}
-.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam{position:relative;aspect-ratio:3/4;max-height:58vh;margin:10px auto;background:#000;border-radius:18px;overflow:hidden}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
 .cam svg{position:absolute;inset:0;width:100%;height:100%}
 .cam ellipse{fill:none;stroke:var(--gc,#ffffffb0);stroke-width:4;stroke-dasharray:var(--gd,10 8)}
 .say{font-size:22px;font-weight:700;min-height:60px;padding:10px 4px}
@@ -187,6 +187,18 @@ function snap(v){const c=document.createElement('canvas');c.width=200;c.height=2
   x.drawImage(v,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,200,266);return c.toDataURL('image/jpeg',.7)}
 function paso(n){['p1','p2','p3'].forEach((p,i)=>{$(p).className='paso'+(i+1<n?' ok':i+1===n?' on':'')})}
 function say(t,s){$('say').textContent=t;$('vCheck').dataset.s=s||'idle'}
+/* Cámara: sin recortes ni zoom automático; el cuadro se ajusta a lo que da la cámara */
+async function abrirCam(){
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:640},resizeMode:'none'},audio:false})}
+  catch(e){stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})}
+  const t=stream.getVideoTracks()[0];
+  try{const c=t.getCapabilities?t.getCapabilities():{};if(c.zoom)await t.applyConstraints({advanced:[{zoom:c.zoom.min}]})}catch(e){}
+  const v=$('v');v.srcObject=stream;await new Promise(r=>{if(v.readyState>=2)r();else v.onloadeddata=r});
+  const ajustar=()=>{if(v.videoWidth&&v.videoHeight)v.parentElement.style.aspectRatio=v.videoWidth+'/'+v.videoHeight};ajustar();v.onresize=ajustar;
+  return v}
+/* ¿Qué tan cerca está la cara? 0..1 respecto al ancho del cuadro */
+function tamCara(det,v){const b=det.detection?det.detection.box:det.box;return b?b.width/(v.videoWidth||1):.4}
+function fueraDeRango(det,v){const t=tamCara(det,v);return t<.2?'Acércate un poco a la cámara':t>.62?'Aléjate un poco de la cámara':''}
 function parar(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('camBox').classList.add('hide')}
 
 function ubicacion(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('Tu celular no tiene GPS disponible.'));
@@ -195,8 +207,7 @@ function distM(a,b,c,d){const R=6371000,r=Math.PI/180;const x=Math.sin((c-a)*r/2
 
 async function confirmarCara(id){
   $('camBox').classList.remove('hide');say('Abriendo cámara…');
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
-  const v=$('v');v.srcObject=stream;await new Promise(r=>{if(v.readyState>=2)r();else v.onloadeddata=r});
+  const v=await abrirCam();
   if(!models){say('Preparando reconocimiento…');await prepararModelos()}
   const D=(P.empleado.desc||[]).map(x=>Float32Array.from(x)),thr=P.thr||0.5,t0=Date.now();
   let ok=0,best=9,h=[],closed=false,turned=false,lost=0;
@@ -204,7 +215,8 @@ async function confirmarCara(id){
     let det=null;try{det=await faceapi.detectSingleFace(frame(v),opts).withFaceLandmarks().withFaceDescriptor()}catch(e){}
     if(armed!==id)return null;
     if(!det){if(++lost>8){h=[];closed=false}say('Pon tu cara dentro del óvalo');await new Promise(r=>setTimeout(r,120));continue}
-    lost=0;const d=Math.min(...D.map(x=>dist(det.descriptor,x)));
+    lost=0;{const f=fueraDeRango(det,v);if(f){ok=0;say(f,'bad');continue}}
+    const d=Math.min(...D.map(x=>dist(det.descriptor,x)));
     if(d>=thr){ok=0;say(d<thr+0.1?'Mira de frente y quédate quieto':'No te reconozco. Quítate gorra o lentes y busca buena luz','bad');continue}
     ok++;best=Math.min(best,d);
     const L=det.landmarks.getLeftEye(),R=det.landmarks.getRightEye(),r=(ear(L)+ear(R))/2;h.push(r);if(h.length>25)h.shift();
@@ -233,8 +245,7 @@ async function checar(tipo){if(!P)return;const id=Date.now();armed=id;vista('vCh
 /* --- Registrar su cara desde el celular (queda pendiente de aprobación) --- */
 async function capturarCara(id){
   $('camBox').classList.remove('hide');say('Abriendo cámara…');
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
-  const v=$('v');v.srcObject=stream;await new Promise(r=>{if(v.readyState>=2)r();else v.onloadeddata=r});
+  const v=await abrirCam();
   if(!models){say('Preparando reconocimiento…');await prepararModelos()}
   const t0=Date.now(),D=[];let h=[],parpadeo=false,foto=null,last=0;
   while(armed===id){if(Date.now()-t0>60000)throw new Error('Se acabó el tiempo. Intenta de nuevo con buena luz.');
@@ -242,6 +253,7 @@ async function capturarCara(id){
     if(armed!==id)return null;
     if(dets.length>1){say('Solo debe salir una persona en la cámara','bad');continue}
     const det=dets[0];if(!det){say('Pon tu cara dentro del óvalo');await new Promise(r=>setTimeout(r,120));continue}
+    {const f=fueraDeRango(det,v);if(f){say(f,'bad');continue}}
     const L=det.landmarks.getLeftEye(),R=det.landmarks.getRightEye(),r=(ear(L)+ear(R))/2;h.push(r);if(h.length>25)h.shift();
     const open=[...h].sort((a,b)=>a-b)[Math.floor(h.length*.8)];if(h.length>=4&&r<open*.78)parpadeo=true;
     const abiertos=h.length<4||r>open*.88;

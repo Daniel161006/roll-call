@@ -460,6 +460,11 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
   <p id="tjMsg" class="muted" style="margin-top:8px"></p>
   <div class="row"><button id="tjSalir">Cerrar sesión</button><button id="tjYa">Ya agregué mi tarjeta</button><button class="pri" id="tjOk">Agregar mi tarjeta</button></div>
 </div></div>
+<div class="modal hide" id="mMapa" style="z-index:55"><div class="card" style="max-width:760px">
+  <div class="row" style="align-items:center;margin-bottom:10px"><h3 id="mapaTit" style="margin:0">Ubicación</h3><button id="mapaX" style="flex:0 0 auto">Cerrar</button></div>
+  <iframe id="mapaF" title="Mapa" style="width:100%;height:min(60vh,460px);border:0;border-radius:12px;background:var(--pale)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <p style="margin:10px 0 0"><span id="mapaInfo" class="muted"></span> · <a id="mapaAbrir" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+</div></div>
 <div class="modal hide" id="mMsg"><div class="card"><p id="msgTxt" style="font-size:18px"></p><div class="row" id="msgBtns"></div></div></div>
 
 <div class="toast hide" id="toast" role="status"></div>
@@ -797,6 +802,11 @@ function renderGuia(){const g=$('guia');if(!g)return;
   <div class="gahora"><p><b>Paso ${cur+1}:</b> ${P[cur].d}</p><button class="pri" id="gHacer" style="flex:0 0 auto">${P[cur].b}</button></div>`;
   $('gHacer').onclick=P[cur].f;g.querySelectorAll('.gp').forEach(b=>b.onclick=()=>P[+b.dataset.g].f());
   $('gOcultar').onclick=()=>{cfg.guiaOff=true;saveCfg().catch(()=>{});g.classList.add('hide');toast('Puedes volver a verla en Ayuda')}}
+function verMapa(ll,tit){const [la,ln]=ll.split(',').map(Number);if(!isFinite(la)||!isFinite(ln))return;
+  $('mapaTit').textContent=tit||'Ubicación';$('mapaInfo').textContent=la.toFixed(5)+', '+ln.toFixed(5);
+  $('mapaF').src='https://maps.google.com/maps?q='+la+','+ln+'&z=17&output=embed';$('mapaAbrir').href='https://maps.google.com/?q='+la+','+ln;$('mMapa').classList.remove('hide')}
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-mapa]');if(!a)return;ev.preventDefault();verMapa(a.dataset.mapa,a.dataset.mt)});
+$('mapaX').onclick=()=>{$('mMapa').classList.add('hide');$('mapaF').src='about:blank'};
 function renderEmp(){renderGuia();const q=$('empQ').value.toLowerCase();
   const np=Object.keys(PEND).filter(id=>emps.some(e=>e.id===id&&e.act));$('pendBar').classList.toggle('hide',!np.length);
   if(np.length)$('pendBar').innerHTML=`<span>${np.length===1?'Hay 1 cara registrada desde el celular':'Hay '+np.length+' caras registradas desde el celular'} esperando tu aprobación: ${np.map(id=>esc(emps.find(e=>e.id===id).nom)).join(', ')}.</span><button data-ed="${esc(np[0])}">Revisar</button>`;
@@ -914,7 +924,7 @@ function renderRep(){const all0=filt(),list=all0.filter(vivo),sum=resumen(list);
   $('kpis').innerHTML=[['Personas que checaron',new Set(list.map(r=>r.empId)).size],['Horas trabajadas',hrs.toFixed(1)],['Retardos',ret],['Para revisar',al]].map(([l,v])=>`<div class="kpi"><b>${v}</b>${l}</div>`).join('');
   $('sumTb').innerHTML=sum.map(s=>`<tr><td class="n">${s.fecha}</td><td>${esc(s.nom)}</td><td class="n">${s.ent}</td><td class="n">${s.sal}</td><td class="n">${s.h.toFixed(2)}</td><td>${s.notes.map(n=>`<span class="tag ${n==='Retardo'?'t-late':n==='Manual'||n==='Editado'||n==='En turno'?'t-out':'t-al'}">${n}</span>`).join(' ')}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">Sin registros en estas fechas.</td></tr>';
   $('recTb').innerHTML=all0.slice().reverse().slice(0,500).map(r=>`<tr class="${r.anulado?'anul':''}"><td>${r.foto?`<img class="thumb" src="${esc(r.foto)}" alt="">`:''}</td><td class="n">${r.fecha}</td><td class="n">${hm(r.ts)}</td><td>${esc(r.nom)}</td>
-   <td><span class="tag ${r.tipo==='entrada'?'t-in':'t-out'}">${r.tipo}</span></td><td>${esc(r.metodo)}${r.nota?`<div class="muted">${esc(r.nota)}</div>`:''}${isFinite(r.lat)&&r.lat!==null?`<div><a href="https://maps.google.com/?q=${+r.lat},${+r.lng}" target="_blank" rel="noopener">Ver en el mapa</a></div>`:''}</td>
+   <td><span class="tag ${r.tipo==='entrada'?'t-in':'t-out'}">${r.tipo}</span></td><td>${esc(r.metodo)}${r.nota?`<div class="muted">${esc(r.nota)}</div>`:''}${isFinite(r.lat)&&r.lat!==null?`<div><a href="#" data-mapa="${+r.lat},${+r.lng}" data-mt="${esc(r.nom||'')} · ${r.tipo} ${r.fecha} ${hm(r.ts)}">Ver en el mapa</a></div>`:''}</td>
    <td>${r.retardo?'<span class="tag t-late">Retardo</span> ':''}${r.edits&&r.edits.length?`<span class="tag t-out" title="${esc(r.edits.map(x=>x.txt).join(' | '))}">Editado</span> `:''}${r.alerta?`<span class="tag t-al">${esc(r.alerta)}</span>`:''}${r.anulado?`<span class="tag t-al" title="${esc(r.anulado.motivo)}">Anulado</span>`:''}</td><td style="white-space:nowrap">${r.anulado?'':`<button data-er="${esc(r.id)}">Editar</button> <button class="dan" data-dr="${esc(r.id)}">Anular</button>`}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">Sin registros en estas fechas.</td></tr>'}
 ['rFrom','rTo','rEmp'].forEach(i=>$(i).onchange=renderRep);
 let anRec=null;
@@ -1261,7 +1271,7 @@ $('hPrint').onclick=()=>{const {fs,rows}=horFilas();imprimirTabla(`Horarios · $
 
 /* ---------- Caras registradas desde el celular: el encargado las aprueba ---------- */
 function renderPendEmp(){const b=$('ePend'),p=editing&&PEND[editing.id];b.classList.toggle('hide',!p);if(!p){b.innerHTML='';return}
-  const u=isFinite(p.lat)?`<a href="https://maps.google.com/?q=${p.lat},${p.lng}" target="_blank" rel="noopener">Ver en el mapa</a> (±${Math.round(p.precision_m||0)} m)`:'Sin ubicación';
+  const u=isFinite(p.lat)?`<a href="#" data-mapa="${+p.lat},${+p.lng}" data-mt="Donde registró su cara">Ver en el mapa</a> (±${Math.round(p.precision_m||0)} m)`:'Sin ubicación';
   b.innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start;background:#fff4e0;border:1px solid #f4d39b;border-radius:12px;padding:12px;margin-bottom:10px">
     <img src="${esc(p.foto)}" alt="Foto enviada" style="width:96px;height:128px;object-fit:cover;border-radius:10px">
     <div style="flex:1"><b>Registró su cara desde su celular</b><div class="muted">${esc(new Date(p.creado).toLocaleString('es-MX'))}<br>Lugar: ${u}</div>
