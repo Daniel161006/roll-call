@@ -243,7 +243,7 @@ pre{background:var(--pale);padding:12px;border-radius:10px;overflow-x:auto;font-
     </div>
     <div class="card" id="inspCard" style="background:var(--pale);border:0;margin-bottom:16px">
       <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap">
-        <div style="flex:1 1 280px"><h3 style="font-size:19px;margin:0 0 4px">Inspección de la STPS</h3><p class="muted" style="margin:0;font-size:14px">Si te visita un inspector, entrégale el reporte oficial de las fechas de arriba o dale un acceso de solo lectura que vence en 7 días.</p></div>
+        <div style="flex:1 1 280px"><h3 style="font-size:19px;margin:0 0 4px">Inspección de la STPS</h3><p class="muted" style="margin:0;font-size:14px">Si te visita un inspector, entrégale el reporte oficial con las fechas y el trabajador que elijas arriba («Todos» para toda la empresa), o dale un acceso de solo lectura que vence en 7 días.</p></div>
         <button id="inspPdf" style="flex:0 0 auto">Reporte para inspección (PDF)</button>
         <button id="inspXls" style="flex:0 0 auto">Reporte para inspección (Excel)</button>
         <button id="inspLink" class="pri" style="flex:0 0 auto">Dar acceso a un inspector</button>
@@ -844,24 +844,23 @@ function verMapa(ll,tit){const [la,ln]=ll.split(',').map(Number);if(!isFinite(la
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-mapa]');if(!a)return;ev.preventDefault();verMapa(a.dataset.mapa,a.dataset.mt)});
 $('mapaX').onclick=()=>{$('mMapa').classList.add('hide');$('mapaF').src='about:blank'};
 /* ---------- Inspección de la STPS ---------- */
-function filasInspeccion(){const sel=$('rEmp').value;$('rEmp').value='';
-  try{return{sum:REPS.Sum().rows,week:REPS.Week().rows,recX:REPS.Rec('xlsx').rows,recP:REPS.Rec('pdf').rows,n:filt().length,anul:filt().filter(r=>r.anulado).length}}finally{$('rEmp').value=sel}}
-async function datosInspeccion(){const F=filasInspeccion(),v=await verificarSellos(),empresa=cfg.name||(EMP&&EMP.nombre)||'',per=`${$('rFrom').value} a ${$('rTo').value}`;
+function filasInspeccion(){return{sum:REPS.Sum().rows,week:REPS.Week().rows,recX:REPS.Rec('xlsx').rows,recP:REPS.Rec('pdf').rows,n:filt().length,anul:filt().filter(r=>r.anulado).length}}
+async function datosInspeccion(){const F=filasInspeccion(),v=await verificarSellos(),empresa=cfg.name||(EMP&&EMP.nombre)||'',per=`${$('rFrom').value} a ${$('rTo').value}`,selId=$('rEmp').value,selE=emps.find(e=>e.id===selId);
   const huella=await sha(JSON.stringify(F.recX));
   const selloTxt=v.total?(v.malos||v.huecos?`ATENCIÓN: ${v.malos} registro(s) con sello alterado y ${v.huecos} hueco(s) en la secuencia, de ${v.total} revisados`:`Correctos: ${v.total} de ${v.total} registros revisados sin alteraciones`):'Sin registros sellados';
-  const emps_=emps.slice().sort((a,b)=>a.nom.localeCompare(b.nom)).map(e=>[e.num||'',e.nom,e.pue||'',`${e.hin||''}–${e.hout||''}`,e.act?'Sí':'No',e.con?(e.conInfo?`Sí (${e.conInfo.via}, ${new Date(e.conInfo.ts).toLocaleDateString('es-MX')})`:'Sí'):'No']);
-  const portada=[['Dato','Valor'],['Empresa',empresa],['Periodo',per],['Generado',new Date().toLocaleString('es-MX')],['Registros en el periodo',F.n],['Registros anulados (con motivo)',F.anul],['Trabajadores',emps.filter(e=>e.act).length],['Verificación de sellos',selloTxt],['Huella del reporte (SHA-256)',huella],
+  const emps_=emps.filter(e=>!selId||e.id===selId).sort((a,b)=>a.nom.localeCompare(b.nom)).map(e=>[e.num||'',e.nom,e.pue||'',`${e.hin||''}–${e.hout||''}`,e.act?'Sí':'No',e.con?(e.conInfo?`Sí (${e.conInfo.via}, ${new Date(e.conInfo.ts).toLocaleDateString('es-MX')})`:'Sí'):'No']);
+  const portada=[['Dato','Valor'],['Empresa',empresa],['Periodo',per],['Trabajadores incluidos',selE?selE.nom:'Todos'],['Generado',new Date().toLocaleString('es-MX')],['Registros en el periodo',F.n],['Registros anulados (con motivo)',F.anul],['Verificación de sellos',selloTxt],['Huella del reporte (SHA-256)',huella],
     ['Nota','Registro electrónico de la jornada (art. 132, fr. XXXIV LFT). Los registros no se borran: solo se anulan con motivo y quedan en este reporte. Cada registro lleva un sello que permite detectar alteraciones.']];
-  return{F,empresa,per,huella,selloTxt,portada,empleados:[['No.','Nombre','Puesto','Horario','Activo','Consentimiento biométrico'],...emps_]}}
+  return{F,empresa,per,quien:selE?selE.nom:'',huella,selloTxt,portada,empleados:[['No.','Nombre','Puesto','Horario','Activo','Consentimiento biométrico'],...emps_]}}
 $('inspXls').onclick=async()=>{const D=await datosInspeccion();
-  bajar(xlsxLibro([{hoja:'Portada',rows:D.portada},{hoja:'Registros',rows:D.F.recX},{hoja:'Resumen por día',rows:D.F.sum},{hoja:'Horas por semana',rows:D.F.week},{hoja:'Trabajadores',rows:D.empleados}]),`inspeccion_${$('rFrom').value}_${$('rTo').value}.xlsx`)};
+  bajar(xlsxLibro([{hoja:'Portada',rows:D.portada},{hoja:'Registros',rows:D.F.recX},{hoja:'Resumen por día',rows:D.F.sum},{hoja:'Horas por semana',rows:D.F.week},{hoja:'Trabajadores',rows:D.empleados}]),`inspeccion_${D.quien?D.quien.replace(/[^\wáéíóúñü]+/gi,'_')+'_':''}${$('rFrom').value}_${$('rTo').value}.xlsx`)};
 $('inspPdf').onclick=async()=>{const D=await datosInspeccion();const w=window.open('','_blank');if(!w)return msg('Tu navegador bloqueó la ventana. Permite ventanas emergentes para este sitio e intenta otra vez.');
   const tabla=(t,rows)=>`<h2>${esc(t)}</h2><table><thead><tr>${rows[0].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${rows[0].length}">Sin datos.</td></tr>`}</tbody></table>`;
-  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte para inspección · ${esc(D.empresa)} · ${esc(D.per)}</title><style>
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte para inspección · ${esc(D.empresa)}${D.quien?' · '+esc(D.quien):''} · ${esc(D.per)}</title><style>
   body{font:11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;margin:22px}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:22px 0 6px;break-after:avoid}p{margin:0 0 10px;color:#444}
   table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd3df;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e8eef9}tr:nth-child(even) td{background:#f8f9fb}
   thead{display:table-header-group}tr{break-inside:avoid}@page{size:landscape;margin:11mm}.port td:first-child{font-weight:700;width:240px}.firma{margin-top:40px;display:flex;gap:60px}.firma div{flex:1;border-top:1px solid #333;padding-top:6px;text-align:center}</style></head><body>
-  <h1>Reporte de registro electrónico de jornada</h1><p>${esc(D.empresa)} · Periodo: ${esc(D.per)} · Generado con Rolmo</p>
+  <h1>Reporte de registro electrónico de jornada</h1><p>${esc(D.empresa)}${D.quien?' · Trabajador: '+esc(D.quien):''} · Periodo: ${esc(D.per)} · Generado con Rolmo</p>
   <table class="port"><tbody>${D.portada.slice(1).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
   ${tabla('Horas por semana y horas extra',D.F.week)}${tabla('Resumen por día',D.F.sum)}${tabla('Todos los registros (incluye anulados)',D.F.recP)}${tabla('Trabajadores',D.empleados)}
   <div class="firma"><div>Nombre y firma del patrón o representante</div><div>Nombre y firma de quien recibe</div></div>
